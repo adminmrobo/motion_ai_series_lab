@@ -2,7 +2,7 @@
 
 동작 AI에서 이미지 생성까지, 생성형 AI가 무언가를 만들어 내는 과정을 차례로 따라가는 인터랙티브 해설 시리즈 모음입니다.
 
-**바로 보기:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/
+**바로 보기:** https://adminmrobo.github.io/motion_ai_series_lab/
 
 글 · 안상선 ((주)M-Robo 대표)
 

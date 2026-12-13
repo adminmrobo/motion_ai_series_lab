@@ -9,7 +9,7 @@
 새벽 두 시 골목 CCTV에서 시작하는 긴급 미션 다섯 개로, 동작 인식에서 동작 생성까지 처음부터 따라가는 인터랙티브 해설 시리즈입니다.
 쓰레기를 던지는 사람을 막대 인형으로 바꿔 잡는 데서 출발해, 그 특징을 뒤집어 동작을 만들고, 인코더·디코더로 접었다 펼치고, 말과 동작을 같은 지도에 놓아, 마지막에는 "춤춰" 한 마디가 조수의 춤 영상이 되기까지를 다룹니다.
 
-**바로 보기:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/
+**바로 보기:** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/
 
 글 · 안상선 ((주)M-Robo 대표)
 
@@ -24,22 +24,22 @@
 
 | 언어 | 파일 이름 | 바로 보기 |
 |---|---|---|
-| 한국어 (기본) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어 (기본) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## 구성
 
 | 편 | 제목 | 다루는 내용 | 난이도 |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html) | CCTV 쓰레기 투기 — 사람을 막대 인형으로 바꿔 잡는다 | 화면은 숫자, 객체 검출과 포즈 추정, 관절 13점, 동작 특징 4개, 규칙 대 학습, 라이브 관제실과 판정보류 | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.html) | 알아보기에서 만들기로 — 특징 표의 화살표를 뒤집는다 | 판별 모델과 생성 모델, 동작은 표(46 × 26), 좌표 평균 대 각도 평균, 데이터 분포, 생성기 네 개와 감독관의 채점 | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.html) | 인코더·디코더 — 동작을 접었다 펼친다 | 선형 오토인코더(PCA), 병목 크기, 잠재 지도와 손잡이(잠재 변수), 떨림 제거와 가림 복원, 적은 데이터로 탐지, 잠재 공간에서 생성 | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.html) | 단어에서 동작으로 — 말과 몸짓을 같은 지도에 놓는다 | 단어 주머니, 대조 학습, 공유 지도, 문장으로 동작 찾기·만들기·이어 붙이기, 단어 주머니의 한계 | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.html) | "춤춰"에서 춤 영상으로 — 프롬프트가 조수의 춤이 되기까지 | 프롬프트에서 영상까지 여섯 단계, 포즈 맵과 포즈 기반 생성, 영상 재생기와 나란히 보기, 동작 일치율 재기, 시리즈 정리 | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.html) | CCTV 쓰레기 투기 — 사람을 막대 인형으로 바꿔 잡는다 | 화면은 숫자, 객체 검출과 포즈 추정, 관절 13점, 동작 특징 4개, 규칙 대 학습, 라이브 관제실과 판정보류 | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.html) | 알아보기에서 만들기로 — 특징 표의 화살표를 뒤집는다 | 판별 모델과 생성 모델, 동작은 표(46 × 26), 좌표 평균 대 각도 평균, 데이터 분포, 생성기 네 개와 감독관의 채점 | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.html) | 인코더·디코더 — 동작을 접었다 펼친다 | 선형 오토인코더(PCA), 병목 크기, 잠재 지도와 손잡이(잠재 변수), 떨림 제거와 가림 복원, 적은 데이터로 탐지, 잠재 공간에서 생성 | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.html) | 단어에서 동작으로 — 말과 몸짓을 같은 지도에 놓는다 | 단어 주머니, 대조 학습, 공유 지도, 문장으로 동작 찾기·만들기·이어 붙이기, 단어 주머니의 한계 | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.html) | "춤춰"에서 춤 영상으로 — 프롬프트가 조수의 춤이 되기까지 | 프롬프트에서 영상까지 여섯 단계, 포즈 맵과 포즈 기반 생성, 영상 재생기와 나란히 보기, 동작 일치율 재기, 시리즈 정리 | ★★★★★ |
 
 순서대로 읽기를 권합니다. 앞 편의 막대 인형과 숫자를 다음 편이 이어 쓰지만, 각 편은 따로 읽어도 됩니다.
 
@@ -167,7 +167,7 @@ colab/                           (선택) 각 편의 Colab 코드 10개와 5-5 �
 An interactive explainer series that follows motion AI from recognition all the way to generation, through five emergency missions that begin with an alley CCTV camera at 2 a.m.
 It starts by turning a person who throws litter into a stick figure to catch them, then flips those features around to create motion, folds and unfolds motion with an encoder and decoder, places words and motion on the same map, and finally shows how a single word, "Dance!", becomes a video of the Assistant dancing.
 
-**View online:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html
+**View online:** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html
 
 Written by Ahn Sangsun (CEO, M-Robo Co., Ltd.)
 
@@ -182,22 +182,22 @@ Korean is the default, and every page is also available in English, Chinese, Jap
 
 | Language | File names | View online |
 |---|---|---|
-| 한국어 (default) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어 (default) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## Contents
 
 | Part | Title | Topics | Level |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.en.html) | CCTV Littering — Turning People into Stick Figures to Catch Them | The screen is numbers, object detection and pose estimation, 13 joints, 4 motion features, rules vs. learning, the live control room and abstaining ("no call") | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.en.html) | From Recognizing to Creating — Flipping the Arrow of the Feature Table | Discriminative and generative models, motion is a table (46 × 26), averaging coordinates vs. averaging angles, data distributions, four generators scored by the Evaluator | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.en.html) | Encoder · Decoder — Folding and Unfolding Motion | Linear autoencoder (PCA), bottleneck size, the latent map and knobs (latent variables), removing jitter and restoring occlusion, detection with little data, generating in latent space | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.en.html) | From Words to Motion — Placing Words and Gestures on the Same Map | Bag of words, contrastive learning, the shared map, finding, making and stitching motion from sentences, limits of the bag of words | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.en.html) | From "Dance!" to a Dance Video — How a Prompt Becomes the Assistant’s Dance | Six steps from prompt to video, pose maps and pose-guided generation, the video player and side-by-side view, measuring the motion match score, series wrap-up | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.en.html) | CCTV Littering — Turning People into Stick Figures to Catch Them | The screen is numbers, object detection and pose estimation, 13 joints, 4 motion features, rules vs. learning, the live control room and abstaining ("no call") | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.en.html) | From Recognizing to Creating — Flipping the Arrow of the Feature Table | Discriminative and generative models, motion is a table (46 × 26), averaging coordinates vs. averaging angles, data distributions, four generators scored by the Evaluator | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.en.html) | Encoder · Decoder — Folding and Unfolding Motion | Linear autoencoder (PCA), bottleneck size, the latent map and knobs (latent variables), removing jitter and restoring occlusion, detection with little data, generating in latent space | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.en.html) | From Words to Motion — Placing Words and Gestures on the Same Map | Bag of words, contrastive learning, the shared map, finding, making and stitching motion from sentences, limits of the bag of words | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.en.html) | From "Dance!" to a Dance Video — How a Prompt Becomes the Assistant’s Dance | Six steps from prompt to video, pose maps and pose-guided generation, the video player and side-by-side view, measuring the motion match score, series wrap-up | ★★★★★ |
 
 We recommend reading in order. Each part reuses the stick figures and numbers from the previous one, but every part can also be read on its own.
 
@@ -325,7 +325,7 @@ Example attribution: Ahn Sangsun, "How Does AI Recognize and Create Motion? · 5
 这是一个交互式讲解系列：从凌晨两点小巷 CCTV 里开始的五个紧急任务出发，带你从零走完从动作识别到动作生成的全过程。
 从把乱扔垃圾的人变成火柴人抓住开始，再把这些特征反过来用于生成动作，用编码器·解码器把动作折叠再展开，把语言和动作放在同一张地图上，最后一直讲到一句“跳舞！”如何变成助手的舞蹈视频。
 
-**在线查看：** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html
+**在线查看：** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html
 
 作者 · Ahn Sangsun（M-Robo 株式会社代表）
 
@@ -340,22 +340,22 @@ Example attribution: Ahn Sangsun, "How Does AI Recognize and Create Motion? · 5
 
 | 语言 | 文件名 | 在线查看 |
 |---|---|---|
-| 한국어（默认） | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어（默认） | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## 构成
 
 | 篇 | 标题 | 主要内容 | 难度 |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.zh.html) | CCTV 乱扔垃圾 —— 把人变成火柴人来抓 | 画面就是数字，目标检测与姿态估计，13 个关节点，4 个动作特征，规则 vs 学习，实时监控室与暂不判定 | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.zh.html) | 从识别到生成 — 把特征表的箭头反过来 | 判别模型与生成模型，动作是一张表（46 × 26），坐标平均 vs 角度平均，数据分布，四个生成器与评审员的评分 | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.zh.html) | 编码器·解码器 — 把动作折叠再展开 | 线性自编码器（PCA），瓶颈大小，潜在地图与旋钮（潜变量），去除抖动与遮挡恢复，用少量数据检测，在潜在空间中生成 | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.zh.html) | 从词语到动作 — 把语言和动作放在同一张地图上 | 词袋，对比学习，共享地图，用句子查找 · 生成 · 拼接动作，词袋的局限 | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.zh.html) | 从“跳舞！”到舞蹈视频 — 提示词如何变成助手的舞蹈 | 从提示词到视频的六个步骤，姿态图与基于姿态的生成，视频播放器与并排查看，测量动作一致率，系列总结 | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.zh.html) | CCTV 乱扔垃圾 —— 把人变成火柴人来抓 | 画面就是数字，目标检测与姿态估计，13 个关节点，4 个动作特征，规则 vs 学习，实时监控室与暂不判定 | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.zh.html) | 从识别到生成 — 把特征表的箭头反过来 | 判别模型与生成模型，动作是一张表（46 × 26），坐标平均 vs 角度平均，数据分布，四个生成器与评审员的评分 | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.zh.html) | 编码器·解码器 — 把动作折叠再展开 | 线性自编码器（PCA），瓶颈大小，潜在地图与旋钮（潜变量），去除抖动与遮挡恢复，用少量数据检测，在潜在空间中生成 | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.zh.html) | 从词语到动作 — 把语言和动作放在同一张地图上 | 词袋，对比学习，共享地图，用句子查找 · 生成 · 拼接动作，词袋的局限 | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.zh.html) | 从“跳舞！”到舞蹈视频 — 提示词如何变成助手的舞蹈 | 从提示词到视频的六个步骤，姿态图与基于姿态的生成，视频播放器与并排查看，测量动作一致率，系列总结 | ★★★★★ |
 
 建议按顺序阅读。后一篇会接着使用前一篇的火柴人和数字，但每一篇也可以单独阅读。
 
@@ -483,7 +483,7 @@ colab/                           （可选）各篇的 10 段 Colab 代码和 5-
 午前2時の路地のCCTVから始まる5つの緊急ミッションで、動作認識から動作生成までを一から追いかけるインタラクティブ解説シリーズである。
 ゴミを投げ捨てる人を棒人間に変えてとらえるところから出発し、その特徴を逆にたどって動作を作り、エンコーダ・デコーダで畳んでは広げ、言葉と動作を同じ地図に置き、最後には「踊って」のひと言が助手のダンス動画になるまでを扱う。
 
-**すぐに見る:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html
+**すぐに見る:** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html
 
 文・アン・サンソン（株式会社M-Robo代表）
 
@@ -498,22 +498,22 @@ colab/                           （可选）各篇的 10 段 Colab 代码和 5-
 
 | 言語 | ファイル名 | すぐに見る |
 |---|---|---|
-| 한국어 (기본) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어 (기본) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## 構成
 
 | 編 | タイトル | 扱う内容 | 難易度 |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.ja.html) | CCTVとゴミの投棄 — 人を棒人間に変えてとらえる | 画面は数字、物体検出と姿勢推定、関節13点、動作の特徴4つ、ルール対学習、ライブ管制室と判定保留 | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.ja.html) | 見分けることから作ることへ — 特徴表の矢印を逆にする | 識別モデルと生成モデル、動作は表（46 × 26）、座標の平均対角度の平均、データ分布、4つの生成器と審査官の採点 | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.ja.html) | エンコーダ・デコーダ — 動作を畳んで広げる | 線形オートエンコーダ（PCA）、ボトルネックの大きさ、潜在マップとつまみ（潜在変数）、揺れの除去と隠れの復元、少ないデータでの検出、潜在空間での生成 | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.ja.html) | 単語から動作へ — 言葉と身ぶりを同じ地図に置く | 単語袋（バッグ・オブ・ワーズ）、対照学習、共有マップ、文で動作を探す・作る・つなぐ、単語袋の限界 | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.ja.html) | 「踊って」からダンス動画へ — プロンプトが助手のダンスになるまで | プロンプトから動画までの6段階、ポーズマップとポーズに基づく生成、動画プレーヤーと並べて見る、動作一致率の測り方、シリーズのまとめ | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.ja.html) | CCTVとゴミの投棄 — 人を棒人間に変えてとらえる | 画面は数字、物体検出と姿勢推定、関節13点、動作の特徴4つ、ルール対学習、ライブ管制室と判定保留 | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.ja.html) | 見分けることから作ることへ — 特徴表の矢印を逆にする | 識別モデルと生成モデル、動作は表（46 × 26）、座標の平均対角度の平均、データ分布、4つの生成器と審査官の採点 | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.ja.html) | エンコーダ・デコーダ — 動作を畳んで広げる | 線形オートエンコーダ（PCA）、ボトルネックの大きさ、潜在マップとつまみ（潜在変数）、揺れの除去と隠れの復元、少ないデータでの検出、潜在空間での生成 | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.ja.html) | 単語から動作へ — 言葉と身ぶりを同じ地図に置く | 単語袋（バッグ・オブ・ワーズ）、対照学習、共有マップ、文で動作を探す・作る・つなぐ、単語袋の限界 | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.ja.html) | 「踊って」からダンス動画へ — プロンプトが助手のダンスになるまで | プロンプトから動画までの6段階、ポーズマップとポーズに基づく生成、動画プレーヤーと並べて見る、動作一致率の測り方、シリーズのまとめ | ★★★★★ |
 
 順番どおりに読むことを勧める。前の編の棒人間と数字を次の編が引き継いで使うが、各編は単独でも読める。
 
@@ -641,7 +641,7 @@ colab/                           （任意）各編のColabコード10個と5-5�
 Tungi soat ikkida xiyobondagi CCTV kamerasidan boshlanadigan beshta shoshilinch missiya orqali harakatni tanib olishdan harakat yaratishgacha boʻlgan yoʻlni boshidan oxirigacha bosib oʻtadigan interaktiv tushuntirish seriyasi.
 Chiqindi tashlayotgan odamni chiziqcha odamga aylantirib ushlashdan boshlab, oʻsha belgilarni teskari ishlatib harakat yaratamiz, enkoder·dekoder bilan uni buklab, qayta yoyamiz, soʻz va harakatni bitta xaritaga joylaymiz va oxirida birgina "Raqsga tush!" soʻzi Yordamchining raqs videosiga aylanguncha boʻlgan jarayonni koʻrib chiqamiz.
 
-**Hoziroq koʻrish:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html
+**Hoziroq koʻrish:** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html
 
 Muallif · Ahn Sangsun (M-Robo kompaniyasi rahbari)
 
@@ -656,22 +656,22 @@ Asosiy til — koreys tili; barcha sahifalarni ingliz, xitoy, yapon, oʻzbek va 
 
 | Til | Fayl nomi | Hoziroq koʻrish |
 |---|---|---|
-| 한국어 (asosiy) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어 (asosiy) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## Tuzilishi
 
 | Qism | Sarlavha | Mazmuni | Qiyinlik |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.uz.html) | CCTV va chiqindi tashlash — odamni chiziqcha odamga aylantirib ushlaymiz | Ekran — bu raqamlar, obyektlarni aniqlash va pozani baholash, 13 ta boʻgʻim nuqtasi, 4 ta harakat belgisi, qoida va oʻrganish, jonli nazorat xonasi va qaror kechiktirildi | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.uz.html) | Tanib olishdan yaratishga — belgilar jadvalidagi strelkani teskari aylantiramiz | Diskriminativ model va generativ model, harakat — bu jadval (46 × 26), koordinatalar oʻrtachasi va burchaklar oʻrtachasi, ma’lumotlar taqsimoti, toʻrtta generator va Nazoratchining baholashi | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.uz.html) | Enkoder·dekoder — harakatni buklab, qayta yoyamiz | Chiziqli avtoenkoder (PCA), tor boʻgʻiz (bottleneck) oʻlchami, yashirin xarita va dastalar (yashirin oʻzgaruvchilar), titrashni yoʻqotish va toʻsilgan qismni tiklash, oz ma’lumot bilan aniqlash, yashirin fazoda yaratish | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.uz.html) | Soʻzdan harakatga — soʻz va imo-ishorani bitta xaritaga joylaymiz | Soʻzlar xaltasi, kontrastiv oʻrganish, umumiy xarita, jumla orqali harakatni topish · yaratish · ulash, soʻzlar xaltasining cheklovlari | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.uz.html) | "Raqsga tush!" buyrugʻidan raqs videosigacha — prompt Yordamchining raqsiga aylanguncha | Promptdan videogacha oltita bosqich, poza xaritasi va pozaga asoslangan generatsiya, video pleyer va yonma-yon koʻrish, harakat mosligini oʻlchash, seriya xulosasi | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.uz.html) | CCTV va chiqindi tashlash — odamni chiziqcha odamga aylantirib ushlaymiz | Ekran — bu raqamlar, obyektlarni aniqlash va pozani baholash, 13 ta boʻgʻim nuqtasi, 4 ta harakat belgisi, qoida va oʻrganish, jonli nazorat xonasi va qaror kechiktirildi | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.uz.html) | Tanib olishdan yaratishga — belgilar jadvalidagi strelkani teskari aylantiramiz | Diskriminativ model va generativ model, harakat — bu jadval (46 × 26), koordinatalar oʻrtachasi va burchaklar oʻrtachasi, ma’lumotlar taqsimoti, toʻrtta generator va Nazoratchining baholashi | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.uz.html) | Enkoder·dekoder — harakatni buklab, qayta yoyamiz | Chiziqli avtoenkoder (PCA), tor boʻgʻiz (bottleneck) oʻlchami, yashirin xarita va dastalar (yashirin oʻzgaruvchilar), titrashni yoʻqotish va toʻsilgan qismni tiklash, oz ma’lumot bilan aniqlash, yashirin fazoda yaratish | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.uz.html) | Soʻzdan harakatga — soʻz va imo-ishorani bitta xaritaga joylaymiz | Soʻzlar xaltasi, kontrastiv oʻrganish, umumiy xarita, jumla orqali harakatni topish · yaratish · ulash, soʻzlar xaltasining cheklovlari | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.uz.html) | "Raqsga tush!" buyrugʻidan raqs videosigacha — prompt Yordamchining raqsiga aylanguncha | Promptdan videogacha oltita bosqich, poza xaritasi va pozaga asoslangan generatsiya, video pleyer va yonma-yon koʻrish, harakat mosligini oʻlchash, seriya xulosasi | ★★★★★ |
 
 Qismlarni tartib bilan oʻqish tavsiya etiladi. Keyingi qism oldingi qismdagi chiziqcha odam va raqamlardan foydalanadi, ammo har bir qismni alohida oʻqish ham mumkin.
 
@@ -799,7 +799,7 @@ Manbani koʻrsatish namunasi: Ahn Sangsun, «AI harakatni qanday taniydi va yara
 Интерактивная серия объяснений из пяти срочных миссий, которые начинаются с камеры видеонаблюдения в переулке в два часа ночи: путь от распознавания движений до их генерации с самого начала.
 Мы начнём с того, что превратим человека, выбрасывающего мусор, в человечка-палочку и поймаем его; затем перевернём признаки и будем создавать движения, сжимать и разворачивать их кодировщиком и декодером, положим речь и движения на одну карту, а в конце пройдём весь путь, на котором одно слово «Танцуй» превращается в видео с танцем Ассистента.
 
-**Открыть сайт:** https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html
+**Открыть сайт:** https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html
 
 Автор · Ан Сансон (генеральный директор M-Robo Co., Ltd.)
 
@@ -814,22 +814,22 @@ Manbani koʻrsatish namunasi: Ahn Sangsun, «AI harakatni qanday taniydi va yara
 
 | Язык | Имена файлов | Открыть |
 |---|---|---|
-| 한국어 (основной) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/ |
-| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.en.html |
-| 中文 | `*.zh.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.zh.html |
-| 日本語 | `*.ja.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ja.html |
-| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.uz.html |
-| Русский | `*.ru.html` | https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/index.ru.html |
+| 한국어 (основной) | `index.html`, `5-1_cctv_litter.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/ |
+| English | `index.en.html`, `5-1_cctv_litter.en.html` … | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.en.html |
+| 中文 | `*.zh.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.zh.html |
+| 日本語 | `*.ja.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ja.html |
+| Oʻzbekcha | `*.uz.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.uz.html |
+| Русский | `*.ru.html` | https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/index.ru.html |
 
 ## Содержание
 
 | Часть | Название | О чём | Сложность |
 |---|---|---|---|
-| [5-1](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-1_cctv_litter.ru.html) | Выброс мусора на камере видеонаблюдения — превращаем человека в человечка-палочку и ловим | Изображение — это числа, обнаружение объектов и оценка позы, 13 суставов, 4 признака движения, правила против обучения, живая диспетчерская и воздержание от решения | ★☆☆☆☆ |
-| [5-2](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.ru.html) | От распознавания к созданию — переворачиваем стрелку таблицы признаков | Дискриминативная и генеративная модели, движение — это таблица (46 × 26), усреднение координат против усреднения углов, распределение данных, четыре генератора и оценки Эксперта | ★★☆☆☆ |
-| [5-3](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.ru.html) | Кодировщик и декодер — сжать и развернуть движение | Линейный автокодировщик (PCA), размер узкого места, латентная карта и ручки (латентные переменные), устранение дрожания и восстановление перекрытий, обнаружение по малому объёму данных, генерация в латентном пространстве | ★★★☆☆ |
-| [5-4](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-4_text_to_motion.ru.html) | От слов к движению — речь и жесты на одной карте | Мешок слов, контрастивное обучение, общая карта, найти · создать · склеить движение по предложению, ограничения мешка слов | ★★★★☆ |
-| [5-5](https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.ru.html) | От «Танцуй» к видео с танцем — как промпт стал танцем Ассистента | Шесть этапов от промпта до видео, карта позы и генерация по позе, видеоплеер и просмотр бок о бок, измерение процента совпадения движений, итоги серии | ★★★★★ |
+| [5-1](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-1_cctv_litter.ru.html) | Выброс мусора на камере видеонаблюдения — превращаем человека в человечка-палочку и ловим | Изображение — это числа, обнаружение объектов и оценка позы, 13 суставов, 4 признака движения, правила против обучения, живая диспетчерская и воздержание от решения | ★☆☆☆☆ |
+| [5-2](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-2_recognize_to_generate.ru.html) | От распознавания к созданию — переворачиваем стрелку таблицы признаков | Дискриминативная и генеративная модели, движение — это таблица (46 × 26), усреднение координат против усреднения углов, распределение данных, четыре генератора и оценки Эксперта | ★★☆☆☆ |
+| [5-3](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-3_encoder_decoder.ru.html) | Кодировщик и декодер — сжать и развернуть движение | Линейный автокодировщик (PCA), размер узкого места, латентная карта и ручки (латентные переменные), устранение дрожания и восстановление перекрытий, обнаружение по малому объёму данных, генерация в латентном пространстве | ★★★☆☆ |
+| [5-4](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-4_text_to_motion.ru.html) | От слов к движению — речь и жесты на одной карте | Мешок слов, контрастивное обучение, общая карта, найти · создать · склеить движение по предложению, ограничения мешка слов | ★★★★☆ |
+| [5-5](https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.ru.html) | От «Танцуй» к видео с танцем — как промпт стал танцем Ассистента | Шесть этапов от промпта до видео, карта позы и генерация по позе, видеоплеер и просмотр бок о бок, измерение процента совпадения движений, итоги серии | ★★★★★ |
 
 Рекомендуем читать по порядку. Следующая часть продолжает работать с человечками-палочками и числами из предыдущей, но каждую часть можно читать и отдельно.
 
