@@ -21,3 +21,17 @@
 - 받은 표지는 LANCZOS 1600×900 WebP(220KB 이하)로 `assets/img/cover_6-1.webp`, 장면은 1200×800 WebP(180KB 이하)
 - 공유 미리보기는 표지에서 1200×630으로 잘라 `assets/img/og_6-1.png`를 바꾼다 (지금은 코드로 그린 임시 그림)
 - `image-rendering:pixelated`를 직접 쓰지 않는다. 페이지에 픽셀 깨짐 보정 코드(px-fix v1)가 이미 들어 있다
+
+---
+
+# 6-2 그림 지시문
+
+## 6-2 표지 (1600×900)
+
+> Detailed 16-bit RPG pixel art drawn natively at 1600px wide, small dense pixels, white background, no text. A drawing desk in a bright animation lab. On the left, a black stick figure X1 (high ponytail, pink bow) stands in a waving pose on a sheet of paper; on the right, a pink-haired girl with twin buns, navy streaks, lavender hoodie and white lab coat stands in exactly the same waving pose. Between them, paper cut-out body parts (head, torso, arm and leg segments) are pinned with brass fasteners, and a black card with a colorful pose-map skeleton (OpenPose colors) leans against a lamp. The professor with teal glasses points at the matching poses; the fly researcher measures the arm with a ruler; the abacus robot holds a jump-pose card with a sweat drop.
+
+## 캐릭터 시트 고해상도판 (각 1200×800, 캐릭터마다 1장)
+
+> Detailed 16-bit RPG pixel art character turnaround sheet drawn natively at 1600px wide, small dense pixels, plain white background, no text. Front view, side view (facing right) and back view of 〔Haru: pink twin buns with navy streaks, blue eyes, lavender hoodie under a white lab coat, dark leggings, pink shoes / Sia: tall girl, long straight black hair to the waist, black dress with white apron and collar, black stockings / Moa: short girl with a large head, long wavy light-brown hair, white frilled headband, brown cardigan, white blouse, red bow, brown skirt with white apron, white socks〕, all three views the same height and the same relaxed standing pose with arms slightly away from the body.
+
+이 시트는 6-4에서 그림 생성 AI의 참고 그림으로 쓴다. 단색 배경, 같은 크기, 같은 자세를 지킨다.

@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성</title>
+<meta name="description" content="6-1 동작 라이브러리의 각도 표에 하루·시아·모아의 16비트 픽셀 그림을 입힌다. 조각 붙이기와 포즈 맵 그림 생성, 캐릭터 시트, 몸마다 다른 포즈 맵, 변신 영상의 첫·끝 장면을 직접 만들어 본다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지">
+<meta property="og:description" content="애니메이션 생성 시리즈 2편. 같은 각도 숫자로 하루·시아·모아를 움직이고, 변신 영상의 첫 장면·끝 장면을 만든다.">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-2.png">
+<meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-2_pixel_characters.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성">
+<meta name="citation_author" content="안상선">
+<meta name="dc.title" content="6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성">
+<meta name="dc.date" content="2026-12-13">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="dcterms.isPartOf" content="애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --wash:#f6f7fb; --wash2:#eef0f7; --rule:#dfe2ec; --rule2:#c9cede;
+  --text:#1d2030; --muted:#5d6278; --faint:#8a8fa3;
+  --teal:#0f766e; --teal-soft:#e2f3f1; --amber:#b7791f; --amber-soft:#fdf3e1; --red:#c2410c; --red-soft:#fdebe3;
+  --blue:#1d64c8; --blue-soft:#e6efff; --pink:#c0367a; --pink-soft:#fbe7f1; --violet:#6d4fc4; --violet-soft:#efeafe;
+  --warm:#ff6a3d; --cool:#22a7e0; --mid:#e0a800;
+  --font:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35}
+h3{font-size:19px;line-height:1.5}
+h4{font-size:16px}
+p{margin:0 0 12px;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+b,strong{font-weight:750}
+.muted{color:var(--muted)} .small{font-size:14px} .num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 상단 내비 */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:2px;align-items:center;overflow-x:auto;height:56px;scrollbar-width:thin}
+nav.top a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:7px}
+nav.top a:hover{background:var(--wash);color:var(--text)}
+nav.top .brand{font-weight:800;color:var(--text);margin-right:8px}
+/* 히어로 */
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--rule)}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;font-size:13.5px}
+.series .lab{font-weight:800;color:var(--teal);margin-right:4px;align-self:center}
+.series a,.series span.off{padding:3px 10px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--muted)}
+.series a.cur{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.series span.off{color:var(--faint);border-style:dashed}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.kicker{font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.02em;margin-bottom:8px}
+.lede{font-size:17.5px;color:#33374a;margin-top:14px}
+.byline{font-size:14px;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(#fbfcff,#f2f4fa);overflow:hidden}
+.stage canvas.pix{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.stage canvas.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:1px 8px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:10px;margin:22px 0 0}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:12px 12px 10px;background:var(--paper)}
+.kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.kpi.t b{color:var(--teal)} .kpi.a b{color:var(--amber)} .kpi.r b{color:var(--red)} .kpi.b b{color:var(--blue)} .kpi.p b{color:var(--pink)}
+.prereq{margin-top:18px;border-left:4px solid var(--teal);background:var(--teal-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;display:flex;flex-direction:column;gap:3px}
+/* 3줄 상자 */
+.three{border:2px solid var(--teal);border-radius:16px;padding:20px 22px;margin:30px 0 0;background:#fff}
+.three h2{font-size:20px;margin-bottom:10px}
+.three ol{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.three li{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.three li b{color:var(--teal)}
+.three .nocode{margin-top:12px;font-size:14px;color:var(--muted)}
+.three details{margin-top:8px;font-size:14px}
+.three summary{cursor:pointer;color:var(--blue)}
+/* 등장인물 */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;background:#fff}
+.cast .c img,.cast .c canvas{width:52px;height:52px;flex:none;border-radius:10px;background:var(--wash)}
+.cast .c b{display:block;font-size:14.5px} .cast .c span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+/* 단계 */
+section.level{padding:64px 0 8px}
+@media (min-width:860px){section.level{padding-top:88px}}
+.lvhead{margin-bottom:18px}
+.hexno{display:inline-flex;align-items:baseline;gap:8px;font-weight:900;font-size:15px;color:#fff;background:var(--teal);padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.hexno small{font-weight:700;font-size:13px;opacity:.9}
+.common .hexno{background:var(--violet)}
+.lvhead .sub{color:var(--muted);margin-top:8px;max-width:78ch}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagline span{font-size:12.5px;border:1px solid var(--rule2);border-radius:6px;padding:1px 8px;color:var(--muted);background:#fff}
+.doclead{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border-radius:14px;padding:14px 16px;margin:14px 0}
+.doclead img{width:54px;height:54px;flex:none;border-radius:12px;background:#fff}
+.doclead p{margin:0}
+.doclead .who{font-weight:800;font-size:13px;color:var(--teal);display:block}
+/* 대화 */
+.log{display:flex;flex-direction:column;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img,.say canvas{width:46px;height:46px;flex:none;border-radius:10px;background:var(--wash)}
+.bub{background:#fff;border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:9px 13px;font-size:15px;line-height:1.7;max-width:760px}
+.bub .who{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:1px}
+.say.doc .bub{border-color:#bfe3de;background:#f5fbfa} .say.asst .bub{border-color:#f3c6dc;background:#fff7fb}
+.say.fly .bub{border-color:#cfd8ea} .say.bot .bub{border-color:#ecd9b3;background:#fffbf2}
+.say.x .bub{border-color:#d9d9e3;background:#fafafd}
+.sys{font-family:var(--mono);font-size:13px;background:#1d2030;color:#d8f5ef;padding:10px 14px;border-radius:10px}
+.talk{margin:14px 0 10px;padding:12px 14px;border:1px dashed var(--rule2);border-radius:14px;background:#fcfcfe}
+.talk .ttl{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+/* 왜·수식 상자 */
+.duo>*,.split>*,.pair>*,.hero-grid>*,.cols>*,.map3>*{min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.why,.eq{border-radius:14px;padding:18px 20px;border:1px solid var(--rule)}
+.why{background:var(--amber-soft);border-color:#f0d7a8}
+.eq{background:var(--blue-soft);border-color:#c4d6f5}
+.why h4,.eq h4{margin-bottom:8px;font-size:16px}
+.why ol{margin:0;padding-left:20px} .why li{margin:4px 0}
+.why .easy{margin-top:10px;padding-top:10px;border-top:1px dashed #e3c48a;font-size:15px}
+.eq .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.eq .q img{width:44px;height:44px;border-radius:10px;background:#fff;flex:none}
+.eq .school{font-size:13.5px;color:var(--blue);font-weight:700;margin:8px 0 6px}
+.eq table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:8px;overflow:hidden}
+.eq td{border-top:1px solid #dce6f7;padding:6px 9px;vertical-align:top}
+.eq td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--blue);font-weight:700}
+.formula{font-family:var(--mono);font-size:15px;background:#fff;border:1px solid #c4d6f5;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.tryit{background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14.5px;border:1px solid #c4d6f5}
+.tryit .ln{margin:6px 0}
+/* 일상 비유 짝 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.pair>div{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+.pair .tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.tag.day{background:var(--pink-soft);color:var(--pink)} .tag.job{background:var(--teal-soft);color:var(--teal)}
+.tag.ok{background:var(--teal-soft);color:var(--teal)} .tag.no{background:var(--red-soft);color:var(--red)}
+.pair ul{margin:4px 0 0;padding-left:18px} .pair li{margin:4px 0}
+/* 패널·조작 */
+.panel{border:1px solid var(--rule);border-radius:16px;padding:16px;background:#fff;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.glabel{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
+.bt{border:1px solid var(--rule2);background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer;line-height:1.3}
+.bt:hover{background:var(--wash)}
+.bt[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.bt.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.range input{width:170px;accent-color:var(--teal)}
+.val{font-family:var(--mono);font-size:14px;min-width:52px;display:inline-block}
+.insight{margin-top:12px;font-size:15px;border-left:4px solid var(--teal);padding:8px 12px;background:var(--teal-soft);border-radius:0 10px 10px 0}
+.insight p{margin:2px 0}
+.insight .r{color:var(--red)} .insight .g{color:var(--teal)}
+.explain{border-radius:14px;background:var(--wash);padding:16px 20px;margin:14px 0}
+.explain h4{margin-bottom:6px}
+.explain ol,.explain ul{margin:4px 0;padding-left:20px} .explain li{margin:4px 0}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+svg.fk{width:100%;height:auto;display:block;background:#fbfcff;border-radius:12px;border:1px solid var(--rule)}
+.readout{font-family:var(--mono);font-size:14px;background:var(--wash);border-radius:10px;padding:10px 12px;line-height:1.75;overflow-x:auto}
+.readout b{color:var(--teal)}
+canvas.graph{display:block;width:100%;height:170px;margin-top:10px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+/* 표 */
+.tw{overflow-x:auto}
+table.tb{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tb th,.tb td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+.tb th{background:var(--wash);font-size:13.5px;color:var(--muted)}
+.tb td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.tb tr.hl td{background:#fff8e6}
+.datarow{font-family:var(--mono);font-size:13px}
+.datarow td,.datarow th{text-align:center;padding:5px 4px;white-space:nowrap}
+.datarow th{font-family:var(--font);font-size:11.5px;line-height:1.3}
+.datarow td.chg{background:#fff1c9}
+/* 필름 띠 */
+.film{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.film button{flex:none;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px;cursor:pointer;text-align:center;font-size:11.5px;color:var(--muted)}
+.film button[aria-current="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft);color:var(--teal);font-weight:700}
+.film canvas{display:block;width:84px;height:84px;image-rendering:pixelated}
+/* 대결 */
+.duel{border:2px solid var(--violet);border-radius:18px;padding:18px;background:#fbfaff}
+.duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:700px){.duel .sides{grid-template-columns:1fr}}
+.duel .side{border:1px solid var(--rule);border-radius:14px;padding:12px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.duel .side img{width:56px;height:56px;border-radius:12px;background:var(--wash);flex:none}
+.duel .side p{margin:2px 0;font-size:15px}
+.duel .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.verdict{margin-top:12px;border-radius:12px;padding:12px 14px;background:#fff;border:1px solid var(--rule)}
+.aicheck{border:2px dashed var(--amber);border-radius:14px;padding:14px 16px;margin:14px 0;background:#fffdf7}
+.aicheck h4{color:var(--amber);margin-bottom:6px}
+.aicheck details{margin-top:8px} .aicheck summary{cursor:pointer;font-weight:700}
+/* 퀴즈 */
+.check{margin:16px 0 0;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:#fff}
+.check summary{cursor:pointer;font-weight:700}
+.check p{margin:8px 0 2px}
+.quiz details{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.quiz summary{cursor:pointer;font-weight:700}
+/* 내려받기 */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.dl a{display:block;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--text);background:#fff}
+.dl a:hover{border-color:var(--teal)}
+.dl a b{display:block} .dl a span{font-size:13px;color:var(--muted)}
+/* 코드 */
+.codepanel{border:1px solid var(--rule);border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--wash);border-bottom:1px solid var(--rule)}
+.codehead b{display:block} .codehead span{font-size:13px;color:var(--muted)}
+.codebtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.codenote{padding:10px 14px 0;font-size:14.5px;margin:0}
+details.codefold{margin:0 14px 12px}
+details.codefold>summary{cursor:pointer;color:var(--blue);font-size:14px;padding:6px 0}
+pre.code{margin:0;max-height:440px;overflow:auto;background:#1d2030;color:#e6e6f0;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;border-radius:10px}
+.cm-k{color:#ff9ad5}.cm-s{color:#9be89b}.cm-c{color:#8f95b2;font-style:italic}
+.runtxt{white-space:pre;font-family:var(--mono);font-size:12.5px;background:#f7f8fc;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 14px;overflow-x:auto;line-height:1.6}
+figure.runshot{margin:0 0 14px} figure.runshot figcaption{font-size:13px;color:var(--muted);padding:6px 14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1d2030;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.pcard{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard .use{font-size:13.5px;color:var(--muted)}
+.pcard pre{white-space:pre-wrap;font-family:var(--font);font-size:13.5px;background:var(--wash);border-radius:10px;padding:10px;margin:0;max-height:220px;overflow:auto}
+.pcard .tip{font-size:13px;color:var(--amber)}
+.note{font-size:13.5px;color:var(--muted)}
+.reflist{padding-left:20px} .reflist li{margin:6px 0;font-size:14.5px}
+.str{font-size:12px;font-weight:800;border-radius:5px;padding:0 6px;white-space:nowrap}
+.str.s3{background:var(--teal-soft);color:var(--teal)} .str.s2{background:var(--amber-soft);color:var(--amber)} .str.s1{background:var(--wash2);color:var(--muted)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){.map3{grid-template-columns:1fr}}
+.map3>div{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff}
+.map3 .ic{font-size:12.5px;font-weight:800;color:var(--violet)}
+h3.th3{margin:22px 0 8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:760px){.cols{grid-template-columns:1fr}}
+/* 다음 미션 */
+.morph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:700px){.morph{grid-template-columns:1fr}}
+.morph>div{border:1px solid var(--rule);border-radius:14px;padding:10px;background:#fff;text-align:center}
+.morph .pairimg{display:flex;align-items:center;justify-content:center;gap:6px}
+.morph canvas,.morph img{width:84px;height:84px;image-rendering:pixelated;border-radius:10px;background:var(--wash)}
+.morph .arrow{font-size:20px;color:var(--teal);font-weight:900}
+.morph b{display:block;margin-top:6px}
+.flowrow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:12px;font-size:14px;text-align:center}
+@media (max-width:700px){.flowrow{grid-template-columns:1fr}.flowrow .ar{transform:rotate(90deg)}}
+.flowrow>div{border:1px solid var(--rule);border-radius:12px;padding:10px;background:#fff}
+.flowrow .ar{color:var(--teal);font-weight:900}
+/* 아웃트로 */
+.outro{margin-top:80px;background:var(--wash);padding:46px 0 40px;border-top:1px solid var(--rule)}
+.outro .ow{max-width:980px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.outro .stage2{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:16px;align-items:center}
+@media (max-width:800px){.outro .stage2{grid-template-columns:1fr}}
+.outro nav.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.outro nav.nav a{border:1px solid var(--rule2);background:#fff;border-radius:10px;padding:8px 14px;text-decoration:none;color:var(--text);font-weight:700}
+.outro .sp{flex:1}
+footer{padding:26px 0 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+/* 용어 말풍선 */
+.jt{border-bottom:2px dotted #e0a800;cursor:help}
+#tip{position:fixed;z-index:60;max-width:320px;background:#1d2030;color:#fff;font-size:13.5px;line-height:1.6;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s}
+#tip.on{opacity:1} #tip b{display:block;font-size:14px} #tip small{display:block;color:#b9c0d8;margin-bottom:4px}
+/* 지식 색인 (kgx.js) */
+.kgx-sec{padding:50px 0 10px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)} .kgx-sub{color:var(--muted)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.three li{grid-template-columns:1fr;gap:0}body{font-size:16px}}
+@media print{nav.top{display:none}.stage canvas{max-height:300px}}
+</style>
+<style>
+.pal{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.sw{display:inline-flex;align-items:center;gap:5px}.sw i{width:16px;height:16px;border-radius:4px;border:1px solid var(--rule2);display:inline-block}
+.morphpair{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.morphpair{grid-template-columns:1fr}}
+.morphpair figure{margin:0}.morphpair figcaption{font-size:13px;color:var(--muted);margin-top:4px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+textarea.prompt{width:100%;min-height:96px;font-family:var(--mono);font-size:13px;border:1px solid var(--rule2);border-radius:10px;padding:10px;margin-top:10px;resize:vertical}
+canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-radius:12px;margin:0 auto;background:#000}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}.cmp th,.cmp td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}.cmp th{background:var(--wash);font-size:13.5px;color:var(--muted)}
+</style>
+<script type="application/json" id="page-meta">{"title":"6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성","number":"02","series":"애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지","date":"2026-12-13","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:method/cutout-animation","lab:concept/character-sheet","lab:concept/pose-map","lab:method/pose-conditioned-generation","lab:concept/first-last-frames"],"basedOn":[],"educationalLevel":"입문~중급","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-2_pixel_characters.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html","suggestedCitation":"안상선 (2026). 6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성. 애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지, v1.0."}</script>
+</head>
+<body>
+<nav class="top" aria-label="이 페이지의 목차">
+  <div class="wrap">
+    <a class="brand" href="#top">6-2 픽셀 캐릭터</a>
+    <a href="#brief">지령</a><a href="#two">두 길</a><a href="#sheet">캐릭터 시트</a><a href="#cut">조각 붙이기</a><a href="#pose">포즈 맵</a><a href="#duel">대결</a><a href="#morph">첫·끝 장면</a><a href="#next">한계와 다음</a><a href="#code">코드</a><a href="#teach">교육자 TIP</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="series" id="series" data-cur="6-2" aria-label="애니메이션 생성 시리즈 목록"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">애니메이션 생성 · 6-2 · 긴급 미션</div>
+        <h1>키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지</h1>
+        <p class="lede">6-1에서 모은 동작은 숫자 표다. 이제 그 숫자에 겉모습을 입힌다. 같은 숫자 12개로 하루·시아·모아가 함께 움직이게 하는 길은 둘이다. <b>그림을 조각내어 뼈대에 붙이거나, 포즈 맵을 주고 AI에게 그리게 하거나.</b> 두 길을 모두 해 보고, 마지막에 X1이 하루로 변신하는 영상의 첫 장면과 끝 장면을 직접 만든다.</p>
+        <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
+      </div>
+      <figure style="margin:0"><div class="stage" id="heroStage">
+        <canvas class="pix" id="cHero" width="320" height="156" aria-label="하루, 시아, 모아가 나란히 춤추는 픽셀 애니메이션"></canvas>
+        <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
+      </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>6-1의 "춤" 숫자 그대로. 그림 조각만 붙였다</span><button class="bt" id="heroBones" aria-pressed="false">뼈대 겹쳐 보기</button></figcaption></figure>
+    </div>
+    <section class="kpis" style="--n:6" aria-label="이 페이지의 숫자 요약">
+      <div class="kpi t"><b>12</b><span>프레임마다 바뀌는 숫자 (6-1과 같음)</span></div>
+      <div class="kpi b"><b>3</b><span>캐릭터 (하루·시아·모아)</span></div>
+      <div class="kpi"><b>2</b><span>겉모습을 입히는 길 (조각 붙이기·그림 생성)</span></div>
+      <div class="kpi a"><b>−19.2%</b><span>X1 포즈 맵으로 모아를 그릴 때 목~머리 길이 (코드 1)</span></div>
+      <div class="kpi r"><b>63.0cm</b><span>끝 장면만 점프 꼭대기로 바꿀 때 관절 평균 어긋남 (코드 1)</span></div>
+      <div class="kpi p"><b>0.0cm</b><span>같은 키 포즈로 만든 첫·끝 장면의 어긋남</span></div>
+    </section>
+    <aside class="prereq" aria-label="먼저 읽으면 좋은 편">
+      <b>먼저 읽으면 좋은 편</b>
+      <span><a href="6-1_motion_library.html">6-1 동작 라이브러리</a> — 이 편의 모든 그림은 6-1의 각도 표에서 나온다. 특히 섹션 6 "위치 저장 대 각도 저장"</span>
+      <span><a href="https://adminmrobo.github.io/ai_rendering/part3/3-5_any_angle_assistant.html" target="_blank" rel="noopener">AI 렌더링 3-5 어느 각도에서든 조수</a> — 여러 각도의 기준 그림과 "자리·크기 맞추기". 섹션 3과 이어진다</span>
+    </aside>
+
+    <section class="three" aria-labelledby="three-h">
+      <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+      <ol>
+        <li><b>무엇을</b><span>6-1의 동작 숫자 표에 하루·시아·모아의 픽셀 그림을 입힌다. 변신 영상에 쓸 첫 장면(막대 인형)과 끝 장면(캐릭터)을 같은 포즈로 만든다.</span></li>
+        <li><b>왜 중요한가</b><span>AI 영상 도구는 첫·끝 장면의 포즈가 다를수록 몸을 뭉개기 쉽다. 같은 숫자에서 뽑은 두 장면은 관절이 하나도 어긋나지 않는다.</span></li>
+        <li><b>현장에서는</b><span>2D 게임은 그림 조각을 뼈대에 붙여 움직이고, 그림 생성 AI는 포즈 맵으로 자세를 받는다. 둘 다 "자세는 숫자, 겉모습은 그림"으로 나눈다.</span></li>
+      </ol>
+      <p class="nocode">코드와 수식을 몰라도 됩니다. 버튼만 눌러도 끝까지 따라올 수 있고, 만든 그림은 바로 내려받을 수 있어요.</p>
+      <details><summary>이 페이지의 영어 약어·이름 풀이 (눌러서 펼치기)</summary>
+        <p style="margin:6px 0 0"><b>OpenPose</b> 사람 사진에서 관절을 찾는 도구. 이 도구의 색 규칙이 포즈 맵의 표준이 되었다 · <b>ControlNet</b> 포즈 맵 같은 조건 그림을 받아 그 모양대로 그림을 만드는 방법 · <b>Flow</b> Google의 AI 영상 도구. 첫·끝 장면으로 영상을 만든다 · <b>PNG</b> 그림 파일 형식</p></details>
+    </section>
+
+    <h2 style="font-size:20px;margin-top:30px">등장인물</h2>
+    <div class="cast">
+      <div class="c"><img src="assets/chars/doc_front.webp" alt="박사"><div><b>박사</b><span>연구실 책임자. 오늘도 순서부터</span></div></div>
+      <div class="c"><img src="assets/chars/asst_smile.webp" alt="하루"><div><b>하루 (조수)</b><span>오늘의 모델. X1이 하루가 된다</span></div></div>
+      <div class="c"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>의심 담당. 비율을 잰다</span></div></div>
+      <div class="c"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div><b>주판봇</b><span>확신 담당. 멋을 먼저 본다</span></div></div>
+      <div class="c"><img src="assets/chars/sia_smile.webp" alt="시아"><div><b>시아</b><span>X2의 겉모습. 다리가 가장 길다</span></div></div>
+      <div class="c"><img src="assets/chars/moa_smile.webp" alt="모아"><div><b>모아</b><span>X3의 겉모습. 키가 작고 머리가 크다</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 지령 ============ -->
+<section class="level" id="brief">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">1<small>지령</small></div>
+    <h2>"숫자 표에 얼굴을 달아라" — 변신 영상의 재료 만들기</h2>
+    <p class="sub">6-1의 라이브러리는 동작만 있고 얼굴이 없다. 이번 지령은 그 숫자에 하루·시아·모아의 겉모습을 입히고, AI 영상 도구에 넣을 첫 장면과 끝 장면을 준비하는 것이다.</p>
+    <div class="tagline"><span>방법: 조각 붙이기 · 포즈 맵</span><span>설정: 16비트 픽셀아트</span><span>결과물: 첫·끝 장면 PNG</span></div>
+  </div>
+  <div class="log">
+    <div class="sys">[SYSTEM] 13:00 · 애니메이션 생성 2번 지령. 입력: 6-1 동작 라이브러리(각도 표). 목표: X1→하루, X2→시아, X3→모아의 같은 포즈 그림. 결과물: 변신 영상의 첫 장면·끝 장면 한 쌍.</div>
+    <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>회사에서 캐릭터 광고를 맡았다고 해 봐요. 장면마다 AI에게 "하루가 손 흔드는 그림"을 따로 부탁하면 매번 팔 높이가 달라요. 그래서 오늘은 <b>자세는 6-1의 숫자로 정해 두고, 그림은 거기에 맞춰 입히는</b> 연습을 합니다.</div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>드디어 제 차례네요! 그런데 저는 X1보다 머리가 커 보이는데, 같은 숫자로 괜찮아요?</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>머리는 그림 조각의 크기 문제고, 관절 위치는 뼈 길이 문제야. 둘을 섞으면 안 돼. 섹션 6에서 숫자로 보자.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>AI한테 "하루로 변신해서 점프!"라고 한 번에 시키면 되지 않나요? 그게 제일 멋있잖아요.</div></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 오늘 만드는 결과물 두 가지는?</summary><p>① 같은 각도 숫자로 움직이는 하루·시아·모아의 픽셀 그림, ② 변신 영상에 쓸 첫 장면(막대 인형)과 끝 장면(캐릭터) 한 쌍. 둘 다 6-1의 각도 표에서 나온다.</p></details>
+</div>
+</section>
+
+<!-- ============ 2 두 길 ============ -->
+<section class="level" id="two">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">2<small>두 길</small></div>
+    <h2>겉모습을 입히는 두 길 — 조각 붙이기와 그림 생성</h2>
+    <p class="sub">숫자로 정한 자세에 그림을 입히는 방법은 크게 둘이다. 계산으로 그림 조각을 돌리는 길, 그리고 자세 그림(포즈 맵)을 조건으로 주고 AI가 새로 그리는 길.</p>
+    <div class="tagline"><span>방법: 조각 붙이기 vs 포즈 조건 생성</span><span>일상: 종이 인형 vs 화가에게 주문</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_think.webp" alt="박사"><p><span class="who">박사의 질문</span>같은 자세의 그림 100장이 필요해요. 종이 인형을 할핀으로 고정해 100번 자세를 바꿔 찍을까요, 화가에게 자세 그림을 보여 주며 100장을 부탁할까요? 무엇을 얻고 무엇을 잃을까요?</p></div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="cmp">
+      <thead><tr><th></th><th>① 조각 붙이기 (계산)</th><th>② 포즈 맵 + 그림 생성 (AI)</th></tr></thead>
+      <tbody>
+        <tr><td><b>하는 일</b></td><td>캐릭터를 머리·몸통·팔다리 조각으로 나눠 뼈에 붙이고, 각도대로 돌린다</td><td>포즈 맵(자세 그림)과 참고 그림을 주면 AI가 그 자세로 새로 그린다 <a href="#ref-controlnet">[R2]</a></td></tr>
+        <tr><td><b>얼굴·옷의 일관성</b></td><td>모든 프레임이 같은 조각이라 언제나 같다</td><td>그림마다 조금씩 달라질 수 있어 확인이 필요하다 (6-4)</td></tr>
+        <tr><td><b>그림의 섬세함</b></td><td>조각이 돌기만 하므로 옷 주름·머리카락의 흔들림이 없다</td><td>주름·빛·표정까지 그려 훨씬 풍부하다</td></tr>
+        <tr><td><b>자세의 정확도</b></td><td>숫자 그대로라 정확하다</td><td>포즈 맵을 따르지만 손·발이 틀릴 수 있다</td></tr>
+        <tr><td><b>이 시리즈에서</b></td><td>섹션 3·4: 캐릭터 시트와 재생기, 섹션 7의 끝 장면</td><td>섹션 5·6: 포즈 맵 만들기, 6-3부터 AI 영상 도구</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">①은 할핀으로 관절을 고정한 종이 인형이다. 몇 번을 움직여도 얼굴은 그대로다. ②는 자세 사진을 보여 주고 화가에게 그려 달라는 주문이다. 훨씬 멋지지만, 화가가 매번 조금씩 다르게 그린다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">2D 게임과 웹 애니메이션은 ①을 많이 쓴다(뼈대 기반 2D 애니메이션). 그림 생성 AI로 캐릭터 그림을 만드는 팀은 ②로 자세를 맞춘다. 이 편은 ①로 정확한 기준 그림을 만들고, ②에 넣을 포즈 맵을 준비한다.</p></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 프레임마다 얼굴이 바뀌면 안 되는 장면에는 어느 길이 유리한가?</summary><p>① 조각 붙이기. 같은 조각을 돌리기만 하므로 얼굴과 옷이 모든 프레임에서 같다. ②는 섬세하지만 그림마다 확인해야 한다.</p></details>
+</div>
+</section>
+
+<!-- ============ 3 캐릭터 시트 ============ -->
+<section class="level" id="sheet">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">3<small>캐릭터 시트</small></div>
+    <h2>캐릭터 시트 — 앞·옆·뒤를 같은 뼈대로</h2>
+    <p class="sub">캐릭터를 움직이기 전에 기준 그림부터 정한다. 앞·옆·뒤를 같은 크기, 같은 자세로 그린 캐릭터 시트다. 이 페이지의 시트는 그림 세 장이 모두 같은 각도 숫자에서 나온다.</p>
+    <div class="tagline"><span>설정: 서 있기 0프레임</span><span>16비트: 작은 팔레트와 외곽선</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_front.webp" alt="박사"><p><span class="who">박사의 질문</span>캐릭터 상품을 만드는 회사는 디자이너가 바뀌어도 같은 캐릭터가 나오도록 "설정화"를 둬요. AI에게 캐릭터를 맡길 때도 똑같아요. 기준 그림이 없으면 무엇을 보고 같다, 다르다를 판정할까요?</p></div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say asst"><img src="assets/chars/asst_smile.webp" alt="하루"><div class="bub"><span class="who">하루</span>"뼈대 보기"를 누르면 제 몸 안의 X1이 보여요. 옷은 뼈를 따라 붙어 있을 뿐이에요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>아래 "실제로 쓴 색"도 봐. 16비트 게임 캐릭터는 색을 적게 써야 그 느낌이 나.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cSheet" width="320" height="156" aria-label="고른 캐릭터를 앞, 옆, 뒤에서 그린 픽셀 캐릭터 시트"></canvas><canvas class="ov" id="oSheet" aria-hidden="true"></canvas></div>
+    <div class="pal" id="sheetPal" aria-label="이 캐릭터의 팔레트"></div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">캐릭터</span><button class="bt" data-sc="haru" aria-pressed="true">하루 (X1)</button><button class="bt" data-sc="sia" aria-pressed="false">시아 (X2)</button><button class="bt" data-sc="moa" aria-pressed="false">모아 (X3)</button></div>
+      <div class="group"><button class="bt" id="sheetBones" aria-pressed="false">뼈대 보기</button></div>
+    </div>
+    <section class="kpis" id="kSheet" style="--n:4"></section>
+    <div class="insight" id="insSheet" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">옷 가게의 마네킹 셋에게 각자 옷을 입혀 두는 것이다. 마네킹(뼈대)의 키와 팔 길이가 다르니, 옷(그림 조각)도 마네킹에 맞춘다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">캐릭터 시트는 그림 생성 AI의 "참고 그림"으로도 쓴다. AI 렌더링 3-5에서 여러 각도의 기준 사진으로 학습하자 알아보는 정확도가 크게 오른 것과 같은 이유다. Google Flow도 참고 그림은 단색 배경이 좋다고 안내한다 <a href="#ref-flow-faq">[R5]</a>.</p></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 뒷모습은 어떻게 만들었나?</summary><p>앞모습과 같은 각도 숫자로 관절을 계산한 뒤 좌우를 뒤집고, 얼굴 대신 뒷머리 조각을 그렸다. 새 자세를 만든 것이 아니라 보는 방향만 바꾼 것이다.</p></details>
+</div>
+</section>
+
+<!-- ============ 4 조각 붙이기 ============ -->
+<section class="level" id="cut">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">4<small>조각 붙이기</small></div>
+    <h2>그림 조각을 뼈에 붙인다 — 숫자 12개로 셋을 움직이기</h2>
+    <p class="sub">조각은 뼈 하나에 하나씩 붙는다. 뼈가 돌면 조각도 돌고, 관절이 옮겨지면 조각도 옮겨진다. 조각의 모양은 절대 바뀌지 않는다. 그래서 모든 프레임에서 하루는 하루다.</p>
+    <div class="tagline"><span>방법: 2D 뼈대 애니메이션</span><span>수학: 회전</span><span>결과물: 스프라이트 시트 (코드 2)</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_think.webp" alt="박사"><p><span class="who">박사의 질문</span>팔 조각의 끝 모서리는 팔이 몇 도로 돌았을 때 어디에 있을까요? 조각마다 이걸 계산할 수 있으면, 숫자 12개만으로 그림 전체를 움직일 수 있어요.</p></div>
+  <div class="duo">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <ol>
+        <li><b>문제 상황</b> — 걷기 24프레임을 캐릭터 셋으로 그리면 72장이다. 동작이 일곱 개면 수백 장이 된다.</li>
+        <li><b>앞 방법의 한계</b> — 한 장씩 그리면 느리고, 프레임마다 얼굴과 옷이 조금씩 달라진다.</li>
+        <li><b>해법</b> — 캐릭터를 기본 조각 17개(장식을 더하면 19~20개)로 나눠 한 번만 그리고, 6-1의 각도 표로 조각을 돌려 붙인다. 동작이 늘어도 그림은 늘지 않는다.</li>
+      </ol>
+      <p class="easy"><b>쉽게 말하면</b> — 할핀으로 관절을 고정한 종이 인형을 사진으로 한 장씩 찍는 것. 인형 하나로 동작은 얼마든지 만들 수 있다.</p>
+    </div>
+    <div class="eq">
+      <h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/chars/asst_shock.webp" alt="하루"><p style="margin:0"><b>하루:</b> 조각이 "뼈를 따라 돈다"는 건 알겠는데, 모서리 점 위치는 어떻게 구해요?</p></div>
+      <p class="school">학교 수학으로 보면 — 삼각함수와 좌표 평면의 회전</p>
+      <div class="formula">모서리 = 관절 + u × (sin ψ, −cos ψ) + v × (cos ψ, sin ψ)</div>
+      <table>
+        <tr><td>ψ</td><td>뼈가 가리키는 방향 (6-1과 같이 아래에서 잰 각도)</td></tr>
+        <tr><td>u</td><td>모서리가 뼈를 따라 얼마나 떨어져 있나 (뼈 방향 거리)</td></tr>
+        <tr><td>v</td><td>모서리가 뼈 옆으로 얼마나 떨어져 있나 (뼈와 직각인 방향 거리)</td></tr>
+        <tr><td>(cos ψ, sin ψ)</td><td>뼈와 직각인 방향. 뼈 방향을 90° 돌린 것</td></tr>
+      </table>
+      <div class="tryit"><b>숫자로 한 번 해 보기</b> (하루의 위팔 조각, 어깨 (0, 0), ψ = 90°, 조각 끝 모서리 u = 0.16, v = 0.02)
+        <div class="ln">① 뼈 방향 = (sin 90°, −cos 90°) = (1, 0), 직각 방향 = (cos 90°, sin 90°) = (0, 1)</div>
+        <div class="ln">② 모서리 = (0, 0) + 0.16 × (1, 0) + 0.02 × (0, 1) = <b>(0.16, 0.02)</b></div>
+        <div class="ln">③ 팔을 0°(아래)로 내리면: 뼈 방향 (0, −1), 직각 방향 (1, 0) → 모서리 = <b>(0.02, −0.16)</b>. 조각이 통째로 90° 돌았다.</div>
+      </div>
+      <div class="q" style="margin:10px 0 0"><img src="assets/chars/asst_spark.webp" alt="하루"><p style="margin:0"><b>하루:</b> 조각 안에서의 자리(u, v)는 그대로고, 뼈 방향만 바뀌는 거군요. 그래서 제 얼굴이 안 바뀌는구나!</p></div>
+    </div>
+  </div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>조각이면 관절이 꺾일 때 틈이 생기지 않나요? 팔꿈치가 뚝 끊길 것 같은데요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"관절 틈"을 켜 봐. 실제로 생기는 문제야. 그리고 "조각 색칠"로 조각이 몇 개인지 세어 봐.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cCut" width="320" height="160" aria-label="고른 동작을 하는 픽셀 캐릭터 애니메이션"></canvas><canvas class="ov" id="oCut" aria-hidden="true"></canvas></div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">동작</span><span id="cutClips" class="group"></span></div>
+      <div class="group"><span class="glabel">캐릭터</span><button class="bt" data-cw="haru" aria-pressed="true">하루</button><button class="bt" data-cw="sia" aria-pressed="false">시아</button><button class="bt" data-cw="moa" aria-pressed="false">모아</button><button class="bt" data-cw="all" aria-pressed="false">셋 다</button></div>
+    </div>
+    <div class="ctrl" style="border-top:0;margin-top:0">
+      <div class="group"><button class="bt primary" id="cutPlay">❚❚ 정지</button><button class="bt" id="cutMove" aria-pressed="true">이동</button></div>
+      <div class="group"><span class="glabel">보기</span><button class="bt" id="cutBones" aria-pressed="false">뼈대</button><button class="bt" id="cutParts" aria-pressed="false">조각 색칠</button><button class="bt" id="cutGaps" aria-pressed="false">관절 틈</button></div>
+    </div>
+    <section class="kpis" id="kCut" style="--n:4"></section>
+    <div class="insight" id="insCut" aria-live="polite"></div>
+  </section>
+  <div class="explain">
+    <h4>이 결과를 읽는 법</h4>
+    <ol>
+      <li><b>숫자는 6-1 그대로</b>: 그림을 입혀도 프레임마다 바뀌는 숫자는 12개다. 동작을 늘리려면 6-1의 라이브러리에 키 포즈만 더하면 된다.</li>
+      <li><b>조각 19~20개</b>: 기본 17개(뒷머리, 허벅지·정강이 4, 신발 2, 몸통, 위팔·아래팔 4, 손 2, 목, 머리, 앞머리)에 장식이 더해진다. 하루는 후드와 쪽머리(옆모습에서는 쪽머리 하나), 시아는 치마와 앞치마 둘, 모아는 치마·앞치마·블라우스다.</li>
+      <li><b>관절 틈</b>: 조각을 이어 붙이는 방식의 약점이다. 둥근 끝(이 페이지의 기본)이나 관절 덮개 조각으로 가린다.</li>
+      <li><b>잃는 것</b>: 조각은 돌기만 하므로 치마가 다리를 따라 펄럭이지 않고, 머리카락도 흔들리지 않는다. 이 섬세함은 6-3에서 AI 영상 도구가 채운다.</li>
+    </ol>
+  </div>
+  <details class="codefold check"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <p><code>draw_char(dr, ck, f, view, ox, gy, S)</code> — 각도 묶음 f로 관절을 계산하고 조각을 뒤에서 앞 순서로 그린다 · <code>sprite_sheet(ck, clip)</code> — 한 동작의 모든 프레임을 한 장에 8열로 모은다. 전체는 아래 코드 2에 있다.</p></details>
+  <details class="check"><summary>확인 질문 · 조각 붙이기에서 동작을 하나 더하려면 무엇을 새로 만들어야 하나?</summary><p>그림은 필요 없다. 6-1 라이브러리에 새 동작의 키 포즈 숫자만 더하면, 하루·시아·모아 모두 그 동작을 할 수 있다.</p></details>
+</div>
+</section>
+
+<!-- ============ 5 포즈 맵 ============ -->
+<section class="level" id="pose">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">5<small>포즈 맵</small></div>
+    <h2>AI에게 자세를 알려 주는 그림 — 포즈 맵 만들기</h2>
+    <p class="sub">그림 생성 AI는 숫자 표를 읽지 못한다. 그래서 자세를 그림으로 바꿔 준다. 검은 바탕에 뼈마다 정해진 색 막대를 그린 포즈 맵이다. 6-1의 키 포즈 어느 것이든 1초 만에 만들어 내려받을 수 있다.</p>
+    <div class="tagline"><span>방법: 포즈 조건 생성</span><span>규칙: OpenPose 색</span><span>결과물: 1024×1024 PNG</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_front.webp" alt="박사"><p><span class="who">박사의 질문</span>외국 화가에게 말이 안 통할 때는 어떻게 자세를 알려 줄까요? 막대 인형을 그려 보여 주면 되죠. 다만 왼팔인지 오른팔인지 헷갈리지 않게 색을 정해 두면 더 좋겠죠.</p></div>
+  <section class="panel">
+    <div class="split">
+      <canvas class="posemap" id="cPose" aria-label="검은 바탕에 색 막대로 그린 포즈 맵"></canvas>
+      <div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">동작</span><span id="poseClips" class="group"></span></div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">키 포즈</span><span id="poseKeys" class="group"></span></div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">몸</span><button class="bt" data-pb="X1" aria-pressed="true">X1 (하루)</button><button class="bt" data-pb="X2" aria-pressed="false">X2 (시아)</button><button class="bt" data-pb="X3" aria-pressed="false">X3 (모아)</button><button class="bt" data-pb="all" aria-pressed="false">겹쳐 보기</button></div>
+        <button class="bt primary" id="poseDl">포즈 맵 PNG 내려받기 (1024×1024)</button>
+        <div class="insight" id="insPose" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">미용실에 가져가는 "이 머리로 해 주세요" 사진이다. 다만 사진 대신 색 막대 그림이라, 얼굴과 옷은 전혀 알려 주지 않고 <b>자세만</b> 알려 준다. 얼굴과 옷은 참고 그림이 맡는다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">ControlNet 같은 포즈 조건 방법은 OpenPose 색 규칙의 포즈 맵을 받는다 <a href="#ref-controlnet">[R2]</a>. 이 페이지의 포즈 맵은 관절 13점과 목·골반으로 그렸다. 눈·귀·손가락이 없는 단순판이다.</p></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 포즈 맵에서 오른팔과 왼팔의 색을 다르게 하는 이유는?</summary><p>막대만 있으면 앞모습인지 뒷모습인지, 어느 쪽 팔인지 AI가 헷갈린다. 색을 정해 두면 "주황~노랑은 오른팔"처럼 구별할 수 있다.</p></details>
+</div>
+</section>
+
+<!-- ============ 6 대결 ============ -->
+<section class="level" id="duel">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">6<small>대결</small></div>
+    <h2>대결 — 포즈 맵 하나로 셋 다 그릴까, 몸마다 뽑을까</h2>
+    <p class="sub">주판봇은 X1의 포즈 맵 하나로 하루·시아·모아를 다 그리자고 한다. 초파리 연구원은 캐릭터마다 자기 뼈대로 포즈 맵을 다시 뽑자고 한다. 춤 12프레임으로 모아를 그려 비교한다.</p>
+  </div>
+  <div class="duel">
+    <div class="sides">
+      <div class="side"><img src="assets/chars/robo_calc.webp" alt="주판봇"><div><b>주판봇 · 포즈 맵 하나로</b><p>"자세는 똑같잖아요. 하나만 만들고 크기만 맞추면 됩니다."</p></div></div>
+      <div class="side"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div><b>초파리 연구원 · 몸마다 포즈 맵</b><p>"포즈 맵에는 뼈 길이가 들어 있어. AI는 그 길이대로 몸을 그린다고."</p></div></div>
+    </div>
+    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">주판봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">상관없다</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
+    <div id="duelBody" hidden>
+      <div class="stage" style="margin-top:14px"><canvas class="pix" id="cDuel" width="320" height="156" aria-label="X1의 포즈 맵으로 그린 모아와 X3의 포즈 맵으로 그린 모아를 나란히 놓은 픽셀 그림"></canvas><canvas class="ov" id="oDuel" aria-hidden="true"></canvas></div>
+      <div class="tw" style="margin-top:12px"><table class="tb" id="duelTab"></table></div>
+      <div class="verdict" id="duelVerdict"></div>
+    </div>
+  </div>
+  <div class="aicheck">
+    <h4>AI 판단 코너 — AI가 그린 모아, 그대로 믿어도 될까?</h4>
+    <p style="margin:0">X1의 포즈 맵과 모아의 참고 그림을 함께 넣었더니, AI가 모아다운 얼굴과 옷을 그려 왔다. 그런데 키에 비해 다리가 길고 목이 짧아 보인다. 그림만 보고는 무엇이 잘못됐는지 알기 어렵다. 무엇을 확인해야 할까?</p>
+    <details><summary>확인해 보기</summary><p style="margin:6px 0 0">포즈 맵이 <b>누구의 뼈대로 만든 것인지</b>부터 확인한다. AI는 얼굴·옷은 참고 그림을, 관절 자리는 포즈 맵을 따른다. X1의 포즈 맵을 쓰면 모아의 목~머리가 19.2% 짧아지고 허벅지·정강이가 11.8% 길어진다(코드 1). 결과 그림이 이상할 때는 프롬프트를 고치기 전에 입력 조건부터 의심한다.</p></details>
+  </div>
+  <details class="check"><summary>확인 질문 · 시아에게 X1의 포즈 맵을 쓰면 가장 크게 어긋나는 곳은?</summary><p>목~머리가 10.4% 길어진다(키를 맞췄을 때). 시아는 다리 비율이 커서 X1의 포즈 맵에서는 다리가 6.0% 짧게 그려진다.</p></details>
+</div>
+</section>
+
+<!-- ============ 7 첫·끝 장면 ============ -->
+<section class="level" id="morph">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">7<small>첫·끝 장면</small></div>
+    <h2>변신 영상의 재료 — 같은 숫자로 만든 첫 장면과 끝 장면</h2>
+    <p class="sub">AI 영상 도구에 첫 장면과 끝 장면을 주면 그 사이를 채워 영상을 만든다. 첫 장면은 막대 인형, 끝 장면은 캐릭터. 둘이 같은 키 포즈에서 나오면 관절은 하나도 움직이지 않고 겉모습만 바뀐다.</p>
+    <div class="tagline"><span>도구: Google Flow (첫·끝 장면으로 영상 만들기)</span><span>화면: 16:9 · 1280×720 PNG</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_judge.webp" alt="박사"><p><span class="who">박사의 질문</span>마술사가 상자 속 사람을 바꿔치기할 때, 관객이 눈치채지 못하게 하려면 무엇은 그대로 둬야 할까요? 자세와 자리예요. 바꾸는 건 하나만. 변신 영상도 같습니다.</p></div>
+  <section class="panel">
+    <div class="morphpair">
+      <figure><div class="stage"><canvas class="pix" id="cFirst" width="320" height="180" aria-label="첫 장면: 흰 바탕의 막대 인형"></canvas></div><figcaption><span>첫 장면 · 막대 인형</span><button class="bt" id="dlFirst">PNG 내려받기</button></figcaption></figure>
+      <figure><div class="stage"><canvas class="pix" id="cLast" width="320" height="180" aria-label="끝 장면: 같은 자세의 픽셀 캐릭터"></canvas></div><figcaption><span>끝 장면 · 캐릭터</span><button class="bt" id="dlLast">PNG 내려받기</button></figcaption></figure>
+    </div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">변신</span><button class="bt" data-mp="X1" aria-pressed="true">X1 → 하루</button><button class="bt" data-mp="X2" aria-pressed="false">X2 → 시아</button><button class="bt" data-mp="X3" aria-pressed="false">X3 → 모아</button></div>
+      <div class="group"><span class="glabel">동작</span><span id="mClips" class="group"></span></div>
+      <div class="group"><span class="glabel">키 포즈</span><span id="mKeys" class="group"></span></div>
+      <div class="group"><button class="bt" id="mBot" aria-pressed="false">주판봇 제안: 끝 장면을 점프 꼭대기로</button></div>
+    </div>
+    <section class="kpis" id="kMorph" style="--n:3"></section>
+    <div class="insight" id="insMorph" aria-live="polite"></div>
+    <label class="glabel" for="mPrompt" style="display:block;margin-top:14px">영상 도구에 넣을 영어 프롬프트 (변신 장면)</label>
+    <textarea class="prompt" id="mPrompt" readonly></textarea>
+    <button class="bt" id="mCopy" style="margin-top:6px">프롬프트 복사</button>
+  </section>
+  <div class="aicheck">
+    <h4>AI 판단 코너 — 주판봇의 제안</h4>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>끝 장면을 점프 꼭대기 포즈로 바꾸면 변신하면서 뛰어오르니까 훨씬 멋있어요!</div></div>
+    <p style="margin:10px 0 0">위의 "주판봇 제안" 버튼을 눌러 숫자를 보자. 무엇이 문제인가?</p>
+    <details><summary>확인해 보기</summary><p style="margin:6px 0 0">손 흔들기 0프레임에서 점프 꼭대기로 바꾸면 관절이 평균 63.0cm, 왼손목은 137.8cm 움직여야 한다. 앞모습에서 옆모습으로 몸까지 돈다. AI는 몇 초 안에 <b>겉모습 바꾸기 + 자세 바꾸기 + 방향 바꾸기</b>를 한꺼번에 해야 해서 몸이 뭉개지기 쉽다. 변신은 같은 포즈로 먼저 하고, 점프는 6-3에서 이어 붙인다. 손 흔들기 안에서 0 → 12프레임처럼 가까운 포즈도 손목은 31.0cm 움직인다는 점을 기억하자(코드 1).</p></details>
+  </div>
+  <div class="explain">
+    <h4>첫·끝 장면 체크리스트</h4>
+    <ol>
+      <li><b>같은 포즈</b>: 같은 동작의 같은 키 포즈에서 뽑는다 (관절 평균 거리 0cm).</li>
+      <li><b>같은 화면</b>: 크기 1280×720(16:9), 발이 닿는 땅의 높이와 몸의 가로 위치가 같다.</li>
+      <li><b>같은 배경</b>: 흰 단색. 배경이 다르면 AI가 배경까지 바꾸느라 바쁘다.</li>
+      <li><b>길이</b>: Google Flow의 첫·끝 장면 방식은 4·6·8초 중 고른다 <a href="#ref-flow">[R4]</a>. 변신만 한다면 4초로 시작해 본다.</li>
+    </ol>
+  </div>
+  <details class="check"><summary>확인 질문 · 변신과 점프를 둘 다 보여 주고 싶다면?</summary><p>두 영상으로 나눈다. ① 같은 포즈로 X1 → 하루 변신, ② 하루의 서 있기 → 점프. ②의 첫 장면은 ①의 끝 장면을 그대로 쓴다. 영상을 잇는 방법은 6-5에서 다룬다.</p></details>
+</div>
+</section>
+
+<!-- ============ 8 한계와 다음 ============ -->
+<section class="level" id="next">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">8<small>한계와 다음</small></div>
+    <h2>이 편이 못 하는 것, 그리고 AI가 사이를 채울 차례</h2>
+  </div>
+  <div class="pair">
+    <div><span class="tag ok">잘하는 것</span><ul>
+      <li><b>일관성</b>: 조각 붙이기는 모든 프레임에서 얼굴·옷이 같다.</li>
+      <li><b>정확한 재료</b>: 포즈 맵과 첫·끝 장면이 6-1의 숫자 그대로라 관절 오차가 0이다.</li>
+      <li><b>몸 비율</b>: 캐릭터마다 자기 뼈대로 포즈 맵을 뽑아, AI가 다른 몸으로 그리는 실수를 막는다.</li>
+    </ul></div>
+    <div><span class="tag no">한계</span><ul>
+      <li><b>섬세함</b>: 조각은 돌기만 해서 옷 주름, 머리카락·치마의 흔들림, 표정 변화가 없다.</li>
+      <li><b>평면</b>: 6-1과 같이 앞뒤로 도는 동작은 못 한다. 옆모습과 앞모습을 따로 만든다.</li>
+      <li><b>그림 품질</b>: 이 페이지의 캐릭터는 코드로 그린 단순판이다. 고해상도 픽셀아트는 그림 생성 AI와 사람의 손이 필요하다.</li>
+      <li><b>AI 결과는 확인 대상</b>: 포즈 맵을 줘도 손·발이 틀릴 수 있다. 6-6에서 다시 막대 인형으로 되돌려 채점한다.</li>
+    </ul></div>
+  </div>
+  <div class="talk" style="margin-top:16px"><div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>재료는 다 모였어요. 첫 장면, 끝 장면, 포즈 맵. 다음 편에서는 이 두 장면 사이를 <b>AI가 생성으로</b> 채웁니다. 6-1에서 계산으로 채운 것과 무엇이 다른지 비교해 봐요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>AI 렌더링 3-3의 사이 프레임이랑도 비교하자. 반복·섞기·움직임 따라 옮기기 다음이 "생성"이야.</div></div>
+  </div></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 A: 코드 ═════════════ -->
+<section class="level common" id="code">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">A</div>
+    <h2>Colab 코드 — 포즈 맵과 스프라이트 시트를 직접 만들기</h2>
+    <p class="sub">numpy와 Pillow만 쓴다. 코드 1은 6-1의 라이브러리 파일을 GitHub에서 내려받는다. 코드 2는 코드 1을 먼저 실행한 노트북에서 실행한다.</p>
+  </div>
+  <div class="codepanel" data-code="code1">
+    <div class="codehead">
+      <div><b>코드 1 · 포즈 맵 만들기와 첫·끝 장면 점검</b><span>섹션 5·6·7과 연결 · numpy, Pillow · CPU 몇 초</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">fk(6-1과 같은 계산), pose_map(포즈 맵 그림), proportion_gap(포즈 맵 하나로 셋 다 그릴 때의 비율 차이), pose_gap(첫·끝 장면의 관절 거리)이 들어 있다. posemaps 폴더에 포즈 맵 9장이 생긴다.</p>
+    <details class="codefold" open><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run1"></div><figcaption>실행 결과 (2026-12-13 실행, Python 3 · numpy · Pillow). 난수를 쓰지 않아 언제 실행해도 같다.</figcaption></figure>
+  </div>
+  <div class="codepanel" data-code="code2">
+    <div class="codehead">
+      <div><b>코드 2 · 조각 붙이기로 스프라이트 시트 만들기</b><span>섹션 4와 연결 · numpy, Pillow · CPU 몇 초</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">페이지의 캐릭터 그리기를 단순하게 옮겼다. 하루의 걷기, 시아의 춤, 모아의 손 흔들기를 투명 배경 스프라이트 시트 PNG로 저장한다. 게임 엔진에서 96×120픽셀씩 잘라 쓴다.</p>
+    <details class="codefold"><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run2"></div><figcaption>실행 결과 (2026-12-13 실행). 쓴 색 수는 Pillow 버전에 따라 한두 개 다를 수 있다.</figcaption></figure>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 B: 프롬프트 ═════════════ -->
+<section class="level common" id="prompt">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">B</div>
+    <h2>AI 응용 프롬프트 — 이 코드를 출발점으로 삼기</h2>
+    <p class="sub">ChatGPT, Gemini, Claude 같은 AI 도우미에 붙여 넣는 프롬프트다. "복사"를 누르면 프롬프트 뒤에 고른 코드가 함께 붙는다. 〔 〕 안을 내 상황으로 바꿔 쓴다.</p>
+  </div>
+  <div class="ctrl" style="border-top:0;margin-top:0;padding-top:0">
+    <div class="group"><span class="glabel">함께 붙일 코드</span><button class="bt" data-pcode="code1" aria-pressed="true">코드 1 (포즈 맵과 첫·끝 장면)</button><button class="bt" data-pcode="code2" aria-pressed="false">코드 2 (조각 붙이기)</button></div>
+  </div>
+  <div class="prompts" id="prompts"></div>
+  <p class="note">AI의 답은 출발점일 뿐이다. 도구의 메뉴 이름과 기능은 공식 문서로 확인한다. 실제 사람이나 다른 회사의 캐릭터를 참고 그림으로 쓸 때는 초상권과 저작권을 먼저 확인한다.</p>
+</div>
+</section>
+
+<!-- ═════════════ 공통 C: 용어 ═════════════ -->
+<section class="level common" id="terms">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">C</div>
+    <h2>용어 정리</h2>
+    <p class="sub">본문의 노란 점선 밑줄과 같은 사전이다. 섹션 이름을 누르면 처음 나온 곳으로 간다.</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px"><table class="tb" id="termTable"></table></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 D: 비유 ═════════════ -->
+<section class="level common" id="analogy">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">D</div>
+    <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+    <p class="sub"><span class="str s3">직접</span> 실제로 같은 일을 함 · <span class="str s2">부분</span> 일부만 닮음 · <span class="str s1">없음</span> 대응 없음</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>개념</th><th>일상 비유</th><th>사람의 일 비유</th><th>비유가 틀리는 지점</th></tr></thead>
+      <tbody>
+        <tr><td><b>조각 붙이기</b></td><td>할핀으로 고정한 종이 인형</td><td><span class="str s3">직접</span> 실제로 종이 인형을 찍는 컷아웃 애니메이션이 있다</td><td>종이 인형은 조각이 겹칠 때 그림자가 생기지만, 이 페이지의 조각은 그리는 순서로만 앞뒤를 정한다</td></tr>
+        <tr><td><b>캐릭터 시트</b></td><td>마네킹 셋에 각자 옷 입히기</td><td><span class="str s2">부분</span> 애니메이션 회사의 설정화</td><td>마네킹 옷은 몸에 맞춰 늘어나지만, 그림 조각은 크기가 고정되어 뼈 길이만 따라간다</td></tr>
+        <tr><td><b>포즈 맵</b></td><td>미용실에 가져가는 참고 사진</td><td><span class="str s2">부분</span> 화가에게 보여 주는 자세 스케치</td><td>스케치는 얼굴도 알려 주지만, 포즈 맵은 자세만 알려 준다. 얼굴은 참고 그림과 프롬프트가 맡는다</td></tr>
+        <tr><td><b>첫·끝 장면</b></td><td>마술사의 바꿔치기</td><td><span class="str s1">없음</span></td><td>마술은 속이는 것이지만, 여기서는 사이를 AI가 실제로 그려 채운다. 사이의 그림은 우리가 정하지 않는다</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 E: 저자·레퍼런스 ═════════════ -->
+<section class="level common" id="refs">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">E</div>
+    <h2>저자 소개와 레퍼런스</h2>
+    <p class="sub">E-1 저자 소개 · E-2 레퍼런스 · E-3 그림과 숫자의 출처</p>
+  </div>
+  <div class="panel" id="author">
+    <h3>E-1 저자 소개</h3>
+    <p><b>안상선</b> ((주)M-Robo 대표)</p>
+    <p>한국전기안전공사, 매일경제신문을 거쳐 현재 매일경제 사외벤처 (주)M-Robo를 창업해 대표로 재직하고 있다. (주)M-Robo는 언론사 사내 벤처로 시작한 미디어 벤처로, 국민일보에 로봇기자(스톡봇)을 서비스 했으며, 한국인터넷진흥원, 한국언론진흥재단, 한국방송통신전파진흥원 등에서 다수의 프로젝트를 진행했다. 이후 자체 A.I 뉴스 신문인 Money-Robo를 서비스 중이다. 대표 재직 중 아시아오픈 데이터 해커톤 우승, 데이터창업 분야 공로로 행정안전부 장관상을 2회 수상했으며, 인공지능 및 블록체인 분야에 대한 5개 특허 발명 및 등록자이다. 저서로는 “AI범죄와 자기방어”가 있으며, 핀테크분야, 통계학, 인공지능 분야에 대해서 한국기술교육대학교 온라인평생교육원 이러닝 콘텐츠 개발을 진행했다. 최종학위는 경제학 박사(동국대, 미시수리경제학)이다. 국민대학교, 호서대학교 등 여러 대학교에서 데이터 및 인공지능과 관련한 과목을 강의하고 있다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">자세한 프로필</a></p>
+  </div>
+  <div class="panel">
+    <h3>E-2 레퍼런스</h3>
+    <ol class="reflist">
+      <li id="ref-openpose">[R1] Cao, Z., Simon, T., Wei, S.-E., &amp; Sheikh, Y. (2017). Realtime multi-person 2D pose estimation using part affinity fields. <i>CVPR 2017</i>, 7291–7299. <a href="https://arxiv.org/abs/1611.08050" target="_blank" rel="noopener">arXiv:1611.08050</a> — 섹션 5 (포즈 맵의 색 규칙)</li>
+      <li id="ref-controlnet">[R2] Zhang, L., Rao, A., &amp; Agrawala, M. (2023). Adding conditional control to text-to-image diffusion models. <i>ICCV 2023</i>, 3836–3847. <a href="https://arxiv.org/abs/2302.05543" target="_blank" rel="noopener">arXiv:2302.05543</a> — 섹션 2·5 (포즈 조건 그림 생성)</li>
+      <li id="ref-gleicher">[R3] Gleicher, M. (1998). Retargetting motion to new characters. <i>Proceedings of SIGGRAPH 98</i>, 33–42. — 섹션 6 (몸이 다른 캐릭터에 자세 옮기기)</li>
+      <li id="ref-flow">[R4] Google. Learn about Google Flow models &amp; supported features. Google Flow 도움말. <a href="https://support.google.com/flow/answer/16352836" target="_blank" rel="noopener">support.google.com/flow/answer/16352836</a> (2026-12-13 확인) — 섹션 7 (첫·끝 장면, 4·6·8초)</li>
+      <li id="ref-flow-faq">[R5] Google Labs. Flow Help Center (FAQ). <a href="https://labs.google/fx/tools/flow/faq" target="_blank" rel="noopener">labs.google/fx/tools/flow/faq</a> (2026-12-13 확인) — 섹션 3 (참고 그림은 단색·잘라 낸 배경이 좋다)</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>E-3 그림과 숫자의 출처</h3>
+    <ul class="reflist">
+      <li>페이지의 하루·시아·모아 픽셀 그림은 페이지 안에서 코드로 그린 단순판이다. 머리 모양·색은 연구실 캐릭터 팩의 하루·시아·모아에서 옮겼다</li>
+      <li>대화 장면의 캐릭터 그림은 연구실 캐릭터 팩(저자 제작 픽셀아트)이다</li>
+      <li>모든 숫자는 6-1 동작 라이브러리 v1.0과 코드 1·2를 실행해 얻었다</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 F: 교육자 TIP ═════════════ -->
+<section class="level common" id="teach">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">F</div>
+    <h2>교육자를 위한 TIP</h2>
+    <p class="sub">강사, 실무 OJT 담당자, 튜터를 위한 운영 안내다. 시간은 예상치다.</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb"><tbody>
+      <tr><th style="width:150px">대상</th><td>캐릭터 콘텐츠를 AI로 만들려는 기획자·디자이너·마케터, 애니메이션·게임 입문 수강생</td></tr>
+      <tr><th>선수 지식</th><td>6-1 동작 라이브러리(각도로 저장, 몸마다 다른 뼈 길이)</td></tr>
+      <tr><th>학습 목표</th><td>① 조각 붙이기와 포즈 조건 생성의 장단점을 비교한다 ② 포즈 맵을 캐릭터마다 자기 뼈대로 뽑아야 하는 이유를 숫자로 설명한다 ③ 변신 영상의 첫·끝 장면을 같은 키 포즈로 만들고 점검한다</td></tr>
+      <tr><th>예상 시간</th><td>읽기 30~40분 · 위젯 실습 20분 · Colab 실습 20분</td></tr>
+    </tbody></table>
+  </div>
+  <h3 class="th3">운영안 세 가지</h3>
+  <div class="map3">
+    <div><div class="ic">강의형 50분</div><h4>개념 중심</h4><p>도입 5분 → 섹션 2 두 길 비교 10분 → 섹션 4 조각 붙이기 10분 → 섹션 5·6 포즈 맵과 대결 15분 → 섹션 7 첫·끝 장면 7분 → 확인 문제 3분.</p></div>
+    <div><div class="ic">실무 OJT 90분</div><h4>제작 실습 중심</h4><p>섹션 3에서 우리 캐릭터 시트 요구 사항 정리 15분 → 섹션 5 포즈 맵 내려받기 10분 → 그림 생성 도구에 포즈 맵 + 참고 그림 넣기 30분 → 섹션 7 첫·끝 장면을 Flow에 넣어 4초 영상 만들기 25분 → 결과 비교 10분.</p></div>
+    <div><div class="ic">1:1 튜터링</div><h4>수준별 진도</h4><p>입문자는 섹션 4·7 위젯만. 중급자는 코드 2의 CHAR에 새 캐릭터 색을 넣어 스프라이트 시트를 만들고, 코드 1로 그 캐릭터의 포즈 맵을 뽑게 한다.</p></div>
+  </div>
+  <h3 class="th3">흔한 오해 Top 4</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>오해</th><th>바른 설명</th><th>보여 줄 장면</th></tr></thead>
+      <tbody>
+        <tr><td>포즈 맵은 자세만 알려 주니 하나로 충분하다</td><td>관절 사이 거리, 곧 뼈 길이도 알려 준다. 몸이 다르면 포즈 맵도 달라야 한다</td><td>섹션 6</td></tr>
+        <tr><td>AI 그림이 늘 조각 붙이기보다 낫다</td><td>섬세함은 낫지만 프레임마다 얼굴이 달라질 수 있다. 목적에 따라 고른다</td><td>섹션 2 비교표</td></tr>
+        <tr><td>변신과 동작은 한 영상에 같이 시켜도 된다</td><td>바꿀 것이 많을수록 몸이 뭉개지기 쉽다. 같은 포즈로 변신하고 동작은 따로 잇는다</td><td>섹션 7 주판봇 제안</td></tr>
+        <tr><td>조각 붙이기는 그림 수가 많이 필요하다</td><td>조각 스무 개 남짓을 한 번 그리면 동작은 숫자만 늘리면 된다</td><td>섹션 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="th3">확인 문제 (해설은 눌러서 펼치기)</h3>
+  <div class="quiz">
+    <details><summary>Q1. 뼈 방향이 ψ = 180°(위)일 때, 조각 모서리 (u = 0.1, v = 0.02)는 관절 (0, 0)에서 어디에 있나?</summary><p>뼈 방향 = (sin 180°, −cos 180°) = (0, 1), 직각 방향 = (cos 180°, sin 180°) = (−1, 0). 모서리 = 0.1 × (0, 1) + 0.02 × (−1, 0) = (−0.02, 0.1).</p></details>
+    <details><summary>Q2. 걷기 24프레임을 캐릭터 셋에게 시킬 때, 한 장씩 그리면 몇 장, 조각 붙이기면 그림을 몇 벌 그리나?</summary><p>한 장씩이면 24 × 3 = 72장. 조각 붙이기는 캐릭터마다 조각 한 벌, 모두 세 벌이면 된다. 동작이 늘어도 그림은 늘지 않는다.</p></details>
+    <details><summary>Q3. X1의 포즈 맵으로 모아를 그리면 허벅지가 11.8% 길어진다. 왜 키를 맞췄는데도 이런 일이 생기나?</summary><p>키에서 허벅지가 차지하는 비율이 X1은 0.23 ÷ 0.935 ≈ 24.6%, X3는 0.18 ÷ 0.818 ≈ 22.0%로 다르기 때문이다. 24.6 ÷ 22.0 − 1 ≈ 11.8%.</p></details>
+    <details><summary>Q4. 첫·끝 장면의 관절 평균 거리가 0cm인데 영상에서 팔이 움직였다면 무엇을 의심해야 하나?</summary><p>입력 그림은 같은 포즈였으므로, AI 영상 도구가 사이를 채우며 자세를 바꾼 것이다. 프롬프트에 "포즈는 그대로"를 앞쪽에 분명히 쓰고, 6-6처럼 영상을 막대 인형으로 되돌려 확인한다.</p></details>
+  </div>
+  <h3 class="th3">Colab 과제</h3>
+  <div class="cols">
+    <div class="explain" style="margin:0"><h4>기본</h4><p style="margin:0">코드 1로 하루·시아·모아의 "인사" 24프레임 포즈 맵을 만들고, 세 그림을 겹쳐 어디가 가장 다른지 두 문장으로 쓴다.</p></div>
+    <div class="explain" style="margin:0"><h4>도전</h4><p style="margin:0">코드 2의 draw_char에 "관절 덮개"(팔꿈치·무릎 자리에 원 조각)를 더하고, 덮개가 있을 때와 없을 때의 스프라이트 시트를 비교한다.</p></div>
+  </div>
+  <h3 class="th3">난이도 조절과 더 배우기</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb"><tbody>
+      <tr><th style="width:150px">입문자</th><td>섹션 4의 수식 상자는 "조각 안의 자리(u, v)는 그대로, 뼈 방향만 바뀐다"만 이해해도 충분하다</td></tr>
+      <tr><th>심화</th><td>내려받은 포즈 맵을 그림 생성 도구의 포즈 조건 기능에 넣어, 같은 포즈로 하루를 여러 화풍으로 그려 본다</td></tr>
+      <tr><th>다음 편</th><td>6-3 사이는 AI가 채운다 — 이 편의 첫·끝 장면을 AI 영상 도구에 넣고, 계산으로 채우기와 생성으로 채우기를 비교한다</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</section>
+
+<section class="outro" id="outro" aria-labelledby="outro-h">
+ <div class="ow">
+  <h2 id="outro-h">미션 6-2 완료!</h2>
+  <p class="muted">「6-2 키 포즈를 픽셀 캐릭터로」 편을 끝까지 읽었어요.</p>
+  <div class="stage2">
+   <div class="stage"><canvas class="pix" id="cOutro" width="240" height="140" aria-label="하루, 시아, 모아가 함께 손을 흔드는 픽셀 애니메이션"></canvas></div>
+   <div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>오늘 정리입니다.<ul style="margin:4px 0 0;padding-left:18px"><li>자세는 숫자, 겉모습은 그림</li><li>포즈 맵은 캐릭터마다 자기 뼈대로</li><li>변신은 같은 포즈로, 동작은 따로</li></ul></div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>X1이 저로 바뀌는 첫·끝 장면, 내려받아 뒀어요!</div></div>
+    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>점프는 다음 영상에서 하겠습니다… 대신 아주 높이요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>다음은 AI가 사이를 채워. 채운 결과도 숫자로 확인할 거야.</div></div>
+   </div>
+  </div>
+  <nav class="nav" aria-label="편 이동"><a href="6-1_motion_library.html">이전 편: 6-1 동작 라이브러리</a><span class="sp"></span><a href="index.html">시리즈 처음 화면</a></nav>
+ </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기)</div></footer>
+
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"6-2_pixel_characters","nodes":[{"id":"lab:method/cutout-animation","type":"Method","label":{"ko":"조각 붙이기","en":"Cutout (2D skeletal) animation"},"page":"6-2_pixel_characters","anchor":"#cut","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"그림 조각을 뼈에 붙여 각도대로 돌린다. 프레임마다 얼굴·옷이 같다."}},{"id":"lab:concept/character-sheet","type":"Concept","label":{"ko":"캐릭터 시트","en":"Character sheet (turnaround)"},"page":"6-2_pixel_characters","anchor":"#sheet","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"앞·옆·뒤를 같은 크기·자세로 그린 기준 그림."}},{"id":"lab:concept/palette","type":"Concept","label":{"ko":"팔레트","en":"Palette"},"page":"6-2_pixel_characters","anchor":"#sheet","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"그림에 쓰는 색 목록. 16비트 캐릭터는 십수 색."}},{"id":"lab:concept/pose-map","type":"Concept","label":{"ko":"포즈 맵","en":"Pose map (OpenPose skeleton)"},"page":"6-2_pixel_characters","anchor":"#pose","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"검은 바탕에 뼈마다 정해진 색으로 관절을 이은 조건 그림."}},{"id":"lab:method/pose-conditioned-generation","type":"Method","label":{"ko":"포즈 조건 그림 생성","en":"Pose-conditioned image generation"},"page":"6-2_pixel_characters","anchor":"#two","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"포즈 맵과 참고 그림을 받아 그 자세로 새로 그린다."}},{"id":"lab:metric/proportion-gap","type":"Metric","label":{"ko":"포즈 맵 비율 차이","en":"Proportion gap of a borrowed pose map"},"page":"6-2_pixel_characters","anchor":"#duel","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"X1 포즈 맵으로 모아를 그리면 목~머리 −19.2%, 허벅지 +11.8%."}},{"id":"lab:concept/first-last-frames","type":"Concept","label":{"ko":"첫 장면·끝 장면","en":"First and last frames"},"page":"6-2_pixel_characters","anchor":"#morph","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"두 장면을 주고 사이를 AI가 채우게 하는 방식."}},{"id":"lab:metric/pose-gap","type":"Metric","label":{"ko":"첫·끝 장면 관절 거리","en":"Pose gap between first and last frames"},"page":"6-2_pixel_characters","anchor":"#morph","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"같은 키 포즈 0cm, 점프 꼭대기로 바꾸면 평균 63.0cm."}},{"id":"lab:concept/sprite-sheet","type":"Concept","label":{"ko":"스프라이트 시트","en":"Sprite sheet"},"page":"6-2_pixel_characters","anchor":"#cut","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"한 동작의 프레임을 한 장에 모은 그림."}},{"id":"lab:limitation/cutout-rigidity","type":"Limitation","label":{"ko":"조각의 딱딱함","en":"Rigidity of cutout parts"},"page":"6-2_pixel_characters","anchor":"#next","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"조각은 돌기만 해서 주름·머리카락 흔들림이 없다."}},{"id":"lab:topic/character-animation","type":"Topic","label":{"ko":"캐릭터 애니메이션","en":"Character animation"},"page":"6-2_pixel_characters","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]},{"id":"lab:topic/image-generation","type":"Topic","label":{"ko":"그림 생성","en":"Image generation"},"page":"6-2_pixel_characters","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]},{"id":"lab:topic/video-generation","type":"Topic","label":{"ko":"영상 생성","en":"Video generation"},"page":"6-2_pixel_characters","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]}],"edges":[{"s":"lab:method/cutout-animation","p":"lab:broader","o":"lab:topic/character-animation","anchor":"#cut","confidence":"high"},{"s":"lab:concept/character-sheet","p":"lab:broader","o":"lab:topic/character-animation","anchor":"#sheet","confidence":"high"},{"s":"lab:concept/palette","p":"lab:broader","o":"lab:concept/character-sheet","anchor":"#sheet","confidence":"high"},{"s":"lab:concept/pose-map","p":"lab:broader","o":"lab:method/pose-conditioned-generation","anchor":"#pose","confidence":"high"},{"s":"lab:method/pose-conditioned-generation","p":"lab:broader","o":"lab:topic/image-generation","anchor":"#two","confidence":"high"},{"s":"lab:metric/proportion-gap","p":"lab:broader","o":"lab:concept/pose-map","anchor":"#duel","confidence":"high"},{"s":"lab:concept/first-last-frames","p":"lab:broader","o":"lab:topic/video-generation","anchor":"#morph","confidence":"high"},{"s":"lab:metric/pose-gap","p":"lab:broader","o":"lab:concept/first-last-frames","anchor":"#morph","confidence":"high"},{"s":"lab:concept/sprite-sheet","p":"lab:broader","o":"lab:method/cutout-animation","anchor":"#cut","confidence":"high"},{"s":"lab:limitation/cutout-rigidity","p":"lab:broader","o":"lab:method/cutout-animation","anchor":"#next","confidence":"high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-openpose","type":"paper-conference","title":"Realtime multi-person 2D pose estimation using part affinity fields","issued":{"date-parts":[[2017]]},"author":[{"family":"Cao","given":"Z."},{"family":"Simon","given":"T."},{"family":"Wei","given":"S.-E."},{"family":"Sheikh","given":"Y."}],"container-title":"CVPR 2017","URL":"https://arxiv.org/abs/1611.08050","page":"7291-7299","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-controlnet","type":"paper-conference","title":"Adding conditional control to text-to-image diffusion models","issued":{"date-parts":[[2023]]},"author":[{"family":"Zhang","given":"L."},{"family":"Rao","given":"A."},{"family":"Agrawala","given":"M."}],"container-title":"ICCV 2023","URL":"https://arxiv.org/abs/2302.05543","page":"3836-3847","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-gleicher","type":"paper-conference","title":"Retargetting motion to new characters","issued":{"date-parts":[[1998]]},"author":[{"family":"Gleicher","given":"M."}],"container-title":"Proceedings of SIGGRAPH 98","page":"33-42","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-flow","type":"webpage","title":"Learn about Google Flow models & supported features","issued":{"date-parts":[[2026]]},"author":[{"literal":"Google"}],"URL":"https://support.google.com/flow/answer/16352836","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-flow-faq","type":"webpage","title":"Flow Help Center (FAQ)","issued":{"date-parts":[[2026]]},"author":[{"literal":"Google Labs"}],"URL":"https://labs.google/fx/tools/flow/faq","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="motion-lib">{"format":"ahnboat-motion-library","version":"1.0","fps":24,"angle_rule":"아래 방향에서 잰 각도(도). 양수 = 시계 반대 방향. 팔은 몸통, 아래팔은 위팔, 다리는 골반, 정강이는 허벅지에 대한 상대 각도","channels":["rot","lean","head","shR","elR","shL","elL","hipR","knR","hipL","knL","dy"],"channels_ko":["몸 전체 기울기","허리 숙이기","고개","오른어깨","오른팔꿈치","왼어깨","왼팔꿈치","오른엉덩이","오른무릎","왼엉덩이","왼무릎","띄우기"],"joints":["머리","오른어깨","왼어깨","오른팔꿈치","왼팔꿈치","오른손목","왼손목","오른엉덩이","왼엉덩이","오른무릎","왼무릎","오른발목","왼발목"],"joints_en":["head","r_shoulder","l_shoulder","r_elbow","l_elbow","r_wrist","l_wrist","r_hip","l_hip","r_knee","l_knee","r_ankle","l_ankle"],"rigs":{"X1":{"name":"X1","becomes":"하루","torso":0.3,"neck":0.12,"head_r":0.055,"shoulder":0.085,"hip":0.055,"upper_arm":0.16,"forearm":0.15,"thigh":0.23,"shin":0.23,"height":0.935},"X2":{"name":"X2","becomes":"시아","torso":0.32,"neck":0.12,"head_r":0.052,"shoulder":0.08,"hip":0.05,"upper_arm":0.18,"forearm":0.16,"thigh":0.27,"shin":0.27,"height":1.032},"X3":{"name":"X3","becomes":"모아","torso":0.26,"neck":0.13,"head_r":0.068,"shoulder":0.08,"hip":0.055,"upper_arm":0.13,"forearm":0.12,"thigh":0.18,"shin":0.18,"height":0.818}},"clips":{"idle":{"ko":"서 있기","view":"front","loop":true,"interp":"spline","frame_count":48,"key_frames":[0,24],"frames":[[0.0,0.0,0.0,-8.0,-5.0,8.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.02,-8.01,-5.03,8.01,5.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.06,-8.04,-5.1,8.04,5.1,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.13,-8.09,-5.21,8.09,5.21,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.22,-8.15,-5.37,8.15,5.37,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.34,-8.22,-5.56,8.22,5.56,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.47,-8.31,-5.78,8.31,5.78,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.62,-8.41,-6.03,8.41,6.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.78,-8.52,-6.3,8.52,6.3,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.95,-8.63,-6.58,8.63,6.58,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.13,-8.75,-6.88,8.75,6.88,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.31,-8.88,-7.19,8.88,7.19,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.5,-9.0,-7.5,9.0,7.5,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.69,-9.12,-7.81,9.12,7.81,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.87,-9.25,-8.12,9.25,8.12,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.05,-9.37,-8.42,9.37,8.42,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.22,-9.48,-8.7,9.48,8.7,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.38,-9.59,-8.97,9.59,8.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.53,-9.69,-9.22,9.69,9.22,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.66,-9.78,-9.44,9.78,9.44,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.78,-9.85,-9.63,9.85,9.63,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.87,-9.91,-9.79,9.91,9.79,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.94,-9.96,-9.9,9.96,9.9,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.98,-9.99,-9.97,9.99,9.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,3.0,-10.0,-10.0,10.0,10.0,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.98,-9.99,-9.97,9.99,9.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.94,-9.96,-9.9,9.96,9.9,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.87,-9.91,-9.79,9.91,9.79,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.78,-9.85,-9.63,9.85,9.63,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.66,-9.78,-9.44,9.78,9.44,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.53,-9.69,-9.22,9.69,9.22,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.38,-9.59,-8.97,9.59,8.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.22,-9.48,-8.7,9.48,8.7,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.05,-9.37,-8.42,9.37,8.42,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.87,-9.25,-8.12,9.25,8.12,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.69,-9.12,-7.81,9.12,7.81,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.5,-9.0,-7.5,9.0,7.5,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.31,-8.88,-7.19,8.88,7.19,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.13,-8.75,-6.88,8.75,6.88,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.95,-8.63,-6.58,8.63,6.58,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.78,-8.52,-6.3,8.52,6.3,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.62,-8.41,-6.03,8.41,6.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.47,-8.31,-5.78,8.31,5.78,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.34,-8.22,-5.56,8.22,5.56,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.22,-8.15,-5.37,8.15,5.37,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.13,-8.09,-5.21,8.09,5.21,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.06,-8.04,-5.1,8.04,5.1,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.02,-8.01,-5.03,8.01,5.03,-4.0,0.0,4.0,0.0,-0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"walk":{"ko":"걷기","view":"side","loop":true,"interp":"spline","frame_count":24,"key_frames":[0,6,12,18],"frames":[[0.0,-4.0,0.0,-22.0,15.0,22.0,25.0,25.0,-5.0,-20.0,-12.0,0.0],[0.0,-3.93,0.15,-21.45,14.59,21.45,25.03,23.6,-2.56,-18.16,-17.18,0.0],[0.0,-3.74,0.52,-19.15,14.26,19.15,24.44,20.59,-1.89,-14.04,-24.7,0.0],[0.0,-3.5,1.0,-15.62,14.06,15.62,23.44,16.5,-2.44,-8.5,-33.06,0.0],[0.0,-3.26,1.48,-11.41,14.07,11.41,22.22,11.85,-3.67,-2.41,-40.74,0.0],[0.0,-3.07,1.85,-7.02,14.36,7.02,21.01,7.18,-5.03,3.38,-46.22,0.0],[0.0,-3.0,2.0,-3.0,15.0,3.0,20.0,3.0,-6.0,8.0,-48.0,0.0],[0.0,-3.07,1.85,1.33,16.26,-1.33,19.11,-1.37,-6.36,11.92,-44.9,0.0],[0.0,-3.26,1.48,6.52,18.15,-6.52,18.15,-6.48,-6.52,15.93,-37.89,0.0],[0.0,-3.5,1.0,11.88,20.31,-11.88,17.19,-11.62,-6.81,19.62,-28.69,0.0],[0.0,-3.74,0.52,16.7,22.41,-16.7,16.3,-16.07,-7.59,22.63,-19.0,0.0],[0.0,-3.93,0.15,20.31,24.09,-20.31,15.54,-19.11,-9.21,24.55,-10.53,0.0],[0.0,-4.0,0.0,22.0,25.0,-22.0,15.0,-20.0,-12.0,25.0,-5.0,0.0],[0.0,-3.93,0.15,21.45,25.03,-21.45,14.59,-18.16,-17.18,23.6,-2.56,0.0],[0.0,-3.74,0.52,19.15,24.44,-19.15,14.26,-14.04,-24.7,20.59,-1.89,0.0],[0.0,-3.5,1.0,15.62,23.44,-15.62,14.06,-8.5,-33.06,16.5,-2.44,0.0],[0.0,-3.26,1.48,11.41,22.22,-11.41,14.07,-2.41,-40.74,11.85,-3.67,0.0],[0.0,-3.07,1.85,7.02,21.01,-7.02,14.36,3.38,-46.22,7.18,-5.03,0.0],[0.0,-3.0,2.0,3.0,20.0,-3.0,15.0,8.0,-48.0,3.0,-6.0,0.0],[0.0,-3.07,1.85,-1.33,19.11,1.33,16.26,11.92,-44.9,-1.37,-6.36,0.0],[0.0,-3.26,1.48,-6.52,18.15,6.52,18.15,15.93,-37.89,-6.48,-6.52,0.0],[0.0,-3.5,1.0,-11.88,17.19,11.88,20.31,19.62,-28.69,-11.62,-6.81,0.0],[0.0,-3.74,0.52,-16.7,16.3,16.7,22.41,22.63,-19.0,-16.07,-7.59,0.0],[0.0,-3.93,0.15,-20.31,15.54,20.31,24.09,24.55,-10.53,-19.11,-9.21,0.0]],"root_x":{"X1":[0.0,0.0012,0.0212,0.0547,0.0959,0.1385,0.1759,0.2123,0.2536,0.295,0.3319,0.3602,0.3764,0.3776,0.3976,0.4311,0.4723,0.515,0.5523,0.5887,0.63,0.6714,0.7083,0.7366],"X2":[0.0,0.0014,0.0249,0.0642,0.1126,0.1626,0.2065,0.2492,0.2977,0.3463,0.3896,0.4229,0.4419,0.4433,0.4668,0.506,0.5544,0.6045,0.6483,0.6911,0.7395,0.7881,0.8315,0.8648],"X3":[0.0,0.0009,0.0166,0.0428,0.075,0.1084,0.1376,0.1661,0.1984,0.2308,0.2597,0.2819,0.2946,0.2955,0.3112,0.3374,0.3696,0.403,0.4322,0.4607,0.493,0.5254,0.5543,0.5765]},"stride":{"X1":0.7528,"X2":0.8838,"X3":0.5892}},"run":{"ko":"뛰기","view":"side","loop":true,"interp":"spline","frame_count":16,"key_frames":[0,4,8,12],"frames":[[0.0,-12.0,0.0,-45.0,80.0,40.0,90.0,40.0,-20.0,-35.0,-35.0,0.03],[0.0,-11.69,0.0,-41.45,81.33,37.23,90.23,34.88,-13.22,-25.98,-52.41,0.03],[0.0,-11.0,0.0,-30.94,84.38,28.44,90.62,25.94,-12.62,-8.44,-76.38,0.02],[0.0,-10.31,0.0,-17.46,87.73,16.68,90.7,15.27,-15.22,10.82,-97.16,0.0],[0.0,-10.0,0.0,-5.0,90.0,5.0,90.0,5.0,-18.0,25.0,-105.0,0.0],[0.0,-10.31,0.0,7.77,90.7,-8.55,87.73,-6.99,-19.67,33.09,-92.7,0.0],[0.0,-11.0,0.0,22.19,90.62,-24.69,84.38,-20.94,-22.0,38.44,-67.0,0.02],[0.0,-11.69,0.0,34.26,90.23,-38.48,81.33,-31.91,-26.58,40.82,-39.05,0.03],[0.0,-12.0,0.0,40.0,90.0,-45.0,80.0,-35.0,-35.0,40.0,-20.0,0.03],[0.0,-11.69,0.0,37.23,90.23,-41.45,81.33,-25.98,-52.41,34.88,-13.22,0.03],[0.0,-11.0,0.0,28.44,90.62,-30.94,84.38,-8.44,-76.38,25.94,-12.62,0.02],[0.0,-10.31,0.0,16.68,90.7,-17.46,87.73,10.82,-97.16,15.27,-15.22,0.0],[0.0,-10.0,0.0,5.0,90.0,-5.0,90.0,25.0,-105.0,5.0,-18.0,0.0],[0.0,-10.31,0.0,-8.55,87.73,7.77,90.7,33.09,-92.7,-6.99,-19.67,0.0],[0.0,-11.0,0.0,-24.69,84.38,22.19,90.62,38.44,-67.0,-20.94,-22.0,0.02],[0.0,-11.69,0.0,-38.48,81.33,34.26,90.23,40.82,-39.05,-31.91,-26.58,0.03]],"root_x":{"X1":[0.0,0.0101,0.0729,0.1657,0.2582,0.3577,0.4654,0.5442,0.5746,0.5846,0.6475,0.7403,0.8328,0.9323,1.0399,1.1187],"X2":[0.0,0.0118,0.0856,0.1945,0.3031,0.4199,0.5463,0.6388,0.6745,0.6863,0.7601,0.869,0.9776,1.0944,1.2208,1.3133],"X3":[0.0,0.0079,0.0571,0.1297,0.2021,0.28,0.3642,0.4259,0.4497,0.4575,0.5067,0.5793,0.6517,0.7296,0.8139,0.8755]},"stride":{"X1":1.1491,"X2":1.349,"X3":0.8993}},"jump":{"ko":"제자리 점프","view":"side","loop":false,"interp":"smooth","frame_count":33,"key_frames":[0,8,12,18,24,32],"frames":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,-1.07,0.0,-1.72,0.43,-1.72,0.43,2.58,-4.73,2.58,-4.73,0.0],[0.0,-3.91,0.0,-6.25,1.56,-6.25,1.56,9.38,-17.19,9.38,-17.19,0.0],[0.0,-7.91,0.0,-12.66,3.16,-12.66,3.16,18.98,-34.8,18.98,-34.8,0.0],[0.0,-12.5,0.0,-20.0,5.0,-20.0,5.0,30.0,-55.0,30.0,-55.0,0.0],[0.0,-17.09,0.0,-27.34,6.84,-27.34,6.84,41.02,-75.2,41.02,-75.2,0.0],[0.0,-21.09,0.0,-33.75,8.44,-33.75,8.44,50.62,-92.81,50.62,-92.81,0.0],[0.0,-23.93,0.0,-38.28,9.57,-38.28,9.57,57.42,-105.27,57.42,-105.27,0.0],[0.0,-25.0,0.0,-40.0,10.0,-40.0,10.0,60.0,-110.0,60.0,-110.0,0.0],[0.0,-21.88,0.0,-8.75,8.44,-8.75,8.44,49.84,-93.59,49.84,-93.59,0.0],[0.0,-15.0,0.0,60.0,5.0,60.0,5.0,27.5,-57.5,27.5,-57.5,0.0],[0.0,-8.12,0.0,128.75,1.56,128.75,1.56,5.16,-21.41,5.16,-21.41,0.0],[0.0,-5.0,0.0,160.0,0.0,160.0,0.0,-5.0,-5.0,-5.0,-5.0,0.0],[0.0,-5.22,0.0,159.26,0.74,159.26,0.74,-1.67,-10.56,-1.67,-10.56,0.03],[0.0,-5.78,0.0,157.41,2.59,157.41,2.59,6.67,-24.44,6.67,-24.44,0.09],[0.0,-6.5,0.0,155.0,5.0,155.0,5.0,17.5,-42.5,17.5,-42.5,0.18],[0.0,-7.22,0.0,152.59,7.41,152.59,7.41,28.33,-60.56,28.33,-60.56,0.26],[0.0,-7.78,0.0,150.74,9.26,150.74,9.26,36.67,-74.44,36.67,-74.44,0.32],[0.0,-8.0,0.0,150.0,10.0,150.0,10.0,40.0,-80.0,40.0,-80.0,0.35],[0.0,-8.89,0.0,143.33,10.74,143.33,10.74,40.74,-80.74,40.74,-80.74,0.32],[0.0,-11.11,0.0,126.67,12.59,126.67,12.59,42.59,-82.59,42.59,-82.59,0.26],[0.0,-14.0,0.0,105.0,15.0,105.0,15.0,45.0,-85.0,45.0,-85.0,0.18],[0.0,-16.89,0.0,83.33,17.41,83.33,17.41,47.41,-87.41,47.41,-87.41,0.09],[0.0,-19.11,0.0,66.67,19.26,66.67,19.26,49.26,-89.26,49.26,-89.26,0.03],[0.0,-20.0,0.0,60.0,20.0,60.0,20.0,50.0,-90.0,50.0,-90.0,0.0],[0.0,-19.14,0.0,57.42,19.14,57.42,19.14,47.85,-86.13,47.85,-86.13,0.0],[0.0,-16.88,0.0,50.62,16.88,50.62,16.88,42.19,-75.94,42.19,-75.94,0.0],[0.0,-13.67,0.0,41.02,13.67,41.02,13.67,34.18,-61.52,34.18,-61.52,0.0],[0.0,-10.0,0.0,30.0,10.0,30.0,10.0,25.0,-45.0,25.0,-45.0,0.0],[0.0,-6.33,0.0,18.98,6.33,18.98,6.33,15.82,-28.48,15.82,-28.48,0.0],[0.0,-3.12,0.0,9.38,3.12,9.38,3.12,7.81,-14.06,7.81,-14.06,0.0],[0.0,-0.86,0.0,2.58,0.86,2.58,0.86,2.15,-3.87,2.15,-3.87,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"wave":{"ko":"손 흔들기","view":"front","loop":true,"interp":"spline","frame_count":24,"key_frames":[0,6,12,18],"frames":[[0.0,0.0,5.0,-140.0,-40.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,5.12,-140.37,-37.91,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.89,-141.3,-32.41,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.38,-142.5,-24.69,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,3.67,-143.7,-15.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,2.85,-144.63,-7.3,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,2.0,-145.0,0.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.95,-144.63,6.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-0.41,-143.7,14.63,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-1.88,-142.5,22.19,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-3.26,-141.3,28.7,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.37,-140.37,33.28,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-5.0,-140.0,35.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-5.12,-140.37,33.28,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.89,-141.3,28.7,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.38,-142.5,22.19,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-3.67,-143.7,14.63,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-2.85,-144.63,6.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-2.0,-145.0,0.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-0.95,-144.63,-7.3,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.41,-143.7,-15.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,1.88,-142.5,-24.69,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,3.26,-141.3,-32.41,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.37,-140.37,-37.91,5.0,5.0,-4.0,0.0,4.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"bow":{"ko":"인사","view":"side","loop":false,"interp":"smooth","frame_count":37,"key_frames":[0,12,24,36],"frames":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,-0.98,-0.3,0.2,0.1,0.2,0.1,0.0,0.0,0.0,0.0,0.0],[0.0,-3.7,-1.11,0.74,0.37,0.74,0.37,0.0,0.0,0.0,0.0,0.0],[0.0,-7.81,-2.34,1.56,0.78,1.56,0.78,0.0,0.0,0.0,0.0,0.0],[0.0,-12.96,-3.89,2.59,1.3,2.59,1.3,0.0,0.0,0.0,0.0,0.0],[0.0,-18.81,-5.64,3.76,1.88,3.76,1.88,0.0,0.0,0.0,0.0,0.0],[0.0,-25.0,-7.5,5.0,2.5,5.0,2.5,0.0,0.0,0.0,0.0,0.0],[0.0,-31.19,-9.36,6.24,3.12,6.24,3.12,0.0,0.0,0.0,0.0,0.0],[0.0,-37.04,-11.11,7.41,3.7,7.41,3.7,0.0,0.0,0.0,0.0,0.0],[0.0,-42.19,-12.66,8.44,4.22,8.44,4.22,0.0,0.0,0.0,0.0,0.0],[0.0,-46.3,-13.89,9.26,4.63,9.26,4.63,0.0,0.0,0.0,0.0,0.0],[0.0,-49.02,-14.7,9.8,4.9,9.8,4.9,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-49.02,-14.7,9.8,4.9,9.8,4.9,0.0,0.0,0.0,0.0,0.0],[0.0,-46.3,-13.89,9.26,4.63,9.26,4.63,0.0,0.0,0.0,0.0,0.0],[0.0,-42.19,-12.66,8.44,4.22,8.44,4.22,0.0,0.0,0.0,0.0,0.0],[0.0,-37.04,-11.11,7.41,3.7,7.41,3.7,0.0,0.0,0.0,0.0,0.0],[0.0,-31.19,-9.36,6.24,3.12,6.24,3.12,0.0,0.0,0.0,0.0,0.0],[0.0,-25.0,-7.5,5.0,2.5,5.0,2.5,0.0,0.0,0.0,0.0,0.0],[0.0,-18.81,-5.64,3.76,1.88,3.76,1.88,0.0,0.0,0.0,0.0,0.0],[0.0,-12.96,-3.89,2.59,1.3,2.59,1.3,0.0,0.0,0.0,0.0,0.0],[0.0,-7.81,-2.34,1.56,0.78,1.56,0.78,0.0,0.0,0.0,0.0,0.0],[0.0,-3.7,-1.11,0.74,0.37,0.74,0.37,0.0,0.0,0.0,0.0,0.0],[0.0,-0.98,-0.3,0.2,0.1,0.2,0.1,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"dance":{"ko":"춤","view":"front","loop":true,"interp":"spline","frame_count":48,"key_frames":[0,12,24,36],"frames":[[0.0,0.0,0.0,-150.0,-10.0,150.0,10.0,-10.0,0.0,10.0,0.0,0.0],[0.0,0.72,0.56,-151.81,-12.19,145.53,9.5,-10.84,1.19,9.49,0.6,0.0],[0.0,1.52,1.23,-151.57,-16.02,138.29,10.32,-12.05,3.01,9.2,0.79,0.0],[0.0,2.38,1.97,-149.53,-21.09,128.75,12.19,-13.54,5.31,9.09,0.62,0.0],[0.0,3.26,2.74,-145.93,-27.04,117.41,14.81,-15.22,7.96,9.11,0.19,0.0],[0.0,4.14,3.51,-141.0,-33.47,104.75,17.93,-17.01,10.82,9.24,-0.46,0.0],[0.0,5.0,4.25,-135.0,-40.0,91.25,21.25,-18.81,13.75,9.44,-1.25,0.0],[0.0,5.8,4.92,-128.17,-46.26,77.41,24.5,-20.54,16.61,9.67,-2.11,0.0],[0.0,6.52,5.48,-120.74,-51.85,63.7,27.41,-22.11,19.26,9.89,-2.96,0.0],[0.0,7.12,5.91,-112.97,-56.41,50.62,29.69,-23.43,21.56,10.07,-3.75,0.0],[0.0,7.59,6.16,-105.09,-59.54,38.66,31.06,-24.41,23.38,10.17,-4.4,0.0],[0.0,7.89,6.2,-97.36,-60.86,28.29,31.26,-24.96,24.57,10.16,-4.84,0.0],[0.0,8.0,6.0,-90.0,-60.0,20.0,30.0,-25.0,25.0,10.0,-5.0,0.0],[0.0,7.89,5.48,-82.11,-56.38,13.04,26.78,-24.42,24.57,9.62,-4.84,0.0],[0.0,7.59,4.64,-72.82,-50.05,6.39,21.57,-23.27,23.38,9.03,-4.4,0.0],[0.0,7.12,3.53,-62.5,-41.56,0.16,14.84,-21.65,21.56,8.29,-3.75,0.0],[0.0,6.52,2.22,-51.48,-31.48,-5.56,7.04,-19.67,19.26,7.44,-2.96,0.0],[0.0,5.8,0.77,-40.12,-20.36,-10.64,-1.39,-17.43,16.61,6.56,-2.11,0.0],[0.0,5.0,-0.75,-28.75,-8.75,-15.0,-10.0,-15.06,13.75,5.69,-1.25,0.0],[0.0,4.14,-2.29,-17.73,2.79,-18.52,-18.33,-12.66,10.82,4.89,-0.46,0.0],[0.0,3.26,-3.78,-7.41,13.7,-21.11,-25.93,-10.33,7.96,4.22,0.19,0.0],[0.0,2.38,-5.16,1.88,23.44,-22.66,-32.34,-8.2,5.31,3.74,0.62,0.0],[0.0,1.52,-6.36,9.77,31.44,-23.06,-37.13,-6.35,3.01,3.51,0.79,0.0],[0.0,0.72,-7.33,15.93,37.14,-22.2,-39.83,-4.92,1.19,3.57,0.6,0.0],[0.0,0.0,-8.0,20.0,40.0,-20.0,-40.0,-4.0,0.0,4.0,0.0,0.0],[0.0,-0.72,-8.41,22.2,39.83,-15.93,-37.14,-3.57,-0.6,4.92,-1.19,0.0],[0.0,-1.52,-8.64,23.06,37.13,-9.77,-31.44,-3.51,-0.79,6.35,-3.01,0.0],[0.0,-2.38,-8.72,22.66,32.34,-1.88,-23.44,-3.74,-0.62,8.2,-5.31,0.0],[0.0,-3.26,-8.67,21.11,25.93,7.41,-13.7,-4.22,-0.19,10.33,-7.96,0.0],[0.0,-4.14,-8.5,18.52,18.33,17.73,-2.79,-4.89,0.46,12.66,-10.82,0.0],[0.0,-5.0,-8.25,15.0,10.0,28.75,8.75,-5.69,1.25,15.06,-13.75,0.0],[0.0,-5.8,-7.93,10.64,1.39,40.12,20.36,-6.56,2.11,17.43,-16.61,0.0],[0.0,-6.52,-7.56,5.56,-7.04,51.48,31.48,-7.44,2.96,19.67,-19.26,0.0],[0.0,-7.12,-7.16,-0.16,-14.84,62.5,41.56,-8.29,3.75,21.65,-21.56,0.0],[0.0,-7.59,-6.75,-6.39,-21.57,72.82,50.05,-9.03,4.4,23.27,-23.38,0.0],[0.0,-7.89,-6.36,-13.04,-26.78,82.11,56.38,-9.62,4.84,24.42,-24.57,0.0],[0.0,-8.0,-6.0,-20.0,-30.0,90.0,60.0,-10.0,5.0,25.0,-25.0,0.0],[0.0,-7.89,-5.64,-28.29,-31.26,97.36,60.86,-10.16,4.84,24.96,-24.57,0.0],[0.0,-7.59,-5.23,-38.66,-31.06,105.09,59.54,-10.17,4.4,24.41,-23.38,0.0],[0.0,-7.12,-4.78,-50.62,-29.69,112.97,56.41,-10.07,3.75,23.43,-21.56,0.0],[0.0,-6.52,-4.3,-63.7,-27.41,120.74,51.85,-9.89,2.96,22.11,-19.26,0.0],[0.0,-5.8,-3.78,-77.41,-24.5,128.17,46.26,-9.67,2.11,20.54,-16.61,0.0],[0.0,-5.0,-3.25,-91.25,-21.25,135.0,40.0,-9.44,1.25,18.81,-13.75,0.0],[0.0,-4.14,-2.7,-104.75,-17.93,141.0,33.47,-9.24,0.46,17.01,-10.82,0.0],[0.0,-3.26,-2.15,-117.41,-14.81,145.93,27.04,-9.11,-0.19,15.22,-7.96,0.0],[0.0,-2.38,-1.59,-128.75,-12.19,149.53,21.09,-9.09,-0.62,13.54,-5.31,0.0],[0.0,-1.52,-1.05,-138.29,-10.32,151.57,16.02,-9.2,-0.79,12.05,-3.01,0.0],[0.0,-0.72,-0.51,-145.53,-9.5,151.81,12.19,-9.49,-0.6,10.84,-1.19,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}}}}</script>
+<script type="text/plain" id="src-code1">
+# -*- coding: utf-8 -*-
+"""
+애니메이션 생성 6-2 · 코드 1: 포즈 맵과 변신용 첫·끝 장면 점검
+
+- 6-1의 동작 라이브러리(JSON)를 읽어, 키 포즈를 '포즈 맵'(검은 바탕에 색 막대) 그림으로 만든다.
+  포즈 맵은 그림 생성 AI에게 "이 자세로 그려 줘"라고 알려 주는 조건 그림이다.
+- 포즈 맵을 누구의 몸 비율로 그려야 하는지, 변신의 첫 장면과 끝 장면의 포즈가 얼마나 같은지를 숫자로 잰다.
+
+Colab에서 그대로 실행된다 (numpy, Pillow). 라이브러리 파일은 GitHub에서 내려받는다.
+"""
+import json, math, os, urllib.request
+import numpy as np
+from PIL import Image, ImageDraw
+
+URL = 'https://raw.githubusercontent.com/adminmrobo/motion_ai_series_lab/main/ai_series_02/library/motion_library.json'
+LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else '.', '..', 'library', 'motion_library.json')
+CM = 170.0
+
+def load_library():
+    if os.path.exists(LOCAL):
+        return json.load(open(LOCAL, encoding='utf-8'))
+    with urllib.request.urlopen(URL) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+LIB = load_library()
+RIGS, CLIPS, CH, JOINTS = LIB['rigs'], LIB['clips'], LIB['channels'], LIB['joints']
+CHAR = {'X1': '하루', 'X2': '시아', 'X3': '모아'}
+
+# ─────────────────────────────────────────────────────────────
+# 1. 6-1과 같은 정방향 운동학
+# ─────────────────────────────────────────────────────────────
+def d(p):
+    p = math.radians(p); return np.array([math.sin(p), -math.cos(p)])
+
+def fk(rig, f, view='side'):
+    k = 1.0 if view == 'front' else 0.2
+    rot, spine = f['rot'], f['rot'] + f['lean']
+    up = -d(spine)
+    sp = np.array([math.cos(math.radians(rot)), math.sin(math.radians(rot))])
+    ss = np.array([math.cos(math.radians(spine)), math.sin(math.radians(spine))])
+    P = np.zeros(2); N = P + up * rig['torso']; J = {'머리': N - d(spine + f['head']) * rig['neck']}
+    for nm, s, sh, el in (('오른', -1, f['shR'], f['elR']), ('왼', 1, f['shL'], f['elL'])):
+        S = N + ss * s * rig['shoulder'] * k; E = S + d(spine + sh) * rig['upper_arm']
+        J[nm + '어깨'], J[nm + '팔꿈치'], J[nm + '손목'] = S, E, E + d(spine + sh + el) * rig['forearm']
+    for nm, s, hp, kn in (('오른', -1, f['hipR'], f['knR']), ('왼', 1, f['hipL'], f['knL'])):
+        H = P + sp * s * rig['hip'] * k; K = H + d(rot + hp) * rig['thigh']
+        J[nm + '엉덩이'], J[nm + '무릎'], J[nm + '발목'] = H, K, K + d(rot + hp + kn) * rig['shin']
+    lift = np.array([0, -min(J['오른발목'][1], J['왼발목'][1]) + f['dy']])
+    pts = {n: J[n] + lift for n in JOINTS}
+    pts['목'] = N + lift; pts['골반'] = P + lift
+    return pts
+
+def frame(clip, i):
+    return dict(zip(CH, CLIPS[clip]['frames'][i]))
+
+# ─────────────────────────────────────────────────────────────
+# 2. 포즈 맵 그리기 (OpenPose처럼 검은 바탕, 뼈마다 다른 색)
+# ─────────────────────────────────────────────────────────────
+LIMBS = [('목', '머리', (0, 0, 255)), ('목', '오른어깨', (255, 85, 0)), ('오른어깨', '오른팔꿈치', (255, 170, 0)), ('오른팔꿈치', '오른손목', (255, 255, 0)),
+         ('목', '왼어깨', (170, 255, 0)), ('왼어깨', '왼팔꿈치', (85, 255, 0)), ('왼팔꿈치', '왼손목', (0, 255, 0)),
+         ('목', '골반', (0, 255, 170)), ('골반', '오른엉덩이', (0, 255, 255)), ('오른엉덩이', '오른무릎', (0, 170, 255)), ('오른무릎', '오른발목', (0, 85, 255)),
+         ('골반', '왼엉덩이', (85, 0, 255)), ('왼엉덩이', '왼무릎', (170, 0, 255)), ('왼무릎', '왼발목', (255, 0, 255))]
+
+def pose_map(rig_key, clip, i, size=1024, body_height_px=None):
+    """키 포즈 하나를 포즈 맵 그림으로. 기본: 가장 큰 몸(X2)의 키가 그림 높이의 80%가 되는 축척."""
+    rig = RIGS[rig_key]; pts = fk(rig, frame(clip, i), CLIPS[clip]['view'])
+    S = (body_height_px or size * 0.8) / RIGS['X2']['height']
+    img = Image.new('RGB', (size, size), (0, 0, 0)); dr = ImageDraw.Draw(img)
+    ox, gy = size / 2, size * 0.92
+    sc = lambda p: (ox + p[0] * S, gy - p[1] * S)
+    w = max(4, int(size / 90))
+    for a, b, col in LIMBS:
+        dr.line([sc(pts[a]), sc(pts[b])], fill=col, width=w)
+    for n, p in pts.items():
+        x, y = sc(p); r = w * 0.9
+        dr.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255) if n in ('목', '골반') else (255, 60, 60))
+    return img
+
+# ─────────────────────────────────────────────────────────────
+# 3. 포즈 맵 하나로 셋 다? — 몸 비율 비교 (키로 나눈 뼈 길이)
+# ─────────────────────────────────────────────────────────────
+BONES = [('몸통', 'torso'), ('목~머리', 'neck'), ('위팔', 'upper_arm'), ('아래팔', 'forearm'), ('허벅지', 'thigh'), ('정강이', 'shin')]
+def proportion_gap(map_rig, target_rig):
+    a, b = RIGS[map_rig], RIGS[target_rig]
+    return {ko: (a[k] / a['height']) / (b[k] / b['height']) - 1 for ko, k in BONES}
+
+# ─────────────────────────────────────────────────────────────
+# 4. 변신의 첫 장면·끝 장면: 포즈가 얼마나 같은가 (관절 13점의 평균 거리, cm)
+# ─────────────────────────────────────────────────────────────
+def pose_gap(rig_key, first, last):
+    rig = RIGS[rig_key]
+    p1 = fk(rig, frame(*first), CLIPS[first[0]]['view']); p2 = fk(rig, frame(*last), CLIPS[last[0]]['view'])
+    dist = [np.linalg.norm(p1[n] - p2[n]) * CM for n in JOINTS]
+    return float(np.mean(dist)), float(np.max(dist)), JOINTS[int(np.argmax(dist))]
+
+if __name__ == '__main__':
+    os.makedirs('posemaps', exist_ok=True)
+    for rk in ('X1', 'X2', 'X3'):
+        for clip, i in (('wave', 0), ('dance', 12), ('jump', 18)):
+            pose_map(rk, clip, i).save('posemaps/%s_%s_%02d.png' % (rk, clip, i))
+    print('포즈 맵 9장 저장 → posemaps/ (1024×1024, 몸 셋 × 손 흔들기 0·춤 12·점프 18프레임)')
+
+    print('\n[포즈 맵 하나로 셋 다?] X1의 포즈 맵으로 다른 캐릭터를 그리면, 키를 맞췄을 때 뼈가 얼마나 달라지나')
+    for tgt in ('X2', 'X3'):
+        g = proportion_gap('X1', tgt)
+        print('  X1 포즈 맵 → %s: ' % CHAR[tgt] + ', '.join('%s %+.1f%%' % (k, v * 100) for k, v in g.items()))
+        big = max(g.items(), key=lambda kv: abs(kv[1]))
+        print('      가장 크게: %s %+.1f%%' % (big[0], big[1] * 100))
+
+    print('\n[변신 첫·끝 장면] 관절 13점 평균 거리 (같은 몸 X1 기준)')
+    cases = [('같은 키 포즈 (손 흔들기 0 → 손 흔들기 0)', ('wave', 0), ('wave', 0)),
+             ('반복 동작 안에서 (손 흔들기 0 → 12)', ('wave', 0), ('wave', 12)),
+             ('주판봇 제안 (손 흔들기 0 → 점프 꼭대기 18)', ('wave', 0), ('jump', 18)),
+             ('걷기 반 걸음 (걷기 0 → 12)', ('walk', 0), ('walk', 12))]
+    for name, a, b in cases:
+        m, mx, j = pose_gap('X1', a, b)
+        print('  %-34s 평균 %5.1f cm · 가장 크게 %5.1f cm (%s)' % (name, m, mx, j))
+</script>
+<script type="text/plain" id="src-code2">
+# -*- coding: utf-8 -*-
+"""
+애니메이션 생성 6-2 · 코드 2: 조각 붙이기(컷아웃)로 스프라이트 시트 만들기
+
+코드 1(posemap.py)을 먼저 실행한 노트북에서 실행한다 (LIB, RIGS, CLIPS, fk, frame 을 그대로 쓴다).
+캐릭터를 머리·몸통·팔다리 마디·손·신발·머리카락 조각으로 나누고, 6-1의 각도 표대로 뼈에 붙여 돌린다.
+페이지의 그림을 단순하게 옮긴 판이다 (앞모습·옆모습, 외곽선 1픽셀).
+"""
+import math, os
+import numpy as np
+from PIL import Image, ImageDraw
+try:
+    from posemap import LIB, RIGS, CLIPS, fk, frame          # 파일로 실행할 때
+except ImportError:
+    pass                                                       # Colab: 코드 1 상자를 이미 실행한 경우
+
+OL = (42, 34, 51)
+CHAR = {
+    'haru': dict(rig='X1', skin=(255, 225, 208), hair=(242, 155, 191), eye=(59, 130, 196), top=(201, 182, 234), sleeve=(246, 246, 250),
+                 coat=(246, 246, 250), leg=(74, 69, 96), shoe=(242, 127, 174), hair_len=1.15, buns=True),
+    'sia':  dict(rig='X2', skin=(253, 227, 211), hair=(31, 31, 43), eye=(91, 96, 112), top=(38, 38, 47), sleeve=(38, 38, 47),
+                 apron=(243, 243, 246), leg=(43, 43, 53), shoe=(18, 18, 22), hair_len=2.6, skirt=(38, 38, 47), skirt_len=0.62),
+    'moa':  dict(rig='X3', skin=(255, 228, 210), hair=(202, 162, 122), eye=(201, 138, 30), top=(185, 131, 79), sleeve=(185, 131, 79),
+                 apron=(255, 255, 255), blouse=(255, 255, 255), leg=(244, 241, 234), shoe=(122, 75, 42), hair_len=2.2, skirt=(138, 90, 53), skirt_len=0.7),
+}
+
+def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):
+    """조각을 뒤에서 앞 순서로 그린다. 반환: 그린 조각 수"""
+    st = CHAR[ck]; rig = RIGS[st['rig']]
+    p = fk(rig, f, view)
+    sc = lambda q: (ox + (q[0] + x) * S, gy - q[1] * S)
+    J = {n: sc(v) for n, v in p.items()}
+    tl, ta = max(3, round(S * 0.042)), max(3, round(S * 0.036))
+    hr = rig['head_r'] * S * 1.4
+    side = view == 'side'
+    parts = 0
+    nonlocal_parts = [0]                      # 신발 조각 수 (안쪽 함수에서 센다)
+    def seg(a, b, t, col):
+        nonlocal parts
+        dr.line([a, b], fill=OL, width=t + 2); dr.line([a, b], fill=col, width=t); parts += 1
+    def disc(c, r, col):
+        nonlocal parts
+        dr.ellipse([c[0] - r - 1, c[1] - r - 1, c[0] + r + 1, c[1] + r + 1], fill=OL)
+        dr.ellipse([c[0] - r, c[1] - r, c[0] + r, c[1] + r], fill=col); parts += 1
+    def limb(nm, kind, far=False):
+        a = ('어깨', '팔꿈치', '손목') if kind == 'arm' else ('엉덩이', '무릎', '발목')
+        col = st['sleeve'] if kind == 'arm' else st['leg']
+        if far: col = tuple(int(c * 0.78) for c in col)
+        seg(J[nm + a[0]], J[nm + a[1]], ta if kind == 'arm' else tl, col)
+        seg(J[nm + a[1]], J[nm + a[2]], ta if kind == 'arm' else tl, col)
+        e = J[nm + a[2]]
+        if kind == 'arm': disc(e, max(1.5, ta * 0.55), st['skin'])
+        else:
+            w = max(3, S * 0.05) if side else tl + 2
+            dr.rectangle([e[0] - (0 if side else w / 2), e[1], e[0] + (w if side else w / 2), e[1] + 2], fill=st['shoe'], outline=OL)
+            nonlocal_parts[0] += 1
+    H, N, P = J['머리'], J['목'], J['골반']
+    # 뒷머리
+    L = hr * st['hair_len'] * 2; cx = H[0] - (hr * 0.45 if side else 0)
+    dr.polygon([(cx - hr, H[1]), (cx + hr * (0.6 if side else 1), H[1]), (cx + hr * (0.2 if side else 1.08), H[1] + L), (cx - hr * 1.08, H[1] + L)],
+               fill=tuple(int(c * 0.85) for c in st['hair']), outline=OL); parts += 1
+    if side: limb('왼', 'arm', True); limb('왼', 'leg', True); limb('오른', 'leg')
+    else: limb('오른', 'leg'); limb('왼', 'leg')
+    k = 1 if view == 'front' else 0.2
+    if 'skirt' in st:
+        w0 = max(rig['hip'] * k * S + tl, S * 0.07); w1 = w0 * 1.75; Ls = rig['thigh'] * S * st['skirt_len']
+        dr.polygon([(P[0] - w0, P[1]), (P[0] + w0, P[1]), (P[0] + w1, P[1] + Ls), (P[0] - w1, P[1] + Ls)], fill=st['skirt'], outline=OL); parts += 1
+        dr.polygon([(P[0] - w0 * .55, P[1] + 1), (P[0] + w0 * .55, P[1] + 1), (P[0] + w1 * .55, P[1] + Ls - 1), (P[0] - w1 * .55, P[1] + Ls - 1)], fill=st['apron'], outline=OL); parts += 1
+    wt = max(rig['shoulder'] * k * S * 1.05, S * 0.05); wb = max(rig['hip'] * k * S * 1.25, S * 0.045)
+    if 'coat' in st:
+        cl = rig['thigh'] * S * 0.45
+        dr.polygon([(N[0] - wt - 1, N[1]), (N[0] + wt + 1, N[1]), (P[0] + wb + 3, P[1] + cl), (P[0] - wb - 3, P[1] + cl)], fill=st['coat'], outline=OL); parts += 1
+        dr.polygon([(N[0] - wt * .5, N[1]), (N[0] + wt * .5, N[1]), (P[0] + wb * .5, P[1]), (P[0] - wb * .5, P[1])], fill=st['top']); parts += 1
+    else:
+        dr.polygon([(N[0] - wt, N[1]), (N[0] + wt, N[1]), (P[0] + wb, P[1]), (P[0] - wb, P[1])], fill=st['top'], outline=OL); parts += 1
+        if 'blouse' in st:
+            dr.polygon([(N[0] - wt * .35, N[1]), (N[0] + wt * .35, N[1]), (P[0] + wb * .3, P[1]), (P[0] - wb * .3, P[1])], fill=st['blouse']); parts += 1
+        elif 'apron' in st:
+            M = ((N[0] + P[0]) / 2, (N[1] + P[1]) / 2)
+            dr.polygon([(M[0] - wt * .45, M[1]), (M[0] + wt * .45, M[1]), (P[0] + wb * .55, P[1]), (P[0] - wb * .55, P[1])], fill=st['apron']); parts += 1
+    if side: limb('오른', 'arm')
+    else: limb('오른', 'arm'); limb('왼', 'arm')
+    seg(N, (N[0] + (H[0] - N[0]) * .35, N[1] + (H[1] - N[1]) * .35), ta, st['skin'])
+    disc(H, hr, st['skin'])
+    dr.pieslice([H[0] - hr - 1, H[1] - hr * 1.12 - 1, H[0] + hr + 1, H[1] + hr * .88 + 1], 180, 360, fill=st['hair'], outline=OL); parts += 1
+    for ex in ([H[0] + hr * .5] if side else [H[0] - hr * .42, H[0] + hr * .42]):
+        dr.rectangle([ex - 1, H[1] + hr * .12 - 1, ex, H[1] + hr * .12 + 1], fill=st['eye'])
+    if st.get('buns'):
+        for b in ([(H[0] - hr * .7, H[1] - hr * .85)] if side else [(H[0] - hr * .78, H[1] - hr * .82), (H[0] + hr * .78, H[1] - hr * .82)]):
+            disc(b, hr * .42, st['hair'])
+    return parts + nonlocal_parts[0]
+
+def sprite_sheet(ck, clip, cols=8, cell=(96, 120), S=88):
+    c = CLIPS[clip]; n = c['frame_count']; rows = math.ceil(n / cols)
+    img = Image.new('RGBA', (cols * cell[0], rows * cell[1]), (0, 0, 0, 0)); dr = ImageDraw.Draw(img)
+    parts = 0
+    for i in range(n):
+        ox = (i % cols) * cell[0] + cell[0] / 2; gy = (i // cols) * cell[1] + cell[1] - 6
+        parts = draw_char(dr, ck, frame(clip, i), c['view'], ox, gy, S)
+    return img, parts
+
+if __name__ == '__main__':
+    os.makedirs('sprites', exist_ok=True)
+    print('캐릭터  동작    프레임  시트 크기(px)   조각 수  쓴 색 수')
+    for ck, clip in (('haru', 'walk'), ('sia', 'dance'), ('moa', 'wave')):
+        img, parts = sprite_sheet(ck, clip)
+        img.save('sprites/%s_%s.png' % (ck, clip))
+        a = np.array(img); colors = len(np.unique(a[a[..., 3] > 0][:, :3], axis=0))   # 투명 배경은 세지 않는다
+        print('%-6s %-6s  %4d    %4d × %-4d     %3d      %3d' % (ck, clip, CLIPS[clip]['frame_count'], img.width, img.height, parts, colors))
+    print('\n저장 → sprites/ (투명 배경 PNG). 게임 엔진에서 96×120픽셀씩 잘라 1초 24프레임으로 재생한다.')
+    print('조각은 프레임마다 같은 색·같은 모양으로 그려진다. 바뀌는 것은 6-1의 각도 숫자 12개뿐이다.')
+</script>
+<script>
+/* ══ Gloss: 본문 속 전문 용어에 점선 밑줄 + 말풍선 설명 ═════════════ */
+function Gloss(GL,opt){opt=opt||{};
+  var TERMS=Object.keys(GL).filter(function(k){return !(opt.noAuto||[]).includes(k)}).sort(function(a,b){return b.length-a.length});
+  var RX=new RegExp('('+TERMS.map(function(t){return t.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&')}).join('|')+')');
+  var SKIPT=['SCRIPT','STYLE','BUTTON','NAV','H1','H2','LABEL','SVG','CANVAS','TEXTAREA','OUTPUT','TH'];
+  var SKIPC=['jt','kicker','glabel','val','lvtag','flow','kpis','cast','ladder-nav','hexno','part-no','legend'].concat(opt.skip||[]);
+  var SCOPE=opt.scope||'p,li,.info,.code,td,.lane a,.note,div.nn,.explain,.big';
+  function blockOf(n){var e=n.parentElement; return (e&&e.closest(SCOPE))||e;}
+  function skip(n){var e=n.parentElement; while(e){ if(SKIPT.indexOf(e.tagName)>=0||e.id==='tip'||e.tagName==='svg') return true; for(var i=0;i<SKIPC.length;i++) if(e.classList&&e.classList.contains(SKIPC[i])) return true; e=e.parentElement;} return false;}
+  function decorate(root){ if(!root) return; var base=root.nodeType===3?root.parentNode:root; if(!base) return;
+    var w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT,null), list=[], n;
+    while((n=w.nextNode())){ if(!n._jt&&RX.test(n.nodeValue)&&!skip(n)) list.push(n);}
+    var seen=new Map();
+    list.forEach(function(t){var blk=blockOf(t), used=seen.get(blk)||{}, parts=t.nodeValue.split(RX), frag=document.createDocumentFragment(), changed=false;
+      parts.forEach(function(p,i){ if(i%2===1&&!used[p]){used[p]=1; changed=true; var s=document.createElement('span'); s.className='jt'; s.setAttribute('data-k',p); s.setAttribute('tabindex','0'); s.textContent=p; frag.appendChild(s);}
+        else if(p){var tn=document.createTextNode(p); tn._jt=1; frag.appendChild(tn);}});
+      seen.set(blk,used); if(changed&&t.parentNode) t.parentNode.replaceChild(frag,t); else t._jt=1;});}
+  var tip=document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); var cur=null;
+  function show(el){var g=GL[el.getAttribute('data-k')]; if(!g) return; cur=el; tip.innerHTML='<b>'+g[0]+'</b><small>'+g[1]+'</small>'+g[2];
+    var r=el.getBoundingClientRect(); tip.classList.add('on'); var tw=tip.offsetWidth, th=tip.offsetHeight, x=Math.min(window.innerWidth-tw-10,Math.max(10,r.left+r.width/2-tw/2)), y=r.top-th-10; if(y<60) y=r.bottom+10;
+    tip.style.left=x+'px'; tip.style.top=y+'px';}
+  function hide(){tip.classList.remove('on'); cur=null;}
+  document.addEventListener('mouseover',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el) show(el); else if(cur) hide();});
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el) show(el);});
+  document.addEventListener('focusout',function(e){ if(e.target.closest&&e.target.closest('.jt')) hide();});
+  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el){ if(cur===el) hide(); else show(el);} else hide();});
+  window.addEventListener('scroll',function(){ if(cur) hide();},{passive:true});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide();});
+  decorate(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(nd){ if(nd.nodeType===3&&!nd._jt) decorate(nd); else if(nd.nodeType===1&&!nd.classList.contains('jt')&&nd.id!=='tip') decorate(nd);});});}).observe(document.body,{childList:true,subtree:true});
+}
+
+var RUN1="포즈 맵 9장 저장 → posemaps/ (1024×1024, 몸 셋 × 손 흔들기 0·춤 12·점프 18프레임)\n\n[포즈 맵 하나로 셋 다?] X1의 포즈 맵으로 다른 캐릭터를 그리면, 키를 맞췄을 때 뼈가 얼마나 달라지나\n  X1 포즈 맵 → 시아: 몸통 +3.5%, 목~머리 +10.4%, 위팔 -1.9%, 아래팔 +3.5%, 허벅지 -6.0%, 정강이 -6.0%\n      가장 크게: 목~머리 +10.4%\n  X1 포즈 맵 → 모아: 몸통 +0.9%, 목~머리 -19.2%, 위팔 +7.7%, 아래팔 +9.4%, 허벅지 +11.8%, 정강이 +11.8%\n      가장 크게: 목~머리 -19.2%\n\n[변신 첫·끝 장면] 관절 13점 평균 거리 (같은 몸 X1 기준)\n  같은 키 포즈 (손 흔들기 0 → 손 흔들기 0)        평균   0.0 cm · 가장 크게   0.0 cm (머리)\n  반복 동작 안에서 (손 흔들기 0 → 12)           평균   2.7 cm · 가장 크게  31.0 cm (오른손목)\n  주판봇 제안 (손 흔들기 0 → 점프 꼭대기 18)       평균  63.0 cm · 가장 크게 137.8 cm (왼손목)\n  걷기 반 걸음 (걷기 0 → 12)                평균  24.2 cm · 가장 크게  64.0 cm (오른발목)";
+var RUN2="캐릭터  동작    프레임  시트 크기(px)   조각 수  쓴 색 수\nharu   walk      24     768 × 360       19       11\nsia    dance     48     768 × 720       20        9\nmoa    wave      24     768 × 360       20       10\n\n저장 → sprites/ (투명 배경 PNG). 게임 엔진에서 96×120픽셀씩 잘라 1초 24프레임으로 재생한다.\n조각은 프레임마다 같은 색·같은 모양으로 그려진다. 바뀌는 것은 6-1의 각도 숫자 12개뿐이다.";
+var APP=(function(){
+'use strict';
+var LIB=JSON.parse(document.getElementById('motion-lib').textContent);
+var CH=LIB.channels, RIGS=LIB.rigs, CL=LIB.clips, FPS=LIB.fps, CM=170;
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var FF='"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+function $(id){return document.getElementById(id)}
+function rad(a){return a*Math.PI/180}
+function dv(p){p=rad(p);return [Math.sin(p),-Math.cos(p)]}
+function add(a,b,k){return [a[0]+b[0]*k,a[1]+b[1]*k]}
+function F(row){var f={};for(var i=0;i<CH.length;i++)f[CH[i]]=row[i];return f}
+function fx(x,d){d=d==null?3:d;var m=Math.pow(10,d),r=Math.round(x*m)/m;if(Math.abs(r)<0.5/m)r=0;return (r<0?'−':'')+Math.abs(r).toFixed(d)}
+function seg(sel,fn){var bs=document.querySelectorAll(sel);bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});fn(b)})})}
+function kpis(el,arr){el.style.setProperty('--n',arr.length);el.innerHTML=arr.map(function(k){return '<div class="kpi '+(k[2]||'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')}
+
+/* ── 정방향 운동학: build_library.py 의 fk 와 같은 계산 ── */
+var JN=LIB.joints;
+function fk(rig,f,view,x){
+  var k=view==='front'?1:0.2, rot=f.rot, spine=rot+f.lean;
+  var up=dv(spine);up=[-up[0],-up[1]];
+  var sp=[Math.cos(rad(rot)),Math.sin(rad(rot))], ss=[Math.cos(rad(spine)),Math.sin(rad(spine))];
+  var P=[0,0], N=add(P,up,rig.torso), H=add(N,dv(spine+f.head),-rig.neck), J={'머리':H};
+  [['오른',-1,f.shR,f.elR],['왼',1,f.shL,f.elL]].forEach(function(q){
+    var S=add(N,ss,q[1]*rig.shoulder*k), E=add(S,dv(spine+q[2]),rig.upper_arm), W=add(E,dv(spine+q[2]+q[3]),rig.forearm);
+    J[q[0]+'어깨']=S;J[q[0]+'팔꿈치']=E;J[q[0]+'손목']=W;});
+  [['오른',-1,f.hipR,f.knR],['왼',1,f.hipL,f.knL]].forEach(function(q){
+    var Hp=add(P,sp,q[1]*rig.hip*k), K=add(Hp,dv(rot+q[2]),rig.thigh), A=add(K,dv(rot+q[2]+q[3]),rig.shin);
+    J[q[0]+'엉덩이']=Hp;J[q[0]+'무릎']=K;J[q[0]+'발목']=A;});
+  var lift=-Math.min(J['오른발목'][1],J['왼발목'][1])+f.dy, ox=x||0;
+  function o(p){return [p[0]+ox,p[1]+lift]}
+  var out={};Object.keys(J).forEach(function(n){out[n]=o(J[n])});
+  return {J:out,N:o(N),P:o(P)};
+}
+function clipFrame(name,i){var c=CL[name];return F(c.frames[((i%c.frame_count)+c.frame_count)%c.frame_count])}
+
+/* ── 픽셀 그리기 ── */
+var INK='#1b1b2b',FAR='#8d90a8',WARM='#ff6a3d',COOL='#22a7e0',PINK='#ff7ab8',BERET='#33385a',GLASS='#18b88f',TOG='#f2b705',CHEEK='#ff9cc0';
+function P(ctx){
+  var o={c:ctx};
+  o.rect=function(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+  o.line=function(x0,y0,x1,y1,t,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);ctx.fillStyle=col;
+    var dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy,h=t>>1,g=0;
+    while(true){ctx.fillRect(x0-h,y0-h,t,t);if(x0===x1&&y0===y1)break;var e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}if(++g>2000)break}};
+  o.disc=function(cx,cy,r,col){ctx.fillStyle=col;cx=Math.round(cx);cy=Math.round(cy);var R=Math.max(1,Math.round(r));
+    for(var y=-R;y<=R;y++){var h=Math.floor(Math.sqrt(R*R-y*y+R*0.6));ctx.fillRect(cx-h,cy+y,2*h+1,1)}};
+  o.ring=function(cx,cy,r,col){ctx.fillStyle=col;cx=Math.round(cx);cy=Math.round(cy);var R=Math.max(1,Math.round(r));
+    for(var a=0;a<64;a++){var t=a/64*Math.PI*2;ctx.fillRect(Math.round(cx+Math.cos(t)*R),Math.round(cy+Math.sin(t)*R),1,1)}};
+  o.tri=function(ax,ay,bx,by,cx,cy,col){ctx.fillStyle=col;var minY=Math.round(Math.min(ay,by,cy)),maxY=Math.round(Math.max(ay,by,cy));
+    function ix(y,x0,y0,x1,y1){if((y<y0&&y<y1)||(y>y0&&y>y1)||y0===y1)return null;return x0+(y-y0)*(x1-x0)/(y1-y0)}
+    for(var y=minY;y<=maxY;y++){var xs=[ix(y,ax,ay,bx,by),ix(y,bx,by,cx,cy),ix(y,cx,cy,ax,ay)].filter(function(v){return v!=null});
+      if(xs.length<2)continue;var l=Math.min.apply(null,xs),r=Math.max.apply(null,xs);ctx.fillRect(Math.round(l),y,Math.max(1,Math.round(r-l)+1),1)}};
+  return o;
+}
+/* 몸 하나 그리기. opt: ox(골반이 놓일 화면 x), gy(땅의 화면 y), S(1단위 = S픽셀), cam(화면 가운데로 올 세계 x),
+   ghost(한 색으로만), joints(관절 점), look(장식에 쓸 몸: 대결 (가)용) */
+function drawFig(px,rigKey,f,view,opt){
+  var rig=RIGS[opt.body||rigKey], look=opt.look||rigKey, lookRig=RIGS[look], S=opt.S;
+  var r=fk(rig,f,view,opt.x||0), cam=opt.cam||0;
+  function sc(p){return [opt.ox+(p[0]-cam)*S,opt.gy-p[1]*S]}
+  var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P);
+  var t=Math.max(2,Math.round(S*0.022)), ink=opt.ghost||INK, far=opt.ghost||(view==='side'?FAR:INK);
+  var hide=opt.hide||'';
+  function limb(a,b,c,col){if(hide&&a===hide)return;px.line(J[a][0],J[a][1],J[b][0],J[b][1],t,col);px.line(J[b][0],J[b][1],J[c][0],J[c][1],t,col)}
+  var hr=Math.max(3,lookRig.head_r*S), H=J['머리'], face=view==='side'?1:0;
+  // 뒤쪽 장식 (X1 포니테일)
+  if(!opt.ghost&&look==='X1'){ if(face){px.disc(H[0]-hr*0.95,H[1]-hr*0.15,hr*0.62,INK);px.line(H[0]-hr*1.25,H[1],H[0]-hr*1.55,H[1]+hr*1.15,t,INK);}
+    else{px.disc(H[0]+hr*0.9,H[1]-hr*0.75,hr*0.5,INK);px.line(H[0]+hr*1.2,H[1]-hr*0.6,H[0]+hr*1.45,H[1]+hr*0.7,t,INK);} }
+  // 먼 쪽 팔다리
+  limb('왼엉덩이','왼무릎','왼발목',far); limb('왼어깨','왼팔꿈치','왼손목',far);
+  // 몸통·목·어깨선·엉덩이선
+  px.line(Pv[0],Pv[1],N[0],N[1],t,ink); px.line(N[0],N[1],H[0],H[1],t,ink);
+  px.line(J['오른어깨'][0],J['오른어깨'][1],J['왼어깨'][0],J['왼어깨'][1],t,ink);
+  px.line(J['오른엉덩이'][0],J['오른엉덩이'][1],J['왼엉덩이'][0],J['왼엉덩이'][1],t,ink);
+  limb('오른엉덩이','오른무릎','오른발목',ink);
+  // 발 (옆모습에서는 앞쪽으로 짧게)
+  if(view==='side'){[['오른발목',ink],['왼발목',far]].forEach(function(q){var a=J[q[0]];px.line(a[0],a[1],a[0]+Math.max(2,S*0.04),a[1],t,q[1])})}
+  // 머리
+  px.disc(H[0],H[1],hr,ink);
+  if(!opt.ghost){
+    var ex=face?[H[0]+hr*0.12,H[0]+hr*0.55]:[H[0]-hr*0.38,H[0]+hr*0.38], ey=H[1]-hr*0.05, es=hr>=7?2:1;
+    if(look==='X2'){ // 베레모
+      px.disc(H[0]+(face?-hr*0.15:hr*0.1),H[1]-hr*0.78,hr*0.78,BERET); px.rect(H[0]+(face?-hr*0.15:hr*0.1)-1,H[1]-hr*1.62,2,2,BERET);
+      px.disc(H[0],H[1],hr*0.92,ink); }
+    if(look==='X3'){ // 고양이 귀
+      var e1=face?[H[0]-hr*0.75,H[0]+hr*0.1]:[H[0]-hr*0.75,H[0]+hr*0.75];
+      e1.forEach(function(x0,i){px.tri(x0-hr*0.42,H[1]-hr*0.55,x0+hr*0.42,H[1]-hr*0.55,x0+(i===0?-hr*0.12:hr*0.12),H[1]-hr*1.5,ink)}); }
+    ex.forEach(function(x){px.rect(x-es/2,ey-es/2,es,es,'#fff')});
+    px.rect(ex[0]-es/2-(face?0:1),ey+es+1,es,1,CHEEK); px.rect(ex[1]-es/2+(face?0:1),ey+es+1,es,1,CHEEK);
+    if(look==='X2'){ex.forEach(function(x){px.ring(x,ey,Math.max(2,hr*0.3),GLASS)})}
+    if(look==='X1'){var bx=face?H[0]-hr*0.75:H[0]+hr*0.6, by=H[1]-hr*0.95;px.disc(bx-hr*0.22,by,hr*0.24,PINK);px.disc(bx+hr*0.22,by,hr*0.24,PINK);px.rect(bx-1,by-1,2,2,'#e0559a')}
+    if(look==='X3'){px.rect(N[0]-2,N[1]+2,2,2,TOG);px.rect(N[0]+1,N[1]+2,2,2,TOG)}
+  }
+  // 가까운 쪽 팔 (옆모습이면 몸통 앞)
+  limb('오른어깨','오른팔꿈치','오른손목',ink);
+  if(opt.joints!==false&&!opt.ghost){var js=t+1;
+    ['오른어깨','오른팔꿈치','오른손목','오른엉덩이','오른무릎','오른발목'].forEach(function(n){px.rect(J[n][0]-js/2,J[n][1]-js/2,js,js,WARM)});
+    ['왼어깨','왼팔꿈치','왼손목','왼엉덩이','왼무릎','왼발목'].forEach(function(n){if(hide==='왼어깨'&&(n==='왼팔꿈치'||n==='왼손목'))return;px.rect(J[n][0]-js/2,J[n][1]-js/2,js,js,COOL)});}
+  return {J:J,N:N,P:Pv,world:r,hr:hr};
+}
+function ground(px,x0,x1,gy,cam,S,ticks){px.rect(x0,gy,x1-x0,1,'#c9cede');
+  if(ticks){var step=0.25*S, off=((-cam*S)%step+step)%step;for(var x=x0+off;x<x1;x+=step)px.rect(x,gy+1,1,3,'#b4b9cc')}}
+function clear(c,col){var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle=col||'#f8f9fd';x.fillRect(0,0,c.width,c.height);return x}
+
+/* 겹침 캔버스(글자용): 픽셀 캔버스와 같은 크기로 맞춘다 */
+function ov(o,pix){var r=o.getBoundingClientRect(),d=window.devicePixelRatio||1;o.width=Math.max(1,Math.round(r.width*d));o.height=Math.max(1,Math.round(r.height*d));
+  var x=o.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return {x:x,k:r.width/pix.width,w:r.width,h:r.height}}
+function label(o,txt,px,py,col,size,align,bg){var x=o.x;x.font='700 '+(size||12)+'px '+FF;x.textAlign=align||'center';x.textBaseline='middle';
+  var X=px*o.k,Y=py*o.k;if(bg){var w=x.measureText(txt).width+8;x.fillStyle='rgba(255,255,255,.88)';x.fillRect(align==='left'?X-3:X-w/2,Y-9,w,18)}
+  x.fillStyle=col||'#1d2030';x.fillText(txt,X,Y)}
+
+/* ── 애니메이션 루프: 보이는 위젯만 ── */
+var ticks=[];
+function addTick(el,fn){var o={el:el,fn:fn,on:true};ticks.push(o);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){o.on=e.isIntersecting})},{rootMargin:'80px'}).observe(el)}}
+var last=0;function loop(t){var dt=Math.min(0.1,(t-(last||t))/1000);last=t;ticks.forEach(function(o){if(o.on)o.fn(dt,t/1000)});requestAnimationFrame(loop)}
+
+/* ══ 6-2 키 포즈를 픽셀 캐릭터로 · 페이지 동작 (6-1의 계산 위에 그림 조각을 붙인다) ══ */
+/* 위쪽 공용 부분(LIB, fk, 픽셀 도구, drawFig, 루프)은 빌드 때 6-1에서 그대로 가져온다 */
+
+/* ── 캐릭터: 몸(뼈대)과 겉모습(색·머리 모양) ── */
+var OL='#2a2233';
+var CHAR={
+ haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4a4560',shoe:'#f27fae',hairLen:1.15,hairW:1.0,buns:true,coat_on:true},
+ sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62},
+ moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#8a5a35',skirtLen:0.7,band:true}};
+var KEYS={X1:'haru',X2:'sia',X3:'moa'};
+function shade(h,k){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return '#'+[c(r),c(g),c(b)].map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
+function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null,pts.map(function(p){return p[1]}))),maxY=Math.round(Math.max.apply(null,pts.map(function(p){return p[1]})));
+  ctx.fillStyle=fill;for(var y=minY;y<=maxY;y++){var xs=[];for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length];if((y>=a[1]&&y<b[1])||(y>=b[1]&&y<a[1])){xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}}
+    xs.sort(function(p,q){return p-q});for(var j=0;j+1<xs.length;j+=2)ctx.fillRect(Math.round(xs[j]),y,Math.max(1,Math.round(xs[j+1]-xs[j])+1),1)}
+  if(edge)for(var e=0;e<pts.length;e++){var p=pts[e],q=pts[(e+1)%pts.length];px.line(p[0],p[1],q[0],q[1],1,edge)}}
+/* 캐릭터 그리기. opt: ox,gy,S,x,cam, bones(뼈대 겹쳐 보기), parts(조각 색칠), gaps(관절 틈), body(뼈 길이에 쓸 몸: 대결용) */
+var PARTCOL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#748ffc','#da77f2','#f783ac','#a9e34b','#3bc9db','#9775fa','#ff8787','#63e6be','#e599f7','#ffc078','#74c0fc'];
+function drawChar(px,ck,f,view,opt){var st=CHAR[ck],look=RIGS[st.rig],rig=RIGS[opt.body||st.rig],S=opt.S,back=view==='back',v=back?'front':view;
+  var r=fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
+  function sc(p){return [opt.ox+mir*(p[0]-cam)*S,opt.gy-p[1]*S]}
+  var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P),H=J['머리'],side=view==='side';
+  var k=v==='front'?1:0.2,spine=f.rot+f.lean,ss=[Math.cos(rad(spine)),-Math.sin(rad(spine))],sp=[Math.cos(rad(f.rot)),-Math.sin(rad(f.rot))],down=[Math.sin(rad(f.rot)),Math.cos(rad(f.rot))];
+  if(back){ss=[-ss[0],ss[1]];sp=[-sp[0],sp[1]];down=[-down[0],down[1]]}
+  var tl=Math.max(3,Math.round(S*0.042)),ta=Math.max(3,Math.round(S*0.036)),hr=look.head_r*S*1.4,pi=0,parts=0;
+  function col(c){if(opt.parts){return PARTCOL[(pi++)%PARTCOL.length]}return c}
+  function seg(a,b,t,c){var A=a,B=b;if(opt.gaps){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,tr=Math.min(l*0.3,t*0.9);A=[a[0]+dx/l*tr,a[1]+dy/l*tr];B=[b[0]-dx/l*tr,b[1]-dy/l*tr]}
+    px.line(A[0],A[1],B[0],B[1],t+2,OL);px.line(A[0],A[1],B[0],B[1],t,c);parts++}
+  function disc(x,y,rr,c){px.disc(x,y,rr+1,OL);px.disc(x,y,rr,c)}
+  function limb(pre,t,c,end,endc,far){var a=pre==='팔'?['어깨','팔꿈치','손목']:['엉덩이','무릎','발목'];
+    return function(nm){var cc=far?shade(c,0.78):c;seg(J[nm+a[0]],J[nm+a[1]],t,col(cc));seg(J[nm+a[1]],J[nm+a[2]],t,col(cc));
+      var e=J[nm+a[2]];if(end==='hand'){disc(e[0],e[1],Math.max(1.5,t*0.55),col(far?shade(st.skin,0.85):st.skin));parts++}
+      else{var sw=side?Math.max(3,S*0.05):tl+2;px.rect(e[0]-(side?1:sw/2)-1,e[1]-1,sw+2,4,OL);px.rect(e[0]-(side?0:sw/2),e[1],sw,2,col(far?shade(endc,0.8):endc));parts++}}}
+  var arm=function(far){return limb('팔',ta,st.sleeve,'hand',null,far)},leg=function(far){return limb('다리',tl,st.leg,'foot',st.shoe,far)};
+  // ① 뒷머리
+  function backHair(){var L=hr*st.hairLen*2,w=hr*st.hairW,cx=H[0]+(side?-hr*0.45:0);
+    poly(px,[[cx-w-1,H[1]-1],[cx+w+(side?-hr*0.4:1),H[1]-1],[cx+(side?w*0.2:w*1.08)+1,H[1]+L+1],[cx-w*1.08-1,H[1]+L+1]],OL);
+    poly(px,[[cx-w,H[1]],[cx+w+(side?-hr*0.4:0),H[1]],[cx+(side?w*0.2:w*1.08),H[1]+L],[cx-w*1.08,H[1]+L]],col(back?st.hair:shade(st.hair,0.85)));parts++}
+  if(side){arm(true)('왼');leg(true)('왼')}
+  if(!back)backHair();
+  if(!side){leg(false)('오른');leg(false)('왼')}else leg(false)('오른');
+  // ② 치마
+  if(st.skirt){var w0=Math.max(rig.hip*k*S+tl,S*0.07),w1=w0*1.75,L=rig.thigh*S*st.skirtLen,b0=[Pv[0]+down[0]*L,Pv[1]+down[1]*L];
+    var sk=[[Pv[0]-sp[0]*w0,Pv[1]-sp[1]*w0],[Pv[0]+sp[0]*w0,Pv[1]+sp[1]*w0],[b0[0]+sp[0]*w1,b0[1]+sp[1]*w1],[b0[0]-sp[0]*w1,b0[1]-sp[1]*w1]];
+    poly(px,sk,col(st.skirt),OL);parts++;
+    if(st.apron&&!back){var a0=w0*0.55,a1=w1*0.55;poly(px,[[Pv[0]-sp[0]*a0,Pv[1]-sp[1]*a0+1],[Pv[0]+sp[0]*a0,Pv[1]+sp[1]*a0+1],[b0[0]+sp[0]*a1,b0[1]+sp[1]*a1-1],[b0[0]-sp[0]*a1,b0[1]-sp[1]*a1-1]],col(st.apron),OL);parts++}}
+  // ③ 몸통 (하루는 흰 가운 위에 후드)
+  var wt=Math.max(rig.shoulder*k*S*1.05,S*0.05),wb=Math.max(rig.hip*k*S*1.25,S*0.045);
+  if(st.coat_on){var cl=rig.thigh*S*0.45,cb=[Pv[0]+down[0]*cl,Pv[1]+down[1]*cl];
+    poly(px,[[N[0]-ss[0]*(wt+1),N[1]-ss[1]*(wt+1)],[N[0]+ss[0]*(wt+1),N[1]+ss[1]*(wt+1)],[cb[0]+sp[0]*(wb+3),cb[1]+sp[1]*(wb+3)],[cb[0]-sp[0]*(wb+3),cb[1]-sp[1]*(wb+3)]],col(st.coat),OL);parts++;
+    if(!back){poly(px,[[N[0]-ss[0]*wt*0.5,N[1]-ss[1]*wt*0.5],[N[0]+ss[0]*wt*0.5,N[1]+ss[1]*wt*0.5],[Pv[0]+sp[0]*wb*0.5,Pv[1]+sp[1]*wb*0.5],[Pv[0]-sp[0]*wb*0.5,Pv[1]-sp[1]*wb*0.5]],col(st.top),null);parts++}}
+  else{poly(px,[[N[0]-ss[0]*wt,N[1]-ss[1]*wt],[N[0]+ss[0]*wt,N[1]+ss[1]*wt],[Pv[0]+sp[0]*wb,Pv[1]+sp[1]*wb],[Pv[0]-sp[0]*wb,Pv[1]-sp[1]*wb]],col(st.top),OL);parts++;
+    if(st.blouse&&!back){poly(px,[[N[0]-ss[0]*wt*0.35,N[1]-ss[1]*wt*0.35],[N[0]+ss[0]*wt*0.35,N[1]+ss[1]*wt*0.35],[Pv[0]+sp[0]*wb*0.3,Pv[1]+sp[1]*wb*0.3],[Pv[0]-sp[0]*wb*0.3,Pv[1]-sp[1]*wb*0.3]],col(st.blouse),null);parts++}
+    if(st.apron&&!st.blouse&&!back){var mid=[(N[0]+Pv[0])/2,(N[1]+Pv[1])/2];poly(px,[[mid[0]-ss[0]*wt*0.45,mid[1]-ss[1]*wt*0.45],[mid[0]+ss[0]*wt*0.45,mid[1]+ss[1]*wt*0.45],[Pv[0]+sp[0]*wb*0.55,Pv[1]+sp[1]*wb*0.55],[Pv[0]-sp[0]*wb*0.55,Pv[1]-sp[1]*wb*0.55]],col(st.apron),null);parts++}}
+  // ④ 팔
+  if(!side){arm(false)('오른');arm(false)('왼')}else arm(false)('오른');
+  // ⑤ 목과 머리
+  var nk=[N[0]+(H[0]-N[0])*0.35,N[1]+(H[1]-N[1])*0.35];seg(N,nk,ta,col(st.skin));
+  if(st.bow&&!back){px.rect(N[0]-3,N[1]+1,2,3,st.bow);px.rect(N[0]+1,N[1]+1,2,3,st.bow);px.rect(N[0]-1,N[1]+2,2,2,shade(st.bow,0.7))}
+  disc(H[0],H[1],hr,col(back?st.hair:st.skin));parts++;
+  if(!back){ // 앞머리
+    var cut=H[1]-hr*0.2,R=Math.round(hr+1),cx=Math.round(H[0]+(side?-hr*0.12:0)),cy=Math.round(H[1]-hr*0.12),hc=col(st.hair);
+    for(var y=-R;y<=R;y++){if(cy+y>cut)break;var h=Math.floor(Math.sqrt(Math.max(0,R*R-y*y+R*0.6)));px.rect(cx-h,cy+y,2*h+1,1,y===-R?OL:hc)}
+    px.rect(cx-R,cy-1,2,Math.round(hr*0.9),hc);if(!side)px.rect(cx+R-1,cy-1,2,Math.round(hr*0.9),hc);parts++;
+    if(st.hair2&&ck==='haru'){px.rect(cx+Math.round(hr*0.2),cy-R+1,2,Math.round(hr*0.9),st.hair2)}
+    // 얼굴
+    var ey=H[1]+hr*0.12,ex=side?[H[0]+hr*0.5]:[H[0]-hr*0.42,H[0]+hr*0.42],eh=hr>=8?3:2;
+    ex.forEach(function(x){px.rect(x-1,ey-1,2,eh,OL);px.rect(x-1,ey,2,eh-1,st.eye);px.rect(x,ey,1,1,'#ffffff');px.rect(x-1+(side?0:0),ey+eh,2,1,'#ffb3c7')});
+    px.rect(side?H[0]+hr*0.62:H[0]-0.5,ey+eh+1,1,1,'#c45c6a');
+  }
+  if(st.buns){var bz=side?[[H[0]-hr*0.7,H[1]-hr*0.85]]:[[H[0]-hr*0.78,H[1]-hr*0.82],[H[0]+hr*0.78,H[1]-hr*0.82]];bz.forEach(function(b){disc(b[0],b[1],hr*0.42,col(st.hair))});parts+=bz.length}
+  if(st.band){px.line(H[0]-hr*0.95,H[1]-hr*0.55,H[0]+(side?hr*0.2:hr*0.95),H[1]-hr*0.75,2,'#ffffff');px.line(H[0]-hr*0.95,H[1]-hr*0.55+2,H[0]+(side?hr*0.2:hr*0.95),H[1]-hr*0.75+2,1,'#d8d8e0')}
+  if(opt.bones){var X=px.c;['오른어깨','오른팔꿈치','오른손목','왼어깨','왼팔꿈치','왼손목','오른엉덩이','오른무릎','오른발목','왼엉덩이','왼무릎','왼발목'].forEach(function(n){px.rect(J[n][0]-1,J[n][1]-1,3,3,n.indexOf('오른')===0?WARM:COOL)});
+    [['오른어깨','오른팔꿈치'],['오른팔꿈치','오른손목'],['왼어깨','왼팔꿈치'],['왼팔꿈치','왼손목'],['오른엉덩이','오른무릎'],['오른무릎','오른발목'],['왼엉덩이','왼무릎'],['왼무릎','왼발목']].forEach(function(e){px.line(J[e[0]][0],J[e[0]][1],J[e[1]][0],J[e[1]][1],1,'#0f9488')});
+    px.line(Pv[0],Pv[1],N[0],N[1],1,'#0f9488');px.line(N[0],N[1],H[0],H[1],1,'#0f9488')}
+  return {J:J,N:N,P:Pv,H:H,hr:hr,parts:parts,world:r};
+}
+function colorsIn(c,x0,y0,w,h,bg){var d=c.getContext('2d').getImageData(x0,y0,w,h).data,s={};for(var i=0;i<d.length;i+=4){var k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];s[k]=1}var n=Object.keys(s).length;return bg?n-1:n}
+
+/* ── 히어로: 하루·시아·모아가 같은 숫자로 춤 ── */
+function hero(){var c=$('cHero'),o=$('oHero'),px=P(c.getContext('2d')),T=0,xs=[65,160,255],ks=['haru','sia','moa'],bones=false;
+  function draw(){clear(c);ground(px,0,320,146,0,1,false);var fi=Math.floor(T*FPS)%CL.dance.frame_count;
+    ks.forEach(function(k,i){drawChar(px,k,clipFrame('dance',fi),'front',{ox:xs[i],gy:146,S:100,bones:bones})});
+    var O=ov(o,c);ks.forEach(function(k,i){label(O,CHAR[k].rig+' → '+CHAR[k].ko,xs[i],10,'#5d6278',11.5)})}
+  $('heroBones').addEventListener('click',function(){bones=!bones;this.setAttribute('aria-pressed',bones?'true':'false');draw()});
+  if(reduce){T=12/FPS;draw();window.addEventListener('resize',draw);return}
+  addTick(c,function(dt){T+=dt;draw()});window.addEventListener('resize',draw);draw()}
+
+/* ── 3 캐릭터 시트 ── */
+function sheet(){var c=$('cSheet'),o=$('oSheet'),px=P(c.getContext('2d')),ck='haru',bones=false;
+  function draw(){clear(c,'#ffffff');ground(px,0,320,150,0,1,false);var st=CHAR[ck],f=clipFrame('idle',0),xs=[60,160,260],vs=['front','side','back'],tag=['앞','옆','뒤'];
+    vs.forEach(function(v,i){drawChar(px,ck,f,v,{ox:xs[i],gy:150,S:128,bones:bones})});
+    var O=ov(o,c);tag.forEach(function(t,i){label(O,t,xs[i],10,'#5d6278',12,'center',true)});
+    var n=colorsIn(c,0,0,320,150,true),rig=RIGS[st.rig];
+    $('sheetPal').innerHTML=['skin','hair','hair2','eye','top','sleeve','coat','blouse','apron','skirt','bow','leg','shoe'].filter(function(k){return st[k]}).map(function(k){
+      var nm={skin:'피부',hair:'머리',hair2:'머리 그림자',eye:'눈',top:'윗옷',sleeve:'소매',coat:'가운',blouse:'블라우스',apron:'앞치마',skirt:'치마',bow:'리본',leg:'다리',shoe:'신발'}[k];
+      return '<span class="sw"><i style="background:'+st[k]+'"></i>'+nm+'</span>'}).join('')+'<span class="sw"><i style="background:'+OL+'"></i>외곽선</span>';
+    kpis($('kSheet'),[[st.rig,'뼈대 (6-1의 몸)','t'],[Math.round(rig.height*170)+'cm','키'],[(rig.head_r*2*1.4/rig.height*100).toFixed(1)+'%','머리 지름 ÷ 키',''],[n+'색','이 그림에 실제로 쓴 색','b']]);
+    var msg={haru:'하루는 X1의 뼈대 그대로다. 분홍 쪽머리, 남색 앞머리 줄, 라벤더 후드 위의 흰 가운. 옆모습에서는 쪽머리 하나가 뒤통수에 보인다.',
+      sia:'시아는 X2의 뼈대다. 다리가 가장 길어서(허벅지+정강이 0.54) 같은 치마도 짧아 보인다. 긴 검은 머리가 허리까지 내려온다.',
+      moa:'모아는 X3의 뼈대다. 키가 가장 작고 머리가 커서(머리 지름이 키의 23%) 귀여운 비율이 된다. 흰 머리띠와 빨간 리본이 표시다.'};
+    $('insSheet').innerHTML='<p>'+msg[ck]+' 뒷모습은 앞모습의 좌우를 뒤집고 얼굴 대신 뒷머리를 그린다. <b>세 그림 모두 같은 각도 숫자</b>(서 있기 0프레임)에서 나왔다.</p>'}
+  seg('[data-sc]',function(b){ck=b.getAttribute('data-sc');draw()});
+  $('sheetBones').addEventListener('click',function(){bones=!bones;this.setAttribute('aria-pressed',bones?'true':'false');draw()});
+  window.addEventListener('resize',draw);draw()}
+
+/* ── 4 조각 붙이기 재생기 ── */
+function cutout(){var c=$('cCut'),o=$('oCut'),px=P(c.getContext('2d')),clip='walk',who='haru',playing=!reduce,T=0,bones=false,parts=false,gaps=false,move=true;
+  $('cutClips').innerHTML=Object.keys(CL).map(function(n){return '<button class="bt" data-cc="'+n+'" aria-pressed="'+(n===clip)+'">'+CL[n].ko+'</button>'}).join('');
+  function draw(){clear(c);var C=CL[clip],N=C.frame_count,i=C.loop?Math.floor(T)%N:Math.min(N-1,Math.floor(T)),cyc=C.loop?Math.floor(T/N):0,ks=who==='all'?['haru','sia','moa']:[who],lane=320/ks.length,S=ks.length>1?96:112,O=ov(o,c),info=null;
+    ks.forEach(function(k,j){var rk=CHAR[k].rig,cx=lane*(j+0.5),mv=move&&C.stride[rk]>0,wx=mv?C.root_x[rk][i]+cyc*C.stride[rk]:0;ground(px,lane*j+3,lane*(j+1)-3,152,wx,S,mv);
+      info=drawChar(px,k,clipFrame(clip,i),C.view,{ox:cx,gy:152,S:S,x:wx,cam:wx,bones:bones,parts:parts,gaps:gaps});
+      if(ks.length>1)label(O,CHAR[k].ko,cx,10,'#5d6278',11,'center',true)});
+    label(O,C.ko+' · '+i+' / '+(N-1)+'프레임',8,10,'#0f766e',12,'left',true);
+    if(!draw.k||draw.k!==clip+who+parts){draw.k=clip+who+parts;var n=colorsIn(c,0,0,320,160,true),rk=CHAR[ks[0]].rig;
+      kpis($('kCut'),[[info.parts+'개','그림 조각 (머리·몸통·팔다리 마디·손·신발·머리카락)','t'],['12개','프레임마다 바뀌는 숫자 (6-1과 같음)','b'],[n+'색',parts?'화면에 쓴 색 (조각 색칠 중이라 많다)':'화면에 쓴 색 (16비트 느낌의 작은 팔레트)'],[C.stride[rk]>0?Math.round(C.stride[rk]*170/(N/FPS))+'cm':'0','1초 이동 ('+ks.map(function(k){return CHAR[k].ko}).join('/')+(ks.length>1?' 중 첫째':'')+')','a']])}
+    var tips={false:'',true:''};
+    $('insCut').innerHTML=gaps?'<p class="r">관절 틈을 켜면 팔꿈치·무릎이 굽을 때 조각 사이가 벌어진다. 실제 조각 애니메이션은 관절 자리에 둥근 덮개 조각을 하나 더 두거나, 조각을 살짝 겹쳐 그려 틈을 숨긴다.</p>':
+      parts?'<p>조각마다 다른 색을 칠했다. 조각은 뼈 하나에 하나씩 붙어서 <b>뼈의 각도만큼 돌고, 관절 위치로 옮겨질 뿐</b> 모양은 바뀌지 않는다. 그래서 모든 프레임에서 얼굴과 옷이 똑같다.</p>':
+      bones?'<p>초록 선이 6-1의 뼈대다. 그림 조각은 이 선을 따라 붙어 있다. 동작을 바꿔도 숫자 12개만 바뀌고 그림 조각은 그대로다.</p>':
+      '<p>6-1 라이브러리의 숫자를 그대로 썼다. 동작을 바꾸면 하루·시아·모아가 같은 숫자로 움직인다. "셋 다"로 보면 키가 달라도 같은 동작이 된다.</p>'}
+  document.querySelectorAll('[data-cc]').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('[data-cc]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});clip=b.getAttribute('data-cc');T=0;draw()})});
+  seg('[data-cw]',function(b){who=b.getAttribute('data-cw');draw()});
+  [['cutBones',function(v){bones=v}],['cutParts',function(v){parts=v}],['cutGaps',function(v){gaps=v}],['cutMove',function(v){move=v}]].forEach(function(q){var b=$(q[0]);b.addEventListener('click',function(){var v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',v?'true':'false');q[1](v);draw()})});
+  var pb=$('cutPlay');pb.textContent=playing?'❚❚ 정지':'▶ 재생';pb.addEventListener('click',function(){playing=!playing;pb.textContent=playing?'❚❚ 정지':'▶ 재생'});
+  var hold=0;addTick(c,function(dt){if(!playing)return;var N=CL[clip].frame_count;T+=dt*FPS;if(!CL[clip].loop&&T>=N){hold+=dt;T=N-0.001;if(hold>0.8){hold=0;T=0}}draw()});
+  window.addEventListener('resize',draw);draw()}
+
+/* ── 5 포즈 맵 ── */
+var LIMBS=[['목','머리','#0000ff'],['목','오른어깨','#ff5500'],['오른어깨','오른팔꿈치','#ffaa00'],['오른팔꿈치','오른손목','#ffff00'],['목','왼어깨','#aaff00'],['왼어깨','왼팔꿈치','#55ff00'],['왼팔꿈치','왼손목','#00ff00'],
+ ['목','골반','#00ffaa'],['골반','오른엉덩이','#00ffff'],['오른엉덩이','오른무릎','#00aaff'],['오른무릎','오른발목','#0055ff'],['골반','왼엉덩이','#5500ff'],['왼엉덩이','왼무릎','#aa00ff'],['왼무릎','왼발목','#ff00ff']];
+function drawPoseMap(ctx,size,rk,clip,i,alpha,bodyScaleTo){var rig=RIGS[rk],C=CL[clip],r=fk(rig,clipFrame(clip,i),C.view,0),S=size*0.8/RIGS.X2.height;
+  if(bodyScaleTo)S=S*RIGS[bodyScaleTo].height/rig.height;
+  var pts=Object.assign({},r.J,{'목':r.N,'골반':r.P}),ox=size/2,gy=size*0.92;function sc(p){return [ox+p[0]*S,gy-p[1]*S]}
+  ctx.globalAlpha=alpha==null?1:alpha;ctx.lineCap='round';ctx.lineWidth=Math.max(3,size/90);
+  LIMBS.forEach(function(l){var a=sc(pts[l[0]]),b=sc(pts[l[1]]);ctx.strokeStyle=l[2];ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()});
+  Object.keys(pts).forEach(function(n){var p=sc(pts[n]);ctx.fillStyle=(n==='목'||n==='골반')?'#ffffff':'#ff3c3c';ctx.beginPath();ctx.arc(p[0],p[1],Math.max(2.5,size/110),0,7);ctx.fill()});ctx.globalAlpha=1;return {pts:pts,sc:sc}}
+function posemap(){var c=$('cPose'),clip='dance',ki=1,body='X1',over=false;
+  function keys(){return CL[clip].key_frames}
+  function fill(){$('poseClips').innerHTML=Object.keys(CL).map(function(n){return '<button class="bt" data-pc="'+n+'" aria-pressed="'+(n===clip)+'">'+CL[n].ko+'</button>'}).join('');
+    $('poseKeys').innerHTML=keys().map(function(k,j){return '<button class="bt" data-pk="'+j+'" aria-pressed="'+(j===ki)+'">'+k+'프레임</button>'}).join('');
+    document.querySelectorAll('[data-pc]').forEach(function(b){b.addEventListener('click',function(){clip=b.getAttribute('data-pc');ki=Math.min(ki,keys().length-1);fill();draw()})});
+    document.querySelectorAll('[data-pk]').forEach(function(b){b.addEventListener('click',function(){ki=+b.getAttribute('data-pk');fill();draw()})})}
+  function draw(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,W=Math.round(r.width*d);c.width=W;c.height=W;var x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,W,W);
+    var f=keys()[ki];if(over){['X1','X2','X3'].forEach(function(k,j){drawPoseMap(x,W,k,clip,f,0.75)});x.fillStyle='#fff';x.font=(13*d)+'px '+FF;x.fillText('X1·X2·X3 겹쳐 보기 (같은 축척)',10*d,20*d)}
+    else{drawPoseMap(x,W,body,clip,f,1);x.fillStyle='#fff';x.font=(13*d)+'px '+FF;x.fillText(body+'('+CHAR[KEYS[body]].ko+')의 포즈 맵 · '+CL[clip].ko+' '+f+'프레임',10*d,20*d)}
+    var rig=RIGS[body];$('insPose').innerHTML=over?'<p>같은 각도 숫자를 세 몸으로 그렸다. 관절의 <b>방향</b>은 같고 <b>길이</b>만 다르다. 그림 생성 AI는 이 길이를 따라 몸을 그리므로, 모아를 그릴 때는 X3의 포즈 맵을 줘야 한다.</p>':
+      '<p>검은 바탕, 뼈마다 정해진 색. 오른팔은 주황~노랑, 왼팔은 연두~초록, 다리는 하늘색~보라다. 그림 생성 AI(포즈 조건 모델)는 이 색으로 <b>어느 쪽 팔인지</b>를 구별한다 <a href="#ref-openpose">[R1]</a> <a href="#ref-controlnet">[R2]</a>. 내려받으면 1024×1024 PNG가 된다.</p>'}
+  seg('[data-pb]',function(b){var v=b.getAttribute('data-pb');over=v==='all';if(!over)body=v;draw()});
+  $('poseDl').addEventListener('click',function(){var cv=document.createElement('canvas');cv.width=cv.height=1024;var x=cv.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,1024,1024);
+    var f=keys()[ki];if(over)['X1','X2','X3'].forEach(function(k){drawPoseMap(x,1024,k,clip,f,0.75)});else drawPoseMap(x,1024,body,clip,f,1);
+    save(cv,'posemap_'+(over?'all':body)+'_'+clip+'_'+f+'.png')});
+  fill();window.addEventListener('resize',draw);draw()}
+function save(cv,name){try{var a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download=name;document.body.appendChild(a);a.click();a.remove();if(window.CODE&&CODE.toast)CODE.toast(name+' 내려받기')}catch(e){}}
+
+/* ── 6 대결: 포즈 맵 하나로 셋 다? ── */
+var BONES=[['몸통','torso'],['목~머리','neck'],['위팔','upper_arm'],['아래팔','forearm'],['허벅지','thigh'],['정강이','shin']];
+function propGap(a,b){a=RIGS[a];b=RIGS[b];return BONES.map(function(q){return [q[0],(a[q[1]]/a.height)/(b[q[1]]/b.height)-1]})}
+function duel(){var pick=null,opened=false,c=$('cDuel'),o=$('oDuel'),px=P(c.getContext('2d'));
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){pick=b.getAttribute('data-pick');document.querySelectorAll('[data-pick]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('duelOpen').disabled=false})});
+  $('duelOpen').addEventListener('click',function(){opened=true;$('duelBody').hidden=false;draw();table()});
+  function draw(){if(!opened)return;clear(c,'#ffffff');ground(px,0,320,150,0,1,false);var f=clipFrame('dance',12),h3=RIGS.X3.height;
+    // (가) X1의 포즈 맵을 따라 그린 모아: 뼈 길이는 X1의 것, 키는 모아에 맞춤
+    drawChar(px,'moa',f,'front',{ox:80,gy:150,S:120*h3/RIGS.X1.height,body:'X1'});
+    drawChar(px,'moa',f,'front',{ox:240,gy:150,S:120});
+    var O=ov(o,c);label(O,'(가) X1의 포즈 맵으로 그린 모아',80,10,'#c2410c',11.5,'center',true);label(O,'(나) X3의 포즈 맵으로 그린 모아',240,10,'#0f766e',11.5,'center',true)}
+  function table(){var g3=propGap('X1','X3'),g2=propGap('X1','X2');
+    $('duelTab').innerHTML='<thead><tr><th>키를 맞췄을 때 뼈 길이 차이</th>'+BONES.map(function(b){return '<th>'+b[0]+'</th>'}).join('')+'</tr></thead><tbody>'+
+      '<tr><td>X1 포즈 맵 → 모아</td>'+g3.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
+      '<tr><td>X1 포즈 맵 → 시아</td>'+g2.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
+      '<tr class="hl"><td>몸마다 포즈 맵 (X2→시아, X3→모아)</td>'+BONES.map(function(){return '<td class="n">0.0%</td>'}).join('')+'</tr></tbody>';
+    var m={bot:'주판봇을 골랐다면: 편하긴 하다. 그러나 모아의 목~머리가 19.2% 짧아지고 다리가 11.8% 길어져 "모아처럼 옷을 입은 하루"가 된다.',
+      fly:'초파리 연구원을 골랐다면: 맞았다. 포즈 맵은 "자세"만이 아니라 "몸 비율"까지 알려 준다. 6-1의 각도 표에서 몸마다 다시 그리면 된다.',
+      tie:'"상관없다"를 골랐다면: 시아는 가장 큰 차이가 10.4%(목~머리)지만 모아는 19.2%다. 몸이 다를수록 차이가 커진다.'};
+    $('duelVerdict').innerHTML='<div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사의 판정</span><b>몸마다 포즈 맵 승.</b> '+m[pick]+' 업무 말로 바꾸면 이렇습니다. "포즈 맵은 캐릭터마다 그 캐릭터의 뼈대로 뽑는다. 각도 표가 있으니 1초면 된다."</div></div>'}
+  window.addEventListener('resize',draw)}
+
+/* ── 7 변신의 첫 장면·끝 장면 ── */
+function poseGap(rk,a,b){var rig=RIGS[rk],p1=fk(rig,clipFrame(a[0],a[1]),CL[a[0]].view,0).J,p2=fk(rig,clipFrame(b[0],b[1]),CL[b[0]].view,0).J,s=0,mx=0,mj='';
+  JN.forEach(function(n){var dd=Math.hypot(p1[n][0]-p2[n][0],p1[n][1]-p2[n][1])*170;s+=dd;if(dd>mx){mx=dd;mj=n}});return {mean:s/JN.length,max:mx,joint:mj}}
+function morph(){var pair='X1',clip='wave',key=0,last='same',c1=$('cFirst'),c2=$('cLast'),p1=P(c1.getContext('2d')),p2=P(c2.getContext('2d'));
+  function fill(){$('mClips').innerHTML=Object.keys(CL).map(function(n){return '<button class="bt" data-mc="'+n+'" aria-pressed="'+(n===clip)+'">'+CL[n].ko+'</button>'}).join('');
+    $('mKeys').innerHTML=CL[clip].key_frames.map(function(k){return '<button class="bt" data-mk="'+k+'" aria-pressed="'+(k===key)+'">'+k+'프레임</button>'}).join('');
+    document.querySelectorAll('[data-mc]').forEach(function(b){b.addEventListener('click',function(){clip=b.getAttribute('data-mc');key=CL[clip].key_frames[0];fill();draw()})});
+    document.querySelectorAll('[data-mk]').forEach(function(b){b.addEventListener('click',function(){key=+b.getAttribute('data-mk');fill();draw()})})}
+  function lastPose(){return last==='same'?[clip,key]:['jump',18]}
+  function scene(px,cv,who,pose,isChar){clear(cv,'#ffffff');var C=CL[pose[0]];ground(px,0,320,166,0,1,false);
+    if(isChar)drawChar(px,KEYS[who],clipFrame(pose[0],pose[1]),C.view,{ox:160,gy:166,S:112});else drawFig(px,who,clipFrame(pose[0],pose[1]),C.view,{ox:160,gy:166,S:112})}
+  function draw(){scene(p1,c1,pair,[clip,key],false);scene(p2,c2,pair,lastPose(),true);var g=poseGap(pair,[clip,key],lastPose()),ok=g.mean<1;
+    kpis($('kMorph'),[[g.mean.toFixed(1)+'cm','관절 13점 평균 거리',ok?'t':'r'],[g.max.toFixed(1)+'cm','가장 크게 어긋난 관절 ('+(g.max>0?g.joint:'없음')+')',ok?'t':'r'],[ok?'통과':'다시','포즈 일치 판정',ok?'t':'r']]);
+    $('insMorph').innerHTML=ok?'<p class="g">첫 장면의 '+pair+'와 끝 장면의 '+CHAR[KEYS[pair]].ko+'는 <b>같은 숫자 12개</b>에서 나왔다. 관절이 하나도 움직이지 않으니, AI 영상 도구는 겉모습을 바꾸는 일에만 집중할 수 있다.</p>':
+      '<p class="r">끝 장면 포즈가 첫 장면과 다르다. 관절이 평균 '+g.mean.toFixed(1)+'cm, 가장 크게 '+g.max.toFixed(1)+'cm('+g.joint+') 움직여야 한다. 변신과 동작을 한 번에 시키면 몸이 뭉개지기 쉽다. 변신을 먼저 하고, 동작은 6-3에서 따로 잇는다.</p>';
+    $('mPrompt').value='A smooth magical transformation. The black stick figure '+pair+' ('+{X1:'high ponytail with a pink bow',X2:'navy beret and round green glasses',X3:'cat-ear hood with yellow toggles'}[pair]+') turns into '+
+      {X1:'Haru, a 16-bit pixel art girl with pink twin buns, navy streaks, lavender hoodie and white lab coat',X2:'Sia, a tall 16-bit pixel art girl with long straight black hair in a black dress with a white apron',X3:'Moa, a short 16-bit pixel art girl with long light-brown hair, white headband, brown cardigan and red bow'}[pair]+
+      '. The pose, size and position stay exactly the same; only the appearance changes, from the feet up. Plain white background, fixed camera, no camera movement, crisp pixel art, no text.'}
+  seg('[data-mp]',function(b){pair=b.getAttribute('data-mp');draw()});
+  $('mBot').addEventListener('click',function(){last=last==='same'?'bot':'same';this.setAttribute('aria-pressed',last==='bot'?'true':'false');draw()});
+  function big(cv,name){var b=document.createElement('canvas');b.width=1280;b.height=720;var x=b.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#fff';x.fillRect(0,0,1280,720);x.drawImage(cv,0,0,320,180,0,0,1280,720);save(b,name)}
+  $('dlFirst').addEventListener('click',function(){big(c1,'first_'+pair+'_'+clip+'_'+key+'.png')});
+  $('dlLast').addEventListener('click',function(){var lp=lastPose();big(c2,'last_'+CHAR[KEYS[pair]].ko+'_'+lp[0]+'_'+lp[1]+'.png')});
+  $('mCopy').addEventListener('click',function(){if(window.CODE&&CODE.copy)CODE.copy($('mPrompt').value,'프롬프트를 복사했습니다')});
+  fill();draw()}
+
+/* ── 아바타·아웃트로 ── */
+function avatars(){document.querySelectorAll('canvas[data-avatar]').forEach(function(c){var k=c.getAttribute('data-avatar'),x=clear(c,'#eef0f7'),px=P(x),f=clipFrame('idle',0);
+  if(CHAR[k]){var rig=RIGS[CHAR[k].rig],S=c.width*1.55,r=fk(rig,f,'front',0),top=(r.J['머리'][1]+rig.head_r*1.4*1.9)*S;drawChar(px,k,f,'front',{ox:c.width/2,gy:top+2,S:S})}
+  else{var rg=RIGS[k],S2=c.width*2.6,r2=fk(rg,f,'front',0),t2=(r2.J['머리'][1]+rg.head_r*1.6)*S2;drawFig(px,k,f,'front',{ox:c.width/2,gy:t2+c.height*0.06,S:S2,joints:false})}})}
+function outro(){var c=$('cOutro'),px=P(c.getContext('2d')),T=0,xs=[50,120,190];
+  function draw(){clear(c);ground(px,0,240,132,0,1,false);var N=CL.wave.frame_count,i=Math.floor(T)%N;['haru','sia','moa'].forEach(function(k,j){drawChar(px,k,clipFrame('wave',i),'front',{ox:xs[j],gy:132,S:88})})}
+  if(reduce){draw();return}addTick(c,function(dt){T+=dt*FPS;draw()});draw()}
+
+function init(){avatars();hero();sheet();cutout();posemap();duel();morph();outro();requestAnimationFrame(loop)}
+return {init:init,drawChar:drawChar,propGap:propGap,poseGap:poseGap};
+})();
+/* ══ 시리즈 목록 ══ */
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 라이브러리',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'키 포즈를 픽셀 캐릭터로',ready:1},{n:'6-3',t:'사이는 AI가 채운다'},{n:'6-4',t:'캐릭터가 바뀌지 않게'},{n:'6-5',t:'길게, 여럿이'},{n:'6-6',t:'다시 픽셀로, 그리고 검수'}];
+(function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
+  el.innerHTML='<span class="lab">애니메이션 생성</span><a href="index.html">처음 화면</a>'+SERIES.map(function(s){
+    if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
+    if(s.ready)return '<a href="'+s.f+'">'+s.n+' '+s.t+'</a>';return '<span class="off" title="준비 중">'+s.n+' '+s.t+'</span>'}).join('')})();
+
+/* ══ 공통 A: 코드 패널 ══ */
+var CODE={};
+(function(){
+function src(id){var el=document.getElementById('src-'+id);return el?el.textContent.replace(/^\n/,''):''}
+CODE.code1={name:'6-2_code1_posemap',title:'6-2 키 포즈를 픽셀 캐릭터로 · 코드 1: 포즈 맵과 첫·끝 장면 점검',text:src('code1')};
+CODE.code2={name:'6-2_code2_cutout',title:'6-2 키 포즈를 픽셀 캐릭터로 · 코드 2: 조각 붙이기로 스프라이트 시트 만들기',text:src('code2')};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var KW=/\b(import|from|as|def|return|for|in|if|else|elif|lambda|with|while|True|False|None|and|or|not|try|except|pass)\b/g;
+function hl(code){return code.split('\n').map(function(line){var out='',i=0,q=null,start=0;
+  for(;i<line.length;i++){var ch=line[i];
+    if(q){if(ch==='\\'){i++;continue}if(ch===q){out+='<span class="cm-s">'+esc(line.slice(start,i+1))+'</span>';q=null;start=i+1}continue}
+    if(ch==='"'||ch==="'"){out+=esc(line.slice(start,i)).replace(KW,'<span class="cm-k">$1</span>');q=ch;start=i;continue}
+    if(ch==='#'){out+=esc(line.slice(start,i)).replace(KW,'<span class="cm-k">$1</span>')+'<span class="cm-c">'+esc(line.slice(i))+'</span>';start=line.length;break}}
+  if(start<line.length)out+=q?'<span class="cm-s">'+esc(line.slice(start))+'</span>':esc(line.slice(start)).replace(KW,'<span class="cm-k">$1</span>');
+  return out}).join('\n')}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},1800)}
+function copy(text,msg){function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'복사했습니다')}catch(e){toast('복사하지 못했습니다. 직접 선택해 복사해 주세요')}document.body.removeChild(ta)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){toast(msg||'복사했습니다')},fb);else fb()}
+function download(name,text,mime){try{var b=new Blob([text],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast(name+' 내려받기')}catch(e){toast('이 환경에서는 내려받기가 막혀 있습니다. "복사"를 써 주세요')}}
+function notebook(c){var cells=[{cell_type:'markdown',metadata:{},source:['# '+c.title+'\n','\n','애니메이션 생성 시리즈 6-2 · 글 안상선. CC BY-NC 4.0 (비상업적 이용, 출처 표기 필수). 위에서부터 차례로 실행한다(Shift + Enter).']}];
+  var chunks=[],cur=[];c.text.split('\n').forEach(function(l){if(/^# ─{6,}/.test(l)&&cur.length){chunks.push(cur);cur=[]}cur.push(l)});if(cur.length)chunks.push(cur);
+  chunks.forEach(function(ch){while(ch.length&&ch[ch.length-1].trim()==='')ch.pop();cells.push({cell_type:'code',execution_count:null,metadata:{},outputs:[],source:ch.map(function(l,i){return l+(i<ch.length-1?'\n':'')})})});
+  return JSON.stringify({cells:cells,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'},colab:{provenance:[]}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codepanel').forEach(function(p){var c=CODE[p.getAttribute('data-code')];p.querySelector('pre code').innerHTML=hl(c.text);
+  p.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-act');
+    if(a==='copy')copy(c.text,'코드를 복사했습니다');else if(a==='py')download(c.name+'.py',c.text,'text/x-python');else download(c.name+'.ipynb',notebook(c),'application/x-ipynb+json')})})});
+document.getElementById('run1').textContent=RUN1;document.getElementById('run2').textContent=RUN2;
+CODE.copy=copy;CODE.toast=toast;
+})();
+
+/* ══ 공통 B: 프롬프트 ══ */
+(function(){var cur='code1';
+var PR=[
+ {t:'내 캐릭터 시트 만들기',use:'새 캐릭터를 조각 붙이기나 그림 생성에 쓰기 전에',tip:'키와 머리 크기 비율을 숫자로 적으면 AI가 비율을 덜 바꾼다.',
+  p:'너는 16비트 픽셀아트 캐릭터 디자이너다. 아래 코드는 입문 자료 "6-2 키 포즈를 픽셀 캐릭터로"의 실습 코드다. 막대 인형의 각도 표(6-1 동작 라이브러리)에 캐릭터 그림을 입힌다.\n\n- 내 캐릭터: 〔이름, 나이대, 성격 한 줄〕\n- 겉모습: 〔머리 모양·색, 옷, 소품〕\n- 몸: 〔키 cm, 머리가 키의 몇 %인지, 다리가 긴 편/짧은 편〕\n\n1. 앞·옆·뒤 세 방향 캐릭터 시트의 요구 사항을 표로 써 줘(방향마다 보여야 할 것, 가려지는 것).\n2. 16비트 느낌을 지키는 팔레트를 12~16색으로 제안하고, 색마다 쓰임(피부·머리·그림자·외곽선)을 적어 줘.\n3. 그림 생성 AI에 넣을 영어 프롬프트를 앞·옆·뒤 각각 써 줘. "흰 단색 배경, 같은 크기, 같은 자세(차렷)"를 반드시 넣어 줘.\n4. 코드의 CHAR에 넣을 색 값(16진수)을 같은 형식으로 써 줘.'},
+ {t:'포즈 맵으로 그림 만들기',use:'포즈 맵 PNG를 그림 생성 AI에 넣을 때',tip:'도구마다 포즈 맵을 받는 방법이 다르다. 쓰는 도구 이름을 적으면 메뉴 위치까지 알려 준다.',
+  p:'너는 그림 생성 AI 실무자다. 아래 코드가 만든 포즈 맵(검은 바탕에 OpenPose 색 막대, 1024×1024)과 캐릭터 참고 그림으로 같은 자세의 캐릭터 그림을 만들고 싶다.\n\n- 쓰는 도구: 〔예) ComfyUI + ControlNet OpenPose, 또는 포즈 그림을 참고로 받는 다른 서비스〕\n- 캐릭터: 〔예) 16비트 픽셀아트 소녀 하루, 분홍 쪽머리, 라벤더 후드와 흰 가운〕\n\n1. 포즈 맵, 캐릭터 참고 그림, 글 프롬프트를 함께 넣는 순서를 단계별로 알려 줘.\n2. 포즈 맵의 영향을 얼마나 세게 줄지(강도) 정하는 기준과, 너무 셀 때·약할 때 생기는 문제를 알려 줘.\n3. 결과 그림을 확인하는 체크리스트(왼팔·오른팔이 바뀌지 않았나, 머리 크기 비율이 캐릭터와 맞나, 손가락)를 써 줘.\n4. 픽셀아트 느낌을 살리는 후처리(축소, 팔레트 맞추기)를 짧게 알려 줘.'},
+ {t:'스프라이트 시트를 게임에 넣기',use:'코드 2가 만든 스프라이트 시트를 게임 엔진에서 쓸 때',tip:'엔진 이름과 버전을 적는다. 프레임 크기(가로×세로 픽셀)를 꼭 함께 알려 준다.',
+  p:'너는 2D 게임 개발 강사다. 아래 코드가 만든 스프라이트 시트(걷기 24프레임, 한 장에 8×3 배치)를 〔예) Godot 4, Unity, Phaser〕에서 쓰고 싶다.\n\n1. 시트를 가져와 프레임을 자르는 방법을 단계별로 알려 줘(프레임 크기, 여백, 순서).\n2. 1초 24프레임으로 반복 재생하고, 캐릭터가 앞으로 걸어가게 하려면 무엇을 맞춰야 하는지(6-1의 1초 이동 거리) 알려 줘.\n3. 픽셀아트가 흐려지지 않게 하는 설정(필터, 정수배 확대)을 알려 줘.\n4. 서 있기·뛰기·점프로 상태를 바꾸는 간단한 상태 전환표를 만들어 줘.'},
+ {t:'변신 영상 첫·끝 장면 점검',use:'Google Flow 같은 도구에 첫 장면·끝 장면을 넣기 전에',tip:'결과 영상에서 포즈가 바뀌었다면 프롬프트의 "same pose" 문장을 앞쪽으로 옮겨 본다.',
+  p:'너는 AI 영상 제작 디렉터다. 아래 코드로 변신 영상의 첫 장면(막대 인형 X1)과 끝 장면(픽셀 캐릭터 하루)을 같은 포즈로 만들었다. 두 그림을 첫·끝 장면으로 받아 사이를 채우는 영상 도구(예: Google Flow의 Frames to Video)에 넣으려 한다.\n\n1. 두 그림이 지켜야 할 조건(같은 화면 크기, 같은 위치, 같은 배경, 같은 포즈)을 체크리스트로 써 줘.\n2. 변신 방식만 다른 영어 프롬프트 3개(빛이 아래에서 위로, 픽셀이 흩어졌다 모이며, 실루엣이 채워지며)를 써 줘.\n3. 영상 길이(4·6·8초)에 따라 무엇이 달라지는지 알려 줘.\n4. 결과 영상을 6-6처럼 다시 막대 인형으로 되돌려 포즈를 확인하는 방법을 짧게 알려 줘.'}];
+function render(){var c=CODE[cur];document.getElementById('prompts').innerHTML=PR.map(function(o,i){return '<article class="pcard"><h4>'+o.t+'</h4><div class="use">'+o.use+'</div><pre>'+o.p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'\n\n[아래에 '+(cur==='code1'?'코드 1 (포즈 맵과 첫·끝 장면)':'코드 2 (조각 붙이기)')+'가 함께 붙습니다]</pre><div class="tip">팁 · '+o.tip+'</div><button class="bt" data-pi="'+i+'">프롬프트 + 코드 복사</button></article>'}).join('');
+  document.querySelectorAll('#prompts [data-pi]').forEach(function(b){b.addEventListener('click',function(){var o=PR[+b.getAttribute('data-pi')];CODE.copy(o.p+'\n\n```python\n'+c.text+'\n```','프롬프트와 코드를 복사했습니다')})})}
+var bs=document.querySelectorAll('#prompt [data-pcode]');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cur=b.getAttribute('data-pcode');render()})});
+render()})();
+
+/* ══ 공통 C: 용어 사전 ══ */
+var GL={
+ "조각 붙이기":["조각 붙이기 (Cutout animation, 2D skeletal animation)","애니메이션","캐릭터 그림을 머리·몸통·팔다리 조각으로 나눠 뼈대에 매달고, 뼈의 각도대로 돌려 움직이는 방법.","two"],
+ "캐릭터 시트":["캐릭터 시트 (Character sheet, Turnaround)","애니메이션","한 캐릭터를 앞·옆·뒤에서 같은 크기로 그린 기준 그림. 그리는 사람과 AI가 모두 이것을 기준으로 삼는다.","sheet"],
+ "팔레트":["팔레트 (Palette)","픽셀아트","그림에 쓰는 색의 목록. 16비트 게임 그림은 캐릭터 하나에 십수 가지 색만 썼다.","sheet"],
+ "외곽선":["외곽선 (Outline)","픽셀아트","조각의 테두리를 어두운 색 한 픽셀로 둘러 모양을 또렷하게 하는 기법.","sheet"],
+ "포즈 맵":["포즈 맵 (Pose map, OpenPose skeleton image)","그림 생성","검은 바탕에 뼈마다 정해진 색으로 관절을 이은 그림. 그림 생성 AI에게 자세를 알려 주는 조건 그림이다.","pose"],
+ "포즈 조건":["포즈 조건 생성 (Pose-conditioned generation)","그림 생성","글 프롬프트에 더해 포즈 맵을 함께 받아 그 자세로 그림을 만드는 방법. ControlNet이 대표적이다.","two"],
+ "참고 그림":["참고 그림 (Reference image)","그림 생성","캐릭터의 얼굴·옷·화풍을 알려 주려고 함께 넣는 그림.","two"],
+ "스프라이트 시트":["스프라이트 시트 (Sprite sheet)","게임","한 동작의 프레임 그림을 한 장에 격자로 모아 놓은 그림. 게임은 이 그림을 잘라 차례로 보여 준다.","cut"],
+ "첫 장면":["첫 장면·끝 장면 (First and last frames)","영상 생성","영상 도구에 시작 그림과 끝 그림을 주고 그 사이를 채우게 하는 방식. Google Flow의 Frames to Video.","morph"],
+ "회전":["회전 (Rotation)","수학","점을 한 점을 중심으로 돌리는 것. 조각의 모서리는 뼈의 방향과 그 수직 방향으로 표현하면 뼈를 따라 함께 돈다.","cut"]};
+(function(){var SEC={two:'2 두 길',sheet:'3 캐릭터 시트',cut:'4 조각 붙이기',pose:'5 포즈 맵',morph:'7 첫·끝 장면'};
+  var rows=Object.keys(GL).map(function(k){var g=GL[k],m=g[0].match(/^(.*?)\s*\((.*)\)\s*$/);
+    return '<tr><td><b>'+(m?m[1]:g[0])+'</b></td><td>'+(m?m[2]:'')+'</td><td>'+g[2]+'</td><td><a href="#'+g[3]+'">'+SEC[g[3]]+'</a></td></tr>'});
+  document.getElementById('termTable').innerHTML='<thead><tr><th>용어</th><th>영어</th><th>뜻</th><th>처음 나온 곳</th></tr></thead><tbody>'+rows.join('')+'</tbody>'})();
+APP.init();
+Gloss(GL,{scope:'section.level, header.hero',skip:['codepanel','prompts','series','str','reflist','prereq','quiz','common','formula','readout','datarow','cast','tagline','sys','dl','film','eq','pal'],noAuto:[]});
+
+</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
