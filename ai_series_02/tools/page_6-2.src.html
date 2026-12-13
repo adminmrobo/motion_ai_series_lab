@@ -46,12 +46,13 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <div class="series" id="series" data-cur="6-2" aria-label="애니메이션 생성 시리즈 목록"></div>
     <div class="hero-grid">
       <div>
-        <div class="kicker">애니메이션 생성 · 6-2 · 긴급 미션</div>
+        <div class="kicker"><span class="st">MISSION 6-2</span> · 변신 · ★★☆☆☆ · 변신 준비</div>
         <h1>키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지</h1>
-        <p class="lede">6-1에서 모은 동작은 숫자 표다. 이제 그 숫자에 겉모습을 입힌다. 같은 숫자 12개로 하루·시아·모아가 함께 움직이게 하는 길은 둘이다. <b>그림을 조각내어 뼈대에 붙이거나, 포즈 맵을 주고 AI에게 그리게 하거나.</b> 두 길을 모두 해 보고, 마지막에 X1이 하루로 변신하는 영상의 첫 장면과 끝 장면을 직접 만든다.</p>
+        <p class="lede">6-1의 동작 창고에 쌓인 것은 숫자 표다. 이제 그 숫자에 겉모습을 입힌다. 같은 숫자 12개로 하루·시아·모아가 함께 움직이게 하는 길은 둘이다. <b>그림을 조각내어 뼈대에 붙이거나, 포즈 맵을 주고 AI에게 그리게 하거나.</b> 두 길을 모두 해 보고, 마지막에 X1이 하루로 변신하는 영상의 첫 장면과 끝 장면을 직접 만든다.</p>
         <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
       </div>
       <figure style="margin:0"><div class="stage" id="heroStage">
+        <img class="cover" src="assets/img/card_6-2.webp" alt="" onerror="this.remove()"><span class="stamp">MISSION 6-2</span><span class="clock">PM 13:00 · STUDIO-2</span>
         <canvas class="pix" id="cHero" width="320" height="156" aria-label="하루, 시아, 모아가 나란히 춤추는 픽셀 애니메이션"></canvas>
         <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
       </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>6-1의 "춤" 숫자 그대로. 그림 조각만 붙였다</span><button class="bt" id="heroBones" aria-pressed="false">뼈대 겹쳐 보기</button></figcaption></figure>
@@ -87,7 +88,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <div class="c"><img src="assets/chars/doc_front.webp" alt="박사"><div><b>박사</b><span>연구실 책임자. 오늘도 순서부터</span></div></div>
       <div class="c"><img src="assets/chars/asst_smile.webp" alt="하루"><div><b>하루 (조수)</b><span>오늘의 모델. X1이 하루가 된다</span></div></div>
       <div class="c"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>의심 담당. 비율을 잰다</span></div></div>
-      <div class="c"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div><b>주판봇</b><span>확신 담당. 멋을 먼저 본다</span></div></div>
+      <div class="c"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div><b>연구실 로봇</b><span>확신 담당. 멋을 먼저 본다</span></div></div>
       <div class="c"><img src="assets/chars/sia_smile.webp" alt="시아"><div><b>시아</b><span>X2의 겉모습. 다리가 가장 길다</span></div></div>
       <div class="c"><img src="assets/chars/moa_smile.webp" alt="모아"><div><b>모아</b><span>X3의 겉모습. 키가 작고 머리가 크다</span></div></div>
     </div>
@@ -104,11 +105,11 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <div class="tagline"><span>방법: 조각 붙이기 · 포즈 맵</span><span>설정: 16비트 픽셀아트</span><span>결과물: 첫·끝 장면 PNG</span></div>
   </div>
   <div class="log">
-    <div class="sys">[SYSTEM] 13:00 · 애니메이션 생성 2번 지령. 입력: 6-1 동작 라이브러리(각도 표). 목표: X1→하루, X2→시아, X3→모아의 같은 포즈 그림. 결과물: 변신 영상의 첫 장면·끝 장면 한 쌍.</div>
+    <div class="sys">[SYSTEM] 13:00 · 2차 지령 미션 6-2 「변신 준비」. 입력: 6-1 동작 창고(각도 표). 목표: X1→하루, X2→시아, X3→모아의 같은 포즈 그림. 결과물: 변신 영상의 첫 장면·끝 장면 한 쌍.</div>
     <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>회사에서 캐릭터 광고를 맡았다고 해 봐요. 장면마다 AI에게 "하루가 손 흔드는 그림"을 따로 부탁하면 매번 팔 높이가 달라요. 그래서 오늘은 <b>자세는 6-1의 숫자로 정해 두고, 그림은 거기에 맞춰 입히는</b> 연습을 합니다.</div></div>
     <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>드디어 제 차례네요! 그런데 저는 X1보다 머리가 커 보이는데, 같은 숫자로 괜찮아요?</div></div>
     <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>머리는 그림 조각의 크기 문제고, 관절 위치는 뼈 길이 문제야. 둘을 섞으면 안 돼. 섹션 6에서 숫자로 보자.</div></div>
-    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>AI한테 "하루로 변신해서 점프!"라고 한 번에 시키면 되지 않나요? 그게 제일 멋있잖아요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>AI한테 "하루로 변신해서 점프!"라고 한 번에 시키면 되지 않나요? 그게 제일 멋있잖아요.</div></div>
   </div>
   <details class="check"><summary>확인 질문 · 오늘 만드는 결과물 두 가지는?</summary><p>① 같은 각도 숫자로 움직이는 하루·시아·모아의 픽셀 그림, ② 변신 영상에 쓸 첫 장면(막대 인형)과 끝 장면(캐릭터) 한 쌍. 둘 다 6-1의 각도 표에서 나온다.</p></details>
 </div>
@@ -216,7 +217,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     </div>
   </div>
   <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
-    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>조각이면 관절이 꺾일 때 틈이 생기지 않나요? 팔꿈치가 뚝 끊길 것 같은데요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>조각이면 관절이 꺾일 때 틈이 생기지 않나요? 팔꿈치가 뚝 끊길 것 같은데요.</div></div>
     <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"관절 틈"을 켜 봐. 실제로 생기는 문제야. 그리고 "조각 색칠"로 조각이 몇 개인지 세어 봐.</div></div>
   </div></div>
   <section class="panel">
@@ -283,14 +284,14 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
   <div class="lvhead">
     <div class="hexno">6<small>대결</small></div>
     <h2>대결 — 포즈 맵 하나로 셋 다 그릴까, 몸마다 뽑을까</h2>
-    <p class="sub">주판봇은 X1의 포즈 맵 하나로 하루·시아·모아를 다 그리자고 한다. 초파리 연구원은 캐릭터마다 자기 뼈대로 포즈 맵을 다시 뽑자고 한다. 춤 12프레임으로 모아를 그려 비교한다.</p>
+    <p class="sub">연구실 로봇은 X1의 포즈 맵 하나로 하루·시아·모아를 다 그리자고 한다. 초파리 연구원은 캐릭터마다 자기 뼈대로 포즈 맵을 다시 뽑자고 한다. 춤 12프레임으로 모아를 그려 비교한다.</p>
   </div>
   <div class="duel">
     <div class="sides">
-      <div class="side"><img src="assets/chars/robo_calc.webp" alt="주판봇"><div><b>주판봇 · 포즈 맵 하나로</b><p>"자세는 똑같잖아요. 하나만 만들고 크기만 맞추면 됩니다."</p></div></div>
+      <div class="side"><img src="assets/chars/robo_calc.webp" alt="연구실 로봇"><div><b>연구실 로봇 · 포즈 맵 하나로</b><p>"자세는 똑같잖아요. 하나만 만들고 크기만 맞추면 됩니다."</p></div></div>
       <div class="side"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div><b>초파리 연구원 · 몸마다 포즈 맵</b><p>"포즈 맵에는 뼈 길이가 들어 있어. AI는 그 길이대로 몸을 그린다고."</p></div></div>
     </div>
-    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">주판봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">상관없다</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
+    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">연구실 로봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">상관없다</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
     <div id="duelBody" hidden>
       <div class="stage" style="margin-top:14px"><canvas class="pix" id="cDuel" width="320" height="156" aria-label="X1의 포즈 맵으로 그린 모아와 X3의 포즈 맵으로 그린 모아를 나란히 놓은 픽셀 그림"></canvas><canvas class="ov" id="oDuel" aria-hidden="true"></canvas></div>
       <div class="tw" style="margin-top:12px"><table class="tb" id="duelTab"></table></div>
@@ -325,7 +326,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <div class="group"><span class="glabel">변신</span><button class="bt" data-mp="X1" aria-pressed="true">X1 → 하루</button><button class="bt" data-mp="X2" aria-pressed="false">X2 → 시아</button><button class="bt" data-mp="X3" aria-pressed="false">X3 → 모아</button></div>
       <div class="group"><span class="glabel">동작</span><span id="mClips" class="group"></span></div>
       <div class="group"><span class="glabel">키 포즈</span><span id="mKeys" class="group"></span></div>
-      <div class="group"><button class="bt" id="mBot" aria-pressed="false">주판봇 제안: 끝 장면을 점프 꼭대기로</button></div>
+      <div class="group"><button class="bt" id="mBot" aria-pressed="false">연구실 로봇 제안: 끝 장면을 점프 꼭대기로</button></div>
     </div>
     <section class="kpis" id="kMorph" style="--n:3"></section>
     <div class="insight" id="insMorph" aria-live="polite"></div>
@@ -334,9 +335,9 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <button class="bt" id="mCopy" style="margin-top:6px">프롬프트 복사</button>
   </section>
   <div class="aicheck">
-    <h4>AI 판단 코너 — 주판봇의 제안</h4>
-    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>끝 장면을 점프 꼭대기 포즈로 바꾸면 변신하면서 뛰어오르니까 훨씬 멋있어요!</div></div>
-    <p style="margin:10px 0 0">위의 "주판봇 제안" 버튼을 눌러 숫자를 보자. 무엇이 문제인가?</p>
+    <h4>AI 판단 코너 — 연구실 로봇의 제안</h4>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>끝 장면을 점프 꼭대기 포즈로 바꾸면 변신하면서 뛰어오르니까 훨씬 멋있어요!</div></div>
+    <p style="margin:10px 0 0">위의 "연구실 로봇 제안" 버튼을 눌러 숫자를 보자. 무엇이 문제인가?</p>
     <details><summary>확인해 보기</summary><p style="margin:6px 0 0">손 흔들기 0프레임에서 점프 꼭대기로 바꾸면 관절이 평균 63.0cm, 왼손목은 137.8cm 움직여야 한다. 앞모습에서 옆모습으로 몸까지 돈다. AI는 몇 초 안에 <b>겉모습 바꾸기 + 자세 바꾸기 + 방향 바꾸기</b>를 한꺼번에 해야 해서 몸이 뭉개지기 쉽다. 변신은 같은 포즈로 먼저 하고, 점프는 6-3에서 이어 붙인다. 손 흔들기 안에서 0 → 12프레임처럼 가까운 포즈도 손목은 31.0cm 움직인다는 점을 기억하자(코드 1).</p></details>
   </div>
   <div class="explain">
@@ -522,7 +523,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <tbody>
         <tr><td>포즈 맵은 자세만 알려 주니 하나로 충분하다</td><td>관절 사이 거리, 곧 뼈 길이도 알려 준다. 몸이 다르면 포즈 맵도 달라야 한다</td><td>섹션 6</td></tr>
         <tr><td>AI 그림이 늘 조각 붙이기보다 낫다</td><td>섬세함은 낫지만 프레임마다 얼굴이 달라질 수 있다. 목적에 따라 고른다</td><td>섹션 2 비교표</td></tr>
-        <tr><td>변신과 동작은 한 영상에 같이 시켜도 된다</td><td>바꿀 것이 많을수록 몸이 뭉개지기 쉽다. 같은 포즈로 변신하고 동작은 따로 잇는다</td><td>섹션 7 주판봇 제안</td></tr>
+        <tr><td>변신과 동작은 한 영상에 같이 시켜도 된다</td><td>바꿀 것이 많을수록 몸이 뭉개지기 쉽다. 같은 포즈로 변신하고 동작은 따로 잇는다</td><td>섹션 7 연구실 로봇 제안</td></tr>
         <tr><td>조각 붙이기는 그림 수가 많이 필요하다</td><td>조각 스무 개 남짓을 한 번 그리면 동작은 숫자만 늘리면 된다</td><td>섹션 4</td></tr>
       </tbody>
     </table>
@@ -559,7 +560,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
    <div class="log">
     <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>오늘 정리입니다.<ul style="margin:4px 0 0;padding-left:18px"><li>자세는 숫자, 겉모습은 그림</li><li>포즈 맵은 캐릭터마다 자기 뼈대로</li><li>변신은 같은 포즈로, 동작은 따로</li></ul></div></div>
     <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>X1이 저로 바뀌는 첫·끝 장면, 내려받아 뒀어요!</div></div>
-    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>점프는 다음 영상에서 하겠습니다… 대신 아주 높이요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>점프는 다음 영상에서 하겠습니다… 대신 아주 높이요.</div></div>
     <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>다음은 AI가 사이를 채워. 채운 결과도 숫자로 확인할 거야.</div></div>
    </div>
   </div>

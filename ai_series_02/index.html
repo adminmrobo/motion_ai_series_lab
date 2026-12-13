@@ -2,75 +2,240 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지</title>
-<meta name="description" content="막대 인형 X1·X2·X3의 동작 라이브러리에서 출발해, 16비트 픽셀 캐릭터 하루·시아·모아를 AI 영상 도구로 움직이는 원리와 방법을 여섯 편으로 따라간다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI로 애니메이션을 어떻게 만들까? — 긴급 미션 여섯 개</title>
+<meta name="description" content="오전 아홉 시 본부의 2차 지령에서 시작하는 긴급 미션 여섯 개. 막대 인형 X1·X2·X3의 동작을 숫자로 모으고, 하루·시아·모아로 변신시키고, AI 영상 도구로 사이를 채우고, 얼굴을 지키고, 셋을 한 화면에 모아, 마지막에는 동작 일치율로 검수한다.">
 <meta name="author" content="안상선">
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
-<meta property="og:title" content="애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지">
-<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-1.png">
+<meta property="og:title" content="AI로 애니메이션을 어떻게 만들까? — 긴급 미션 여섯 개">
+<meta property="og:description" content="오전 아홉 시 본부의 2차 지령에서 시작하는 긴급 미션 여섯 개. 막대 인형 X1·X2·X3의 동작을 숫자로 모으고, 하루·시아·모아로 변신시키고, AI 영상 도구로 사이를 채우고, 얼굴을 지키고, 셋을 한 화면에 모아, 마지막에는 동작 일치율로 검수한다.">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-2.png">
 <meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/">
 <meta name="twitter:card" content="summary_large_image">
-<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fff;color:#1d2030;font-family:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
-main{max-width:940px;margin:0 auto;padding:42px clamp(14px,3vw,28px) 56px}
-.kicker{font-size:14px;font-weight:800;color:#0f766e}
-h1{font-size:clamp(28px,4.4vw,44px);line-height:1.25;margin:6px 0 10px;letter-spacing:-.02em;word-break:keep-all}
-.lede{font-size:17px;color:#3a3e52;word-break:keep-all}
-.by{color:#5d6278;font-size:14px}
-.banner{width:100%;height:auto;display:block;border:1px solid #dfe2ec;border-radius:14px;margin:22px 0 8px;background:#f8f9fd}
-.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
-.cast div{border:1px solid #dfe2ec;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;font-size:14px}
-.cast img{width:46px;height:46px;border-radius:10px;background:#eef0f7}
-.cast b{display:block}
-@media (max-width:640px){.cast{grid-template-columns:1fr}}
-h2{font-size:21px;margin:30px 0 10px}
-ol.eps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-ol.eps li{border:1px solid #dfe2ec;border-radius:14px}
-ol.eps a,ol.eps .soon{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:14px 16px;color:inherit;text-decoration:none}
-ol.eps a:hover{background:#f6f7fb}
-.no{font-weight:900;color:#0f766e;font-size:18px}
-.t{font-weight:800;font-size:16.5px;word-break:keep-all}
-.d{color:#5d6278;font-size:14px;word-break:keep-all}
-.st{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.st.ok{background:#e2f3f1;color:#0f766e}.st.wait{background:#f2f3f8;color:#8a8fa3}
-ol.eps li.off{border-style:dashed} ol.eps li.off .no{color:#8a8fa3}
-.box{border-radius:14px;background:#f6f7fb;padding:14px 18px;margin-top:22px;font-size:15px}
-.box a{color:#1d64c8}
-footer{margin-top:34px;padding-top:16px;border-top:1px solid #dfe2ec;color:#5d6278;font-size:14px}
-footer a{color:#1d64c8}
+@import url("https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css");
+:root{--bg:#13141f;--bg2:#1b1533;--panel:#261e45;--line:#3d3170;--text:#efe9ff;--muted:#b5abd6;--violet:#b07cff;--pink:#ff86b8;--cyan:#57d0dc;--red:#ef5b5b;--amber:#f1b646;--green:#5ee39c;
+  --px:"Galmuri11","Galmuri9","IBM Plex Sans KR",monospace;--sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 60px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.7;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:16px 16px}
+a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3.5vw,32px)}
+.px{font-family:var(--px)}
+/* 경보 띠 */
+.alarm{position:sticky;top:0;z-index:20;background:repeating-linear-gradient(-45deg,#3a1220 0 14px,#24101c 14px 28px);border-bottom:4px solid var(--red);padding-top:env(safe-area-inset-top,0px)}
+.alarm .wrap{display:flex;align-items:center;gap:12px;height:46px;font-family:var(--px);font-size:14px;white-space:nowrap;overflow:hidden}
+.alarm .lamp{width:12px;height:12px;background:var(--red);box-shadow:0 0 0 2px #13141f,0 0 12px var(--red);flex:none;animation:blink 1s steps(2) infinite}
+.alarm .tick{overflow:hidden;flex:1}
+.alarm .tick span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite}
+.alarm a{color:var(--text);text-decoration:none;border:2px solid var(--line);background:#13141f;padding:2px 10px;flex:none}
+@keyframes blink{50%{opacity:.25}}
+@keyframes tick{to{transform:translateX(-100%)}}
+/* 픽셀 상자 */
+.pbox{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 #0d0a1c;position:relative}
+.pbtn{display:inline-block;font-family:var(--px);font-size:15px;color:#13141f;background:var(--green);border:3px solid #13141f;box-shadow:4px 4px 0 #0d0a1c;padding:8px 16px;text-decoration:none;cursor:pointer}
+.pbtn:hover,.pbtn:focus-visible{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0d0a1c;outline:none}
+.pbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0d0a1c}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 히어로 */
+header.hero{padding:34px 0 10px}
+.series{font-family:var(--px);font-size:13.5px;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.series .tag{background:var(--red);color:#fff;padding:1px 8px;animation:blink 1.2s steps(2) infinite}
+.scene{margin:16px 0 0;padding:0;overflow:hidden}
+.scene img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.scene .stamp{position:absolute;top:14px;right:14px;font-family:var(--px);font-size:clamp(14px,2.2vw,20px);color:var(--red);border:3px solid var(--red);background:rgba(19,20,31,.82);padding:4px 12px;transform:rotate(4deg);box-shadow:3px 3px 0 #0d0a1c}
+.scene .clock{position:absolute;left:14px;bottom:14px;font-family:var(--px);font-size:clamp(13px,2vw,18px);background:rgba(19,20,31,.85);border:3px solid var(--line);padding:4px 12px;color:var(--amber)}
+h1{font-family:var(--px);font-size:clamp(28px,5.2vw,52px);line-height:1.25;margin:26px 0 8px;letter-spacing:-.01em;text-shadow:3px 3px 0 #0d0a1c;word-break:keep-all}
+h1 .q{color:var(--violet)}
+.lede{font-size:clamp(16.5px,2vw,18.5px);color:#d8d0f3;max-width:70ch;margin:0;word-break:keep-all}
+.byline{color:var(--muted);font-size:14.5px;margin-top:10px}
+/* 섹션 머리 */
+section{padding:44px 0 6px}
+h2{font-family:var(--px);font-size:clamp(22px,3.2vw,30px);margin:0 0 6px;text-shadow:2px 2px 0 #0d0a1c}
+h2 .no{color:var(--amber)}
+.sub{color:var(--muted);margin:0 0 18px;max-width:72ch;word-break:keep-all}
+/* 상황 로그 */
+.log{display:grid;gap:14px}
+.say{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:end}
+.say img{width:76px;height:auto;image-rendering:pixelated;filter:drop-shadow(3px 3px 0 #0d0a1c)}
+.say .bub{background:var(--panel);border:3px solid var(--line);padding:10px 14px;position:relative;box-shadow:4px 4px 0 #0d0a1c}
+.say .bub::before{content:"";position:absolute;left:-12px;bottom:14px;border:6px solid transparent;border-right-color:var(--line);border-right-width:9px}
+.say .who{font-family:var(--px);font-size:13px;display:block;margin-bottom:2px}
+.doc .who{color:var(--violet)}.asst .who{color:var(--pink)}.fly .who{color:var(--red)}.bot .who{color:var(--cyan)}
+.doc .bub{border-color:var(--violet)}.doc .bub::before{border-right-color:var(--violet)}
+.bot .face{width:76px;height:64px;background:#c8bfa6;border:3px solid #13141f;display:grid;place-items:center;box-shadow:3px 3px 0 #0d0a1c}
+.bot .face span{width:52px;height:38px;background:#13232a;display:grid;place-items:center;color:var(--cyan);font-family:var(--px);font-size:16px}
+.sys{font-family:var(--px);font-size:14px;color:var(--amber);border:3px dashed var(--amber);padding:10px 14px;background:rgba(241,182,70,.06)}
+/* 지령서 */
+.order{padding:18px 22px}
+.order h3{font-family:var(--px);margin:0 0 8px;color:var(--red);font-size:18px}
+.order dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 14px;margin:0}
+.order dt{font-family:var(--px);color:var(--muted);font-size:14px}
+.order dd{margin:0}
+/* 미션 카드 */
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.mcard{background:var(--panel);border:3px solid var(--line);box-shadow:6px 6px 0 #0d0a1c;padding:16px 18px;display:flex;flex-direction:column;border-top:8px solid var(--mc)}
+.mcard.is-done{opacity:.78}.mcard.is-done .mno::after{content:" ✔ CLEAR";color:var(--green)}
+.mtop{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--px);font-size:13px}
+.mno{color:var(--mc)}.mtag{border:2px solid var(--line);padding:0 6px;color:var(--muted)}.mstar{margin-left:auto;color:var(--amber);letter-spacing:2px}
+.mcard h3{font-family:var(--px);font-size:22px;margin:8px 0 0}
+.msub{color:var(--muted);margin:0 0 10px;font-size:15px}
+.brief,.tools{margin:0 0 8px;font-size:15.5px;word-break:keep-all}
+.brief b,.tools b{font-family:var(--px);font-size:12.5px;color:#13141f;background:var(--mc);padding:1px 6px;margin-right:6px}
+.mfoot{margin-top:auto;padding-top:10px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.done{font-family:var(--px);font-size:13.5px;color:var(--muted);display:flex;gap:6px;align-items:center;cursor:pointer}
+.done input{width:18px;height:18px;accent-color:var(--green)}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px;font-family:var(--px);font-size:14px}
+.bar{flex:1;max-width:360px;height:18px;border:3px solid var(--line);background:#13141f;display:flex;gap:3px;padding:2px}
+.bar i{flex:1;background:#2a2340}.bar i.on{background:var(--green)}
+/* 장비 목록 */
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.kit .pbox{padding:14px 16px}
+.kit h4{font-family:var(--px);margin:0 0 6px;font-size:16px;color:var(--cyan)}
+.kit p{margin:0;font-size:15px;color:#d8d0f3;word-break:keep-all}
+.side{padding:16px 20px;display:grid;gap:8px}
+footer{margin-top:40px;border-top:4px solid var(--line);background:var(--bg2);padding:26px 0 34px;color:var(--muted);font-size:14.5px}
+footer p{margin:0 0 8px;word-break:keep-all}
+@media (max-width:820px){.missions,.kit{grid-template-columns:minmax(0,1fr)}.order dl{grid-template-columns:minmax(0,1fr)}.say{grid-template-columns:56px minmax(0,1fr)}.say img{width:56px}.bot .face{width:56px;height:48px}.bot .face span{width:38px;height:28px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.alarm .tick span{padding-left:0}}
+.mcard .thumb{margin:-16px -18px 12px;border-bottom:3px solid var(--line);background:#0b0c14;overflow:hidden;aspect-ratio:2/1}
+.mcard .thumb img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.mcard.soon .thumb img{filter:grayscale(.55) brightness(.7)}
+.pbtn.off{background:#3d3170;color:var(--muted);cursor:default;box-shadow:none;pointer-events:none}
+.missions .mcard:last-child{grid-column:1/-1}
+.missions .mcard:last-child .thumb{aspect-ratio:3.2/1}.missions .mcard:last-child .thumb img{object-fit:contain;background:#08090f}
+@media (max-width:820px){.missions .mcard:last-child .thumb{aspect-ratio:2/1}}
+.road{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:var(--px);font-size:14px;margin-top:14px}
+.road span{border:2px solid var(--line);background:#13141f;padding:4px 10px}
+.road i{font-style:normal;color:var(--amber)}
 </style>
+<style>
+.pbtn.off{opacity:.55;cursor:default;filter:grayscale(.6)}
+.thumb.wait{display:grid;place-items:center;aspect-ratio:2/1;background:repeating-linear-gradient(45deg,#1c1e2d 0 12px,#20233a 12px 24px);color:#9d9bb8;font-size:13px}
+.thumb.wait::after{content:"그림 준비 중"}
+.scene .fallback{display:none} .scene.wait img{display:none} .scene.wait .fallback{display:block;width:100%;height:auto}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<meta name="dc.title" content="AI로 애니메이션을 어떻게 만들까? — 긴급 미션 여섯 개"><meta name="dc.date" content="2026-12-14"><meta name="dc.language" content="ko"><meta name="citation_author" content="안상선">
 </head>
 <body>
+<div class="alarm" role="status"><div class="wrap"><span class="lamp" aria-hidden="true"></span><div class="tick"><span>!!! 2차 긴급 미션 수신 !!! 오전 9시 00분 · 발신: 본부 홍보실 · 내용: "키도 팔다리도 다른 하루·시아·모아가 같은 춤을 추는 16비트 오프닝 영상을 만들어라" · 미션 6건 · 난이도 ★ ~ ★★★★★ · 연구실 전원 출동 !!!</span></div><a href="#missions">미션 보기</a></div></div>
+<header class="hero"><div class="wrap">
+  <div class="series"><span class="tag">긴급</span><span>AI로 애니메이션을 어떻게 만들까?</span><span>· 미션 6-1 ~ 6-6</span></div>
+  <figure class="scene pbox">
+    <img src="assets/img/cover_series.webp" alt="연구실 작화대 모니터 위에서 막대 인형 X1·X2·X3가 빛을 받으며 하루·시아·모아로 바뀌고 있다" width="1100" height="880" onerror="this.closest('.scene').classList.add('wait')">
+    <img class="fallback" src="assets/img/og_6-2.png" alt="하루·시아·모아가 나란히 춤추는 픽셀 그림 (표지 그림 준비 중)" width="1200" height="630">
+    <span class="stamp">MISSION RECEIVED</span><span class="clock">AM 09:00 · HQ-PR</span>
+  </figure>
+  <h1>오전 아홉 시, 본부에서 두 번째 지령이 왔다<br><span class="q">"막대 인형을 하루·시아·모아로, 그리고 움직이는 영상으로"</span></h1>
+  <p class="lede">지난밤 CAM-07 사건에서 막대 인형 하나가 조수의 춤 영상이 되었습니다(<a href="../ai_series_01/5-5_prompt_to_dance.html">미션 5-5</a>). 그 영상을 본 본부가 다음 지령을 보냈습니다. <b>이번엔 셋이다. 키도 팔다리 길이도 다른 하루·시아·모아가 같은 춤을 추는 16비트 오프닝 영상을 만들어라.</b> 막대 인형은 X1·X2·X3 세 몸으로 복제되어 동작 창고를 채우고, 변신을 준비하고, AI 영상 도구에 사이를 맡기고, 얼굴을 지키고, 셋이 함께 춤춘 뒤, 마지막에는 5-5의 동작 일치율로 최종 검수를 받습니다.</p>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표)</p>
+</div></header>
 <main>
-  <div class="kicker">생성형 AI 시리즈 연구실 · ai_series_02</div>
-  <h1>애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지</h1>
-  <p class="lede">겉모습 없는 막대 인형 X1·X2·X3의 동작을 숫자 표로 모으고, 그 동작을 16비트 픽셀 캐릭터 하루·시아·모아에게 입힌다. 첫 장면과 끝 장면을 AI 영상 도구에 넣어 움직임을 만들고, 만든 영상을 다시 막대 인형으로 되돌려 채점한다. 원칙은 하나, <b>포즈는 그대로, 겉모습만 바뀐다.</b></p>
-  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
-  <img class="banner" src="assets/img/og_6-1.png" width="1200" height="630" alt="흰 바탕에 검은 막대 인형 셋이 춤추는 픽셀 그림. 분홍 리본의 X1, 베레모와 초록 안경의 X2, 고양이 귀 후드의 X3">
-  <div class="cast">
-    <div><img src="assets/chars/x1_hint.webp" alt="X1"><span><b>X1 → 하루</b>분홍 리본 · 키 159cm</span></div>
-    <div><img src="assets/chars/x2_hint.webp" alt="X2"><span><b>X2 → 시아</b>베레모와 안경 · 키 175cm</span></div>
-    <div><img src="assets/chars/x3_hint.webp" alt="X3"><span><b>X3 → 모아</b>고양이 귀 후드 · 키 139cm</span></div>
+<section aria-labelledby="log-h"><div class="wrap">
+  <h2 id="log-h"><span class="no">LOG</span> 09:03 연구실 상황</h2>
+  <p class="sub">지령이 도착하고 3분 뒤의 기록입니다.</p>
+  <div class="log">
+    <div class="sys">[SYSTEM] 본부 홍보실에서 2차 지령이 도착했습니다. 첨부: 5-5의 춤 영상 1개, 막대 인형 X1·X2·X3 뼈대 세 벌, 캐릭터 시트 세 장, 그리고 조건 하나 — "셋이 같은 동작을 할 것".</div>
+    <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>어젯밤 그 춤 영상이 본부까지 갔대! 이번엔 셋이야. 그런데 셋은 키도 팔다리 길이도 달라. 같은 춤을 어떻게 추게 할지, 여섯 번에 나눠서 답한다!</div></div>
+    <div class="say asst"><img src="assets/chars/asst_shock.webp" alt="조수"><div class="bub"><span class="who">조수</span>제 춤이요?! …이번엔 시아랑 모아도 같이요? 막대 인형 X1이 제 뼈대라는 게 아직도 신기해요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>순서부터 정하자. 동작을 창고에 모으고, 변신을 준비하고, AI에게 사이를 맡기고, 얼굴을 지키고, 셋을 한 화면에, 마지막에 채점! 이번엔 막대 인형 셋이 끝까지 같이 간다.</div></div>
+    <div class="say bot"><div class="face" aria-hidden="true"><span>^_^</span></div><div class="bub"><span class="who">연구실 로봇</span>커피 여섯 잔, 동작 일곱 개, 포즈 맵 아홉 장을 준비했습니다. 미션마다 실습과 Colab 코드 두 개씩 탑재합니다.</div></div>
   </div>
-
-  <h2>편 목록</h2>
-  <ol class="eps">
-    <li><a href="6-1_motion_library.html"><span class="no">6-1</span><span><span class="t">동작 라이브러리 — 뼈대와 각도로 동작을 모은다</span><br><span class="d">관절 13점과 몸 셋, 정방향 운동학, 키 포즈와 사이 채우기, 동작 일곱 개, 위치 저장 대 각도 저장</span></span><span class="st ok">공개</span></a></li>
-    <li><a href="6-2_pixel_characters.html"><span class="no">6-2</span><span><span class="t">키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지</span><br><span class="d">조각 붙이기와 포즈 맵 그림 생성, 캐릭터 시트, 몸마다 다른 포즈 맵, 변신 영상의 첫·끝 장면</span></span><span class="st ok">공개</span></a></li>
-    <li class="off"><div class="soon"><span class="no">6-3</span><span><span class="t">사이는 AI가 채운다</span><br><span class="d">첫 장면·끝 장면으로 영상 만들기, 계산으로 채우기와 생성으로 채우기</span></span><span class="st wait">준비 중</span></div></li>
-    <li class="off"><div class="soon"><span class="no">6-4</span><span><span class="t">캐릭터가 바뀌지 않게</span><br><span class="d">참고 그림과 프롬프트, 닮은꼴 구별</span></span><span class="st wait">준비 중</span></div></li>
-    <li class="off"><div class="soon"><span class="no">6-5</span><span><span class="t">길게, 여럿이</span><br><span class="d">영상 잇기와 셋이 한 화면에서 함께 움직이기</span></span><span class="st wait">준비 중</span></div></li>
-    <li class="off"><div class="soon"><span class="no">6-6</span><span><span class="t">다시 픽셀로, 그리고 검수</span><br><span class="d">영상을 막대 인형으로 되돌려 동작 일치율 재기, 팔레트·프레임 정리, 스프라이트 시트</span></span><span class="st wait">준비 중</span></div></li>
-  </ol>
-  <div class="box">
-    <b>먼저 보면 좋은 시리즈</b><br>
-    <a href="../ai_series_01/">ai_series_01 · AI는 동작을 어떻게 알아보고 만들까?</a> — 관절 13점 막대 인형, 좌표 평균 대 각도 평균, "춤춰"에서 춤 영상으로<br>
-    <a href="https://adminmrobo.github.io/ai_rendering/" target="_blank" rel="noopener">AI 렌더링 연구실</a> — 사이 프레임, 시간 누적, 어느 각도에서든 조수<br>
-    <b style="display:inline-block;margin-top:8px">내려받기</b> · <a href="library/motion_library.json" download>동작 라이브러리 JSON</a> · <a href="library/README.md">라이브러리 설명</a>
+</div></section>
+<section aria-labelledby="order-h"><div class="wrap">
+  <h2 id="order-h"><span class="no">ORDER</span> 본부 지령서</h2>
+  <div class="pbox order">
+    <h3>■ 1급 긴급 · 연구실 전원</h3>
+    <dl>
+      <dt>질문</dt><dd>AI로 캐릭터 애니메이션을 어떻게 만드는가? 키와 몸이 다른 셋에게 같은 동작을 어떻게 입히는가?</dd>
+      <dt>임무</dt><dd>막대 인형 X1·X2·X3의 동작을 각도 숫자로 모아 창고를 만든다. 같은 숫자에 하루·시아·모아의 픽셀 그림을 입혀 변신의 첫 장면과 끝 장면을 만든다. AI 영상 도구로 그 사이를 채우고, 캐릭터가 바뀌지 않게 지키고, 셋을 한 화면에 모은다. 마지막으로 영상을 다시 막대 인형으로 되돌려 동작 일치율로 검수한다.</dd>
+      <dt>보고 형식</dt><dd>미션마다 직접 만져 보는 실습, 초보자를 위한 풀이, 확인 문제, 실제로 돌려 본 Colab 코드 두 개, 내려받을 수 있는 결과물(동작 파일·포즈 맵·첫·끝 장면)</dd>
+      <dt>권장 순서</dt><dd>6-1 → 6-2 → 6-3 → 6-4 → 6-5 → 6-6. 앞 미션의 숫자 표를 다음 미션이 이어 쓴다</dd>
+    </dl>
   </div>
-  <footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · <a href="../index.html">생성형 AI 시리즈 연구실 처음 화면</a></footer>
+  <div class="road" aria-label="막대 인형 셋이 거치는 길"><span>막대 인형 셋</span><i>→</i><span>각도 숫자</span><i>→</i><span>픽셀 캐릭터</span><i>→</i><span>첫·끝 장면</span><i>→</i><span>AI 영상</span><i>→</i><span>다시 막대 인형</span></div>
+</div></section>
+<section id="missions" aria-labelledby="mis-h"><div class="wrap">
+  <h2 id="mis-h"><span class="no">MISSIONS</span> 미션 여섯 개</h2>
+  <p class="sub">"미션 시작"을 누르면 해당 편으로 갑니다. 끝낸 미션에 "완료"를 표시해 두면 이 기기에 기억됩니다. 6-3부터는 준비 중입니다.</p>
+  <div class="missions"><article class="mcard" style="--mc:#5ee39c" data-m="6-1">
+  <div class="thumb"><img src="assets/img/card_6-1.webp" alt="필름 띠가 꽂힌 선반 앞에서 막대 인형 X1·X2·X3가 걷기와 점프 자세를 잡고 있다" loading="lazy" width="560" height="280" onerror="this.onerror=null;this.src='assets/img/og_6-1.png'"></div>
+  <div class="mtop"><span class="mno">MISSION 6-1</span><span class="mtag">창고</span><span class="mstar" aria-label="난이도 1 / 5">★☆☆☆☆</span></div>
+  <h3>동작 창고</h3><p class="msub">X1·X2·X3의 동작을 숫자로 모은다</p>
+  <p class="brief"><b>지령</b> 셋에게 같은 춤을 추게 하려면 동작부터 모아야 한다. 걷기·뛰기·점프·춤… 일곱 동작을 각도 숫자로 창고에 넣고, 위치가 아니라 각도로 적어야 하는 이유를 밝혀라.</p>
+  <p class="tools"><b>장비</b> 뼈대 13점 · 정방향 운동학 · 키 포즈와 사이 채우기 · 반복 고리 · 위치 저장 대 각도 저장</p>
+  <div class="mfoot"><a class="pbtn" href="6-1_motion_library.html">▶ 미션 시작</a><label class="done"><input type="checkbox" data-done="6-1"> 완료</label></div>
+</article><article class="mcard" style="--mc:#82b8ff" data-m="6-2">
+  <div class="thumb"><img src="assets/img/card_6-2.webp" alt="작화대 위에서 손을 흔드는 막대 인형 X1과 같은 자세의 하루가 나란히 있다" loading="lazy" width="560" height="280" onerror="this.onerror=null;this.src='assets/img/og_6-2.png'"></div>
+  <div class="mtop"><span class="mno">MISSION 6-2</span><span class="mtag">변신</span><span class="mstar" aria-label="난이도 2 / 5">★★☆☆☆</span></div>
+  <h3>변신 준비</h3><p class="msub">같은 숫자에 픽셀 캐릭터를 입힌다</p>
+  <p class="brief"><b>지령</b> X1은 하루로, X2는 시아로, X3는 모아로. 포즈는 그대로 두고 겉모습만 바꿀 첫 장면과 끝 장면을 만들어라.</p>
+  <p class="tools"><b>장비</b> 조각 붙이기 · 캐릭터 시트 · 포즈 맵 · 몸마다 다른 포즈 맵 · 첫·끝 장면 점검</p>
+  <div class="mfoot"><a class="pbtn" href="6-2_pixel_characters.html">▶ 미션 시작</a><label class="done"><input type="checkbox" data-done="6-2"> 완료</label></div>
+</article><article class="mcard" style="--mc:#f1b646" data-m="6-3">
+  <div class="thumb"><img src="assets/img/card_6-3.webp" alt="모니터 속 두 장면 사이로 빛나는 사이 프레임들이 채워지고 있다" loading="lazy" width="560" height="280" onerror="this.parentNode.classList.add('wait');this.remove()"></div>
+  <div class="mtop"><span class="mno">MISSION 6-3</span><span class="mtag">생성</span><span class="mstar" aria-label="난이도 3 / 5">★★★☆☆</span></div>
+  <h3>사이를 채워라</h3><p class="msub">AI 영상 도구가 두 장면 사이를 그린다</p>
+  <p class="brief"><b>지령</b> 첫 장면과 끝 장면만 주고 4초를 AI에게 맡겨라. 계산으로 채운 사이와 생성으로 채운 사이는 무엇이 다른가.</p>
+  <p class="tools"><b>장비</b> Frames to Video · 반복·섞기·보간 대 생성 · 사이 프레임 비교 · 손발 오류 찾기</p>
+  <div class="mfoot"><span class="pbtn off" aria-disabled="true">준비 중</span><label class="done"><input type="checkbox" data-done="6-3"> 완료</label></div>
+</article><article class="mcard" style="--mc:#d672d6" data-m="6-4">
+  <div class="thumb"><img src="assets/img/card_6-4.webp" alt="벽에 붙은 캐릭터 시트 앞에서 초파리 연구원이 돋보기로 화면 속 하루 셋을 비교한다" loading="lazy" width="560" height="280" onerror="this.parentNode.classList.add('wait');this.remove()"></div>
+  <div class="mtop"><span class="mno">MISSION 6-4</span><span class="mtag">일관성</span><span class="mstar" aria-label="난이도 4 / 5">★★★★☆</span></div>
+  <h3>얼굴을 지켜라</h3><p class="msub">프레임마다 하루가 하루로 남게</p>
+  <p class="brief"><b>지령</b> 영상 중간에 하루의 앞머리 남색 줄이 사라졌다. 참고 그림과 프롬프트로 캐릭터를 지키고, 닮은꼴을 가려내라.</p>
+  <p class="tools"><b>장비</b> 참고 그림(Ingredients) · 캐릭터 시트 · 닮은꼴 구별 · 프롬프트와 그림의 일치</p>
+  <div class="mfoot"><span class="pbtn off" aria-disabled="true">준비 중</span><label class="done"><input type="checkbox" data-done="6-4"> 완료</label></div>
+</article><article class="mcard" style="--mc:#4fd1e0" data-m="6-5">
+  <div class="thumb"><img src="assets/img/card_6-5.webp" alt="긴 타임라인 위에서 하루·시아·모아가 함께 춤추고, 클립 이음매가 빛난다" loading="lazy" width="560" height="280" onerror="this.parentNode.classList.add('wait');this.remove()"></div>
+  <div class="mtop"><span class="mno">MISSION 6-5</span><span class="mtag">합성</span><span class="mstar" aria-label="난이도 4 / 5">★★★★☆</span></div>
+  <h3>셋이 함께</h3><p class="msub">영상을 잇고 한 화면에 모은다</p>
+  <p class="brief"><b>지령</b> 4초짜리 영상 여러 개를 이어 30초 오프닝으로, 그리고 셋을 한 화면에. 이음매에서 동작이 튀지 않게 하라.</p>
+  <p class="tools"><b>장비</b> Extend(마지막 24프레임으로 잇기) · 반복 고리 · 여럿이 한 화면 · 이음매 점검</p>
+  <div class="mfoot"><span class="pbtn off" aria-disabled="true">준비 중</span><label class="done"><input type="checkbox" data-done="6-5"> 완료</label></div>
+</article><article class="mcard" style="--mc:#f0604d" data-m="6-6">
+  <div class="thumb"><img src="assets/img/card_6-6.webp" alt="춤추는 세 캐릭터 위에 막대 인형 뼈대가 겹쳐지고, 박사가 판정을 내린다" loading="lazy" width="560" height="280" onerror="this.parentNode.classList.add('wait');this.remove()"></div>
+  <div class="mtop"><span class="mno">MISSION 6-6</span><span class="mtag">최종 미션</span><span class="mstar" aria-label="난이도 5 / 5">★★★★★</span></div>
+  <h3>최종 검수</h3><p class="msub">영상을 다시 막대 인형으로 되돌려 채점한다</p>
+  <p class="brief"><b>지령</b> 완성된 오프닝을 막대 인형으로 되돌려 창고의 숫자와 견줘라. 5-5의 동작 일치율로 셋의 춤을 채점하고, 16비트 스프라이트로 정리하라.</p>
+  <p class="tools"><b>장비</b> 포즈 추정 · 동작 일치율 · 최근접 축소와 팔레트 · 스프라이트 시트</p>
+  <div class="mfoot"><span class="pbtn off" aria-disabled="true">준비 중</span><label class="done"><input type="checkbox" data-done="6-6"> 완료</label></div>
+</article></div>
+  <div class="prog" aria-live="polite"><span>진행</span><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="progTxt">0 / 6 CLEAR</span></div>
+</div></section>
+<section aria-labelledby="kit-h"><div class="wrap">
+  <h2 id="kit-h"><span class="no">KIT</span> 미션마다 들어 있는 장비</h2>
+  <div class="kit">
+    <div class="pbox"><h4>▣ 손으로 만지는 실습</h4><p>막대 인형 뼈대 비교, 각도 슬라이더, 사이 채우기 잔상, 동작 재생기, 캐릭터 시트, 조각 붙이기, 포즈 맵 만들기까지. 숫자가 그림으로 바뀌는 순간을 직접 봅니다.</p></div>
+    <div class="pbox"><h4>▣ Colab 코드 두 개</h4><p>미션마다 복사·내려받기·노트북으로 바로 여는 코드가 있습니다. numpy와 Pillow만 쓰고, 실제 실행 결과를 함께 실었습니다.</p></div>
+    <div class="pbox"><h4>▣ 내려받는 결과물</h4><p>동작 라이브러리(JSON·BVH 21개), 포즈 맵 PNG, 변신 영상의 첫 장면·끝 장면 PNG와 영상 도구용 프롬프트를 바로 가져갈 수 있습니다.</p></div>
+    <div class="pbox"><h4>▣ 풀이와 확인 문제</h4><p>섹션마다 초보자를 위한 풀이, 점선 밑줄 용어 말풍선, 수식을 대신 물어보는 조수 상자, 해설이 붙은 확인 문제가 있습니다.</p></div>
+    <div class="pbox"><h4>▣ AI 응용 프롬프트</h4><p>내 캐릭터의 동작 목록, 키 포즈 숫자, 캐릭터 시트, 영상 도구의 첫·끝 장면까지, 코드를 출발점으로 쓰는 프롬프트를 담았습니다.</p></div>
+    <div class="pbox"><h4>▣ 교육자를 위한 TIP</h4><p>강의형·실무 OJT·1:1 튜터링 운영안, 섹션별 질문, 흔한 오해를 정리했습니다.</p></div>
+  </div>
+</div></section>
+<section aria-labelledby="side-h"><div class="wrap">
+  <h2 id="side-h"><span class="no">SIDE</span> 보조 미션</h2>
+  <div class="pbox side">
+    <p style="margin:0"><b class="px" style="color:var(--green)">◆ 앞 시리즈</b> — 관절 13점 막대 인형, 좌표 평균 대 각도 평균, 동작 일치율은 <a href="../ai_series_01/">ai_series_01 · AI는 동작을 어떻게 알아보고 만들까?</a>에서 시작합니다.</p>
+    <p style="margin:0"><b class="px" style="color:var(--cyan)">◆ 사이 프레임과 여러 각도</b> — 6-3의 사이 채우기는 <a href="https://adminmrobo.github.io/ai_rendering/part3/3-3_frame_generation.html" target="_blank" rel="noopener">AI 렌더링 3-3 사이 프레임</a>, 6-2·6-4의 캐릭터 시트는 <a href="https://adminmrobo.github.io/ai_rendering/part3/3-5_any_angle_assistant.html" target="_blank" rel="noopener">3-5 어느 각도에서든 조수</a>, 6-6의 깜빡임 정리는 <a href="https://adminmrobo.github.io/ai_rendering/part3/3-2_time_helps.html" target="_blank" rel="noopener">3-2 시간이 도와준다</a>와 이어집니다.</p>
+    <p style="margin:0"><b class="px" style="color:var(--amber)">◆ 내려받기</b> — <a href="library/motion_library.json" download>동작 라이브러리 JSON</a> · <a href="library/README.md">라이브러리 설명</a> · <a href="PLAN.md">시리즈 기획안</a></p>
+  </div>
+</div></section>
 </main>
+<footer class="foot"><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · <a href="../index.html">생성형 AI 시리즈 연구실 처음 화면</a></div></footer>
+<script>
+(function(){var K='anigen-missions-done',d={};try{d=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){d={}}
+  var boxes=document.querySelectorAll('[data-done]'),bars=document.querySelectorAll('.bar i'),txt=document.getElementById('progTxt');
+  function paint(){var n=0;boxes.forEach(function(b){var k=b.getAttribute('data-done');b.checked=!!d[k];b.closest('.mcard').classList.toggle('is-done',!!d[k]);if(d[k])n++;});
+    bars.forEach(function(b,i){b.classList.toggle('on',i<n)});txt.textContent=n+' / 6 CLEAR'+(n===6?' · 미션 완수! 셋의 춤으로 마무리!':'');}
+  boxes.forEach(function(b){b.addEventListener('change',function(){d[b.getAttribute('data-done')]=b.checked;try{localStorage.setItem(K,JSON.stringify(d))}catch(e){}paint();});});
+  paint();})();
+</script>
 </body>
 </html>

@@ -17,11 +17,11 @@ except ImportError:
 OL = (42, 34, 51)
 CHAR = {
     'haru': dict(rig='X1', skin=(255, 225, 208), hair=(242, 155, 191), eye=(59, 130, 196), top=(201, 182, 234), sleeve=(246, 246, 250),
-                 coat=(246, 246, 250), leg=(74, 69, 96), shoe=(242, 127, 174), hair_len=1.15, buns=True),
+                 coat=(246, 246, 250), leg=(77, 110, 168), shoe=(185, 166, 220), hair_len=2.3, buns=True),
     'sia':  dict(rig='X2', skin=(253, 227, 211), hair=(31, 31, 43), eye=(91, 96, 112), top=(38, 38, 47), sleeve=(38, 38, 47),
                  apron=(243, 243, 246), leg=(43, 43, 53), shoe=(18, 18, 22), hair_len=2.6, skirt=(38, 38, 47), skirt_len=0.62),
     'moa':  dict(rig='X3', skin=(255, 228, 210), hair=(202, 162, 122), eye=(201, 138, 30), top=(185, 131, 79), sleeve=(185, 131, 79),
-                 apron=(255, 255, 255), blouse=(255, 255, 255), leg=(244, 241, 234), shoe=(122, 75, 42), hair_len=2.2, skirt=(138, 90, 53), skirt_len=0.7),
+                 apron=(255, 255, 255), blouse=(255, 255, 255), leg=(244, 241, 234), shoe=(122, 75, 42), hair_len=2.2, skirt=(38, 38, 47), skirt_len=0.7),
 }
 
 def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):

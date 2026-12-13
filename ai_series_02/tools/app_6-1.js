@@ -225,7 +225,7 @@ function tween(){var c=$('cTween'),o=$('oTween'),g=$('gTween'),px=P(c.getContext
   function graph(cur){var r=g.getBoundingClientRect(),d=window.devicePixelRatio||1;g.width=Math.round(r.width*d);g.height=Math.round(r.height*d);var x=g.getContext('2d');x.setTransform(d,0,0,d,0,0);
     var W=r.width,H=r.height,l=48,rr=48,tp=16,bt=26,pw=W-l-rr,ph=H-tp-bt;x.clearRect(0,0,W,H);x.font='11px '+FF;
     function X(i){return l+pw*i/N}function YA(v){return tp+ph*(1-(v-0)/180)}function YL(v){return tp+ph*(1-v/1.1)}
-    x.strokeStyle='#eceef5';x.lineWidth=1;for(var i=0;i<=N;i++){x.beginPath();x.moveTo(X(i),tp);x.lineTo(X(i),tp+ph);x.stroke()}
+    x.strokeStyle='#30334a';x.lineWidth=1;for(var i=0;i<=N;i++){x.beginPath();x.moveTo(X(i),tp);x.lineTo(X(i),tp+ph);x.stroke()}
     x.fillStyle='#8a8fa3';x.textAlign='center';for(i=0;i<=N;i+=2)x.fillText(i,X(i),H-10);x.fillText('프레임',W/2,H-0);
     x.textAlign='right';[0,90,180].forEach(function(v){x.fillText(v+'°',l-6,YA(v)+4)});x.textAlign='left';[0,0.5,1].forEach(function(v){x.fillText(Math.round(v*100)+'%',W-rr+6,YL(v)+4)});
     var pts=[];for(i=0;i<=N;i++)pts.push(armAt(i));
@@ -236,7 +236,7 @@ function tween(){var c=$('cTween'),o=$('oTween'),g=$('gTween'),px=P(c.getContext
     var mid=pts[N/2].len,first=Math.abs(pts[1].ang-pts[0].ang),mx=0;for(i=1;i<=N;i++)mx=Math.max(mx,Math.abs(pts[i].ang-pts[i-1].ang));
     kpis($('kTween'),[[Math.round(mid*100)+'%','한가운데(6프레임) 팔 길이',mid<0.99?'r':'t'],[first.toFixed(1)+'°','첫 프레임의 움직임',first<0.1?'r':first<5?'t':'a'],[mx.toFixed(1)+'°','가장 크게 움직인 프레임',mx>60?'r':'']]);
     var msg={hold:'<p class="r">12프레임 동안 그대로 있다가 마지막 프레임에 <b>120°를 한 번에</b> 바꾼다. 영상에서는 툭 끊겨 보인다(저더).</p>',
-      pos:'<p class="r">손끝 위치를 곧게 섞으니 한가운데에서 손끝이 어깨 쪽으로 들어와 <b>팔 길이가 50%</b>가 된다. 팔이 접혀 보인다. 주판봇의 방법은 관절에서 통하지 않는다.</p>',
+      pos:'<p class="r">손끝 위치를 곧게 섞으니 한가운데에서 손끝이 어깨 쪽으로 들어와 <b>팔 길이가 50%</b>가 된다. 팔이 접혀 보인다. 연구실 로봇의 방법은 관절에서 통하지 않는다.</p>',
       lin:'<p>팔 길이는 100%로 지켜진다. 다만 첫 프레임부터 매 프레임 <b>10°씩 똑같이</b> 움직여, 출발과 도착이 딱딱하다.</p>',
       ease:'<p class="g">팔 길이 100%, 첫 프레임 2.4°로 천천히 출발해 한가운데에서 가장 빠르고(15°) 다시 천천히 멈춘다. <b>각도를, 부드럽게</b> 섞는 것이 기본값이다.</p>'};
     $('insTween').innerHTML=msg[mode]}
@@ -316,7 +316,7 @@ function duel(){var pick=null,opened=false,c=$('cDuel'),o=$('oDuel'),px=P(c.getC
     '<tr><td>(가) 위치 저장 — X1의 좌표를 그대로</td><td class="n">'+(berr*100).toFixed(1)+'%</td><td class="n">0.2cm (X1의 몸 그대로)</td><td class="n">'+Math.round(W.stride.X1*CM)+'cm</td><td>X3가 아니라 X1이 움직인다</td></tr>'+
     '<tr><td>(나) 각도 저장 — 골반 이동은 X1의 것</td><td class="n">0.0%</td><td class="n" style="color:#c2410c"><b>'+sl2.toFixed(1)+'cm</b></td><td class="n">'+Math.round(W.stride.X1*CM)+'cm</td><td>몸은 맞지만 발이 미끄러진다</td></tr>'+
     '<tr class="hl"><td>(다) 각도 저장 + 골반 이동 × '+ratio.toFixed(3)+'</td><td class="n">0.0%</td><td class="n"><b>'+sl3.toFixed(1)+'cm</b></td><td class="n">'+Math.round(W.stride.X1*ratio*CM)+'cm</td><td>몸도 발도 맞는다</td></tr></tbody>'}
-  function verdict(){var m={bot:'주판봇을 골랐다면: 좌표는 X1의 몸에만 맞는 답이었다. (가)는 뼈 길이가 최대 '+(berr*100).toFixed(1)+'% 어긋나 X3로 "변신"하지 못한다.',
+  function verdict(){var m={bot:'연구실 로봇을 골랐다면: 좌표는 X1의 몸에만 맞는 답이었다. (가)는 뼈 길이가 최대 '+(berr*100).toFixed(1)+'% 어긋나 X3로 "변신"하지 못한다.',
       fly:'초파리 연구원을 골랐다면: 맞았다. 다만 각도만 옮긴 (나)는 발이 '+sl2.toFixed(1)+'cm 미끄러졌다. 골반 이동까지 몸에 맞춘 (다)가 완전한 답이다.',
       tie:'"둘 다 문제 있음"을 골랐다면: 날카롭다. (가)는 몸이, (나)는 발이 틀렸다. 그래도 고칠 수 있는 쪽은 각도 저장이다. 골반 이동만 맞추면 (다)가 된다.'};
     $('duelVerdict').innerHTML='<div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사의 판정</span><b>각도 저장 승.</b> '+m[pick]+' 숫자의 뜻을 업무 말로 바꾸면 이렇습니다. "동작은 각도로 한 번만 만들고, 캐릭터마다 골반 이동만 다시 계산하면 된다."</div></div>'}
@@ -333,9 +333,9 @@ return {init:init,LIB:LIB,fk:fk,footSlide:footSlide};
 })();
 
 /* ══ 시리즈 목록 ══ */
-var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 라이브러리',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'키 포즈를 픽셀 캐릭터로',ready:1},{n:'6-3',t:'사이는 AI가 채운다'},{n:'6-4',t:'캐릭터가 바뀌지 않게'},{n:'6-5',t:'길게, 여럿이'},{n:'6-6',t:'다시 픽셀로, 그리고 검수'}];
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{n:'6-3',t:'사이를 채워라'},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
 (function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
-  el.innerHTML='<span class="lab">애니메이션 생성</span><a href="index.html">처음 화면</a>'+SERIES.map(function(s){
+  el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
     if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
     if(s.ready)return '<a href="'+s.f+'">'+s.n+' '+s.t+'</a>';return '<span class="off" title="준비 중">'+s.n+' '+s.t+'</span>'}).join('')})();
 

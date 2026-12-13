@@ -4,9 +4,9 @@
 /* ── 캐릭터: 몸(뼈대)과 겉모습(색·머리 모양) ── */
 var OL='#2a2233';
 var CHAR={
- haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4a4560',shoe:'#f27fae',hairLen:1.15,hairW:1.0,buns:true,coat_on:true},
- sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62},
- moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#8a5a35',skirtLen:0.7,band:true}};
+ haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4d6ea8',shoe:'#b9a6dc',hairLen:2.3,hairW:1.0,buns:true,coat_on:true},
+ sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62,bow:'#8c8c99'},
+ moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#26262f',skirtLen:0.7,band:true}};
 var KEYS={X1:'haru',X2:'sia',X3:'moa'};
 function shade(h,k){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return '#'+[c(r),c(g),c(b)].map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
 function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null,pts.map(function(p){return p[1]}))),maxY=Math.round(Math.max.apply(null,pts.map(function(p){return p[1]})));
@@ -95,7 +95,7 @@ function sheet(){var c=$('cSheet'),o=$('oSheet'),px=P(c.getContext('2d')),ck='ha
       var nm={skin:'피부',hair:'머리',hair2:'머리 그림자',eye:'눈',top:'윗옷',sleeve:'소매',coat:'가운',blouse:'블라우스',apron:'앞치마',skirt:'치마',bow:'리본',leg:'다리',shoe:'신발'}[k];
       return '<span class="sw"><i style="background:'+st[k]+'"></i>'+nm+'</span>'}).join('')+'<span class="sw"><i style="background:'+OL+'"></i>외곽선</span>';
     kpis($('kSheet'),[[st.rig,'뼈대 (6-1의 몸)','t'],[Math.round(rig.height*170)+'cm','키'],[(rig.head_r*2*1.4/rig.height*100).toFixed(1)+'%','머리 지름 ÷ 키',''],[n+'색','이 그림에 실제로 쓴 색','b']]);
-    var msg={haru:'하루는 X1의 뼈대 그대로다. 분홍 쪽머리, 남색 앞머리 줄, 라벤더 후드 위의 흰 가운. 옆모습에서는 쪽머리 하나가 뒤통수에 보인다.',
+    var msg={haru:'하루는 X1의 뼈대 그대로다. 분홍 쪽머리와 긴 머리, 남색 앞머리 줄, 라벤더 후드 위의 흰 가운, 청바지. 옆모습에서는 쪽머리 하나가 뒤통수에 보인다.',
       sia:'시아는 X2의 뼈대다. 다리가 가장 길어서(허벅지+정강이 0.54) 같은 치마도 짧아 보인다. 긴 검은 머리가 허리까지 내려온다.',
       moa:'모아는 X3의 뼈대다. 키가 가장 작고 머리가 커서(머리 지름이 키의 23%) 귀여운 비율이 된다. 흰 머리띠와 빨간 리본이 표시다.'};
     $('insSheet').innerHTML='<p>'+msg[ck]+' 뒷모습은 앞모습의 좌우를 뒤집고 얼굴 대신 뒷머리를 그린다. <b>세 그림 모두 같은 각도 숫자</b>(서 있기 0프레임)에서 나왔다.</p>'}
@@ -168,7 +168,7 @@ function duel(){var pick=null,opened=false,c=$('cDuel'),o=$('oDuel'),px=P(c.getC
       '<tr><td>X1 포즈 맵 → 모아</td>'+g3.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
       '<tr><td>X1 포즈 맵 → 시아</td>'+g2.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
       '<tr class="hl"><td>몸마다 포즈 맵 (X2→시아, X3→모아)</td>'+BONES.map(function(){return '<td class="n">0.0%</td>'}).join('')+'</tr></tbody>';
-    var m={bot:'주판봇을 골랐다면: 편하긴 하다. 그러나 모아의 목~머리가 19.2% 짧아지고 다리가 11.8% 길어져 "모아처럼 옷을 입은 하루"가 된다.',
+    var m={bot:'연구실 로봇을 골랐다면: 편하긴 하다. 그러나 모아의 목~머리가 19.2% 짧아지고 다리가 11.8% 길어져 "모아처럼 옷을 입은 하루"가 된다.',
       fly:'초파리 연구원을 골랐다면: 맞았다. 포즈 맵은 "자세"만이 아니라 "몸 비율"까지 알려 준다. 6-1의 각도 표에서 몸마다 다시 그리면 된다.',
       tie:'"상관없다"를 골랐다면: 시아는 가장 큰 차이가 10.4%(목~머리)지만 모아는 19.2%다. 몸이 다를수록 차이가 커진다.'};
     $('duelVerdict').innerHTML='<div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사의 판정</span><b>몸마다 포즈 맵 승.</b> '+m[pick]+' 업무 말로 바꾸면 이렇습니다. "포즈 맵은 캐릭터마다 그 캐릭터의 뼈대로 뽑는다. 각도 표가 있으니 1초면 된다."</div></div>'}

@@ -274,6 +274,80 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
 .cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}.cmp th,.cmp td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}.cmp th{background:var(--wash);font-size:13.5px;color:var(--muted)}
 </style>
 <script type="application/json" id="page-meta">{"title":"6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성","number":"02","series":"애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지","date":"2026-12-13","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:method/cutout-animation","lab:concept/character-sheet","lab:concept/pose-map","lab:method/pose-conditioned-generation","lab:concept/first-last-frames"],"basedOn":[],"educationalLevel":"입문~중급","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-2_pixel_characters.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html","suggestedCitation":"안상선 (2026). 6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성. 애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지, v1.0."}</script>
+<style id="theme-mission">
+/* ai_series_01과 같은 '긴급 미션' 어두운 테마. 이 블록을 지우면 흰 배경판으로 돌아간다. */
+:root{
+  --bg:#13141f; --paper:#1c1e2d; --wash:#25283a; --wash2:#2b2e42; --rule:#363a52; --rule2:#4a4f6a;
+  --text:#eceaf3; --muted:#9d9bb8; --faint:#7f7d99;
+  --teal:#5ee39c; --teal-soft:rgba(94,227,156,.12); --amber:#f1b646; --amber-soft:rgba(241,182,70,.11);
+  --red:#f0604d; --red-soft:rgba(240,96,77,.13); --blue:#82b8ff; --blue-soft:rgba(130,184,255,.11);
+  --pink:#d672d6; --pink-soft:rgba(214,114,214,.13); --violet:#b18cff; --violet-soft:rgba(177,140,255,.12);
+  --panel:#1c1e2d; --panel2:#25283a; --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg) linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 28px}
+a{color:var(--blue)}
+nav.top{background:rgba(19,20,31,.93)}
+nav.top a:hover{background:var(--wash)}
+.series a.cur{color:#10131c}
+.lede{color:#d6d3e6}
+/* 단계 머리: 01처럼 육각형 번호 */
+.lvhead{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:start}
+.lvhead>*{grid-column:2}.lvhead>.hexno{grid-column:1;grid-row:1/span 4}
+.hexno{width:74px;height:84px;display:grid;place-items:center;align-content:center;gap:3px;padding:0;border-radius:0;background:var(--wash);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+.hexno small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);opacity:1;text-align:center;max-width:62px;line-height:1.2}
+.common .hexno{background:var(--wash);color:var(--violet)}
+@media (max-width:600px){.lvhead{grid-template-columns:60px 1fr;column-gap:12px}.hexno{width:56px;height:64px;font-size:22px}.hexno small{font-size:9px}}
+/* 흰 배경을 쓰던 부품 */
+.three,.cast .c,.pair>div,.panel,.check,.quiz details,.dl a,.codepanel,.pcard,.duel .side,.verdict,.film button,.map3>div,.morph>div,.flowrow>div,.kpi,.tagline span{background:var(--paper)}
+.bt{background:var(--wash);border-color:var(--rule2);color:var(--text)}
+.bt:hover{background:var(--wash2)}
+.bt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#10131c}
+.bt.primary{color:#10131c}
+.bt:disabled{opacity:.45}
+.bub{background:var(--paper);border-color:var(--rule)}
+.say.doc .bub{background:#18242a;border-color:#2c5146}.say.asst .bub{background:#271d2c;border-color:#5a3554}
+.say.fly .bub{border-color:#3b4a6a}.say.bot .bub{background:#262317;border-color:#5b4c2a}.say.x .bub{background:var(--paper)}
+.say img,.say canvas,.cast .c img,.doclead img,.duel .side img,.eq .q img{background:var(--wash)}
+.doclead{background:var(--wash)}
+.why{background:var(--amber-soft);border-color:#5b4c2a}.why .easy{border-top-color:#5b4c2a}
+.eq{background:var(--blue-soft);border-color:#34486b}.eq table{background:var(--paper)}.eq td{border-top-color:var(--rule)}
+.formula,.tryit{background:var(--paper);border-color:#34486b;color:var(--text)}
+.talk{background:rgba(255,255,255,.02);border-color:var(--rule2)}
+.sys{background:#0d0e16;color:#f1b646;border:1px dashed #f1b646}
+.duel{background:#1a1830;border-color:var(--violet)}
+.aicheck{background:#211d14}
+.tb tr.hl td{background:rgba(241,182,70,.10)}
+.datarow td.chg{background:rgba(241,182,70,.28)}
+.readout{background:var(--wash)}
+canvas.graph{background:var(--paper)}
+svg.fk{background:#f4f5fa}
+pre.code{background:#0d0e16}
+.runtxt{background:#0d0e16;color:#cfd3e6;border-color:var(--rule)}
+textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
+.outro{background:#171827}
+.outro nav.nav a{background:var(--paper);border-color:var(--rule2);color:var(--text)}
+.cmp th,.tb th{background:var(--wash)}
+.prereq{background:var(--teal-soft)}
+.insight{background:var(--teal-soft)}
+.three{border-color:var(--teal)}
+/* 실험 화면: 01의 CCTV 틀 + 안쪽은 밝은 작화대 모니터 */
+.stage{background:#0d0e16;border:1px solid var(--rule);border-radius:12px;padding:12px;position:relative}
+.stage::before{content:"";position:absolute;inset:6px;pointer-events:none;z-index:3;
+  background:linear-gradient(#e9e6f5,#e9e6f5) left top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) left bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left bottom/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right bottom/2px 18px no-repeat;opacity:.7}
+.stage::after{content:"";position:absolute;left:14px;top:14px;width:8px;height:8px;border-radius:50%;background:#f0604d;box-shadow:0 0 8px #f0604d;z-index:3}
+.stage canvas.pix{border-radius:6px}
+.stage canvas.ov{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.stage .stamp{position:absolute;right:20px;top:18px;z-index:4;font:700 13px/1 ui-monospace,monospace;color:#f0604d;border:2px solid #f0604d;padding:5px 8px;transform:rotate(4deg);background:rgba(13,14,22,.75);letter-spacing:.06em}
+.stage .clock{position:absolute;left:20px;bottom:18px;z-index:4;font:600 12px/1 ui-monospace,monospace;color:#f1b646;background:rgba(13,14,22,.8);padding:5px 8px;border:1px solid #5b4c2a}
+.stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.kicker .st{color:var(--amber)}
+#tip{background:#0d0e16;border:1px solid var(--rule2)}
+</style>
 </head>
 <body>
 <nav class="top" aria-label="이 페이지의 목차">
@@ -288,12 +362,13 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <div class="series" id="series" data-cur="6-2" aria-label="애니메이션 생성 시리즈 목록"></div>
     <div class="hero-grid">
       <div>
-        <div class="kicker">애니메이션 생성 · 6-2 · 긴급 미션</div>
+        <div class="kicker"><span class="st">MISSION 6-2</span> · 변신 · ★★☆☆☆ · 변신 준비</div>
         <h1>키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지</h1>
-        <p class="lede">6-1에서 모은 동작은 숫자 표다. 이제 그 숫자에 겉모습을 입힌다. 같은 숫자 12개로 하루·시아·모아가 함께 움직이게 하는 길은 둘이다. <b>그림을 조각내어 뼈대에 붙이거나, 포즈 맵을 주고 AI에게 그리게 하거나.</b> 두 길을 모두 해 보고, 마지막에 X1이 하루로 변신하는 영상의 첫 장면과 끝 장면을 직접 만든다.</p>
+        <p class="lede">6-1의 동작 창고에 쌓인 것은 숫자 표다. 이제 그 숫자에 겉모습을 입힌다. 같은 숫자 12개로 하루·시아·모아가 함께 움직이게 하는 길은 둘이다. <b>그림을 조각내어 뼈대에 붙이거나, 포즈 맵을 주고 AI에게 그리게 하거나.</b> 두 길을 모두 해 보고, 마지막에 X1이 하루로 변신하는 영상의 첫 장면과 끝 장면을 직접 만든다.</p>
         <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
       </div>
       <figure style="margin:0"><div class="stage" id="heroStage">
+        <img class="cover" src="assets/img/card_6-2.webp" alt="" onerror="this.remove()"><span class="stamp">MISSION 6-2</span><span class="clock">PM 13:00 · STUDIO-2</span>
         <canvas class="pix" id="cHero" width="320" height="156" aria-label="하루, 시아, 모아가 나란히 춤추는 픽셀 애니메이션"></canvas>
         <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
       </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>6-1의 "춤" 숫자 그대로. 그림 조각만 붙였다</span><button class="bt" id="heroBones" aria-pressed="false">뼈대 겹쳐 보기</button></figcaption></figure>
@@ -329,7 +404,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <div class="c"><img src="assets/chars/doc_front.webp" alt="박사"><div><b>박사</b><span>연구실 책임자. 오늘도 순서부터</span></div></div>
       <div class="c"><img src="assets/chars/asst_smile.webp" alt="하루"><div><b>하루 (조수)</b><span>오늘의 모델. X1이 하루가 된다</span></div></div>
       <div class="c"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>의심 담당. 비율을 잰다</span></div></div>
-      <div class="c"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div><b>주판봇</b><span>확신 담당. 멋을 먼저 본다</span></div></div>
+      <div class="c"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div><b>연구실 로봇</b><span>확신 담당. 멋을 먼저 본다</span></div></div>
       <div class="c"><img src="assets/chars/sia_smile.webp" alt="시아"><div><b>시아</b><span>X2의 겉모습. 다리가 가장 길다</span></div></div>
       <div class="c"><img src="assets/chars/moa_smile.webp" alt="모아"><div><b>모아</b><span>X3의 겉모습. 키가 작고 머리가 크다</span></div></div>
     </div>
@@ -346,11 +421,11 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <div class="tagline"><span>방법: 조각 붙이기 · 포즈 맵</span><span>설정: 16비트 픽셀아트</span><span>결과물: 첫·끝 장면 PNG</span></div>
   </div>
   <div class="log">
-    <div class="sys">[SYSTEM] 13:00 · 애니메이션 생성 2번 지령. 입력: 6-1 동작 라이브러리(각도 표). 목표: X1→하루, X2→시아, X3→모아의 같은 포즈 그림. 결과물: 변신 영상의 첫 장면·끝 장면 한 쌍.</div>
+    <div class="sys">[SYSTEM] 13:00 · 2차 지령 미션 6-2 「변신 준비」. 입력: 6-1 동작 창고(각도 표). 목표: X1→하루, X2→시아, X3→모아의 같은 포즈 그림. 결과물: 변신 영상의 첫 장면·끝 장면 한 쌍.</div>
     <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>회사에서 캐릭터 광고를 맡았다고 해 봐요. 장면마다 AI에게 "하루가 손 흔드는 그림"을 따로 부탁하면 매번 팔 높이가 달라요. 그래서 오늘은 <b>자세는 6-1의 숫자로 정해 두고, 그림은 거기에 맞춰 입히는</b> 연습을 합니다.</div></div>
     <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>드디어 제 차례네요! 그런데 저는 X1보다 머리가 커 보이는데, 같은 숫자로 괜찮아요?</div></div>
     <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>머리는 그림 조각의 크기 문제고, 관절 위치는 뼈 길이 문제야. 둘을 섞으면 안 돼. 섹션 6에서 숫자로 보자.</div></div>
-    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>AI한테 "하루로 변신해서 점프!"라고 한 번에 시키면 되지 않나요? 그게 제일 멋있잖아요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>AI한테 "하루로 변신해서 점프!"라고 한 번에 시키면 되지 않나요? 그게 제일 멋있잖아요.</div></div>
   </div>
   <details class="check"><summary>확인 질문 · 오늘 만드는 결과물 두 가지는?</summary><p>① 같은 각도 숫자로 움직이는 하루·시아·모아의 픽셀 그림, ② 변신 영상에 쓸 첫 장면(막대 인형)과 끝 장면(캐릭터) 한 쌍. 둘 다 6-1의 각도 표에서 나온다.</p></details>
 </div>
@@ -458,7 +533,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     </div>
   </div>
   <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
-    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>조각이면 관절이 꺾일 때 틈이 생기지 않나요? 팔꿈치가 뚝 끊길 것 같은데요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>조각이면 관절이 꺾일 때 틈이 생기지 않나요? 팔꿈치가 뚝 끊길 것 같은데요.</div></div>
     <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"관절 틈"을 켜 봐. 실제로 생기는 문제야. 그리고 "조각 색칠"로 조각이 몇 개인지 세어 봐.</div></div>
   </div></div>
   <section class="panel">
@@ -525,14 +600,14 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
   <div class="lvhead">
     <div class="hexno">6<small>대결</small></div>
     <h2>대결 — 포즈 맵 하나로 셋 다 그릴까, 몸마다 뽑을까</h2>
-    <p class="sub">주판봇은 X1의 포즈 맵 하나로 하루·시아·모아를 다 그리자고 한다. 초파리 연구원은 캐릭터마다 자기 뼈대로 포즈 맵을 다시 뽑자고 한다. 춤 12프레임으로 모아를 그려 비교한다.</p>
+    <p class="sub">연구실 로봇은 X1의 포즈 맵 하나로 하루·시아·모아를 다 그리자고 한다. 초파리 연구원은 캐릭터마다 자기 뼈대로 포즈 맵을 다시 뽑자고 한다. 춤 12프레임으로 모아를 그려 비교한다.</p>
   </div>
   <div class="duel">
     <div class="sides">
-      <div class="side"><img src="assets/chars/robo_calc.webp" alt="주판봇"><div><b>주판봇 · 포즈 맵 하나로</b><p>"자세는 똑같잖아요. 하나만 만들고 크기만 맞추면 됩니다."</p></div></div>
+      <div class="side"><img src="assets/chars/robo_calc.webp" alt="연구실 로봇"><div><b>연구실 로봇 · 포즈 맵 하나로</b><p>"자세는 똑같잖아요. 하나만 만들고 크기만 맞추면 됩니다."</p></div></div>
       <div class="side"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div><b>초파리 연구원 · 몸마다 포즈 맵</b><p>"포즈 맵에는 뼈 길이가 들어 있어. AI는 그 길이대로 몸을 그린다고."</p></div></div>
     </div>
-    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">주판봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">상관없다</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
+    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">연구실 로봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">상관없다</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
     <div id="duelBody" hidden>
       <div class="stage" style="margin-top:14px"><canvas class="pix" id="cDuel" width="320" height="156" aria-label="X1의 포즈 맵으로 그린 모아와 X3의 포즈 맵으로 그린 모아를 나란히 놓은 픽셀 그림"></canvas><canvas class="ov" id="oDuel" aria-hidden="true"></canvas></div>
       <div class="tw" style="margin-top:12px"><table class="tb" id="duelTab"></table></div>
@@ -567,7 +642,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <div class="group"><span class="glabel">변신</span><button class="bt" data-mp="X1" aria-pressed="true">X1 → 하루</button><button class="bt" data-mp="X2" aria-pressed="false">X2 → 시아</button><button class="bt" data-mp="X3" aria-pressed="false">X3 → 모아</button></div>
       <div class="group"><span class="glabel">동작</span><span id="mClips" class="group"></span></div>
       <div class="group"><span class="glabel">키 포즈</span><span id="mKeys" class="group"></span></div>
-      <div class="group"><button class="bt" id="mBot" aria-pressed="false">주판봇 제안: 끝 장면을 점프 꼭대기로</button></div>
+      <div class="group"><button class="bt" id="mBot" aria-pressed="false">연구실 로봇 제안: 끝 장면을 점프 꼭대기로</button></div>
     </div>
     <section class="kpis" id="kMorph" style="--n:3"></section>
     <div class="insight" id="insMorph" aria-live="polite"></div>
@@ -576,9 +651,9 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
     <button class="bt" id="mCopy" style="margin-top:6px">프롬프트 복사</button>
   </section>
   <div class="aicheck">
-    <h4>AI 판단 코너 — 주판봇의 제안</h4>
-    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>끝 장면을 점프 꼭대기 포즈로 바꾸면 변신하면서 뛰어오르니까 훨씬 멋있어요!</div></div>
-    <p style="margin:10px 0 0">위의 "주판봇 제안" 버튼을 눌러 숫자를 보자. 무엇이 문제인가?</p>
+    <h4>AI 판단 코너 — 연구실 로봇의 제안</h4>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>끝 장면을 점프 꼭대기 포즈로 바꾸면 변신하면서 뛰어오르니까 훨씬 멋있어요!</div></div>
+    <p style="margin:10px 0 0">위의 "연구실 로봇 제안" 버튼을 눌러 숫자를 보자. 무엇이 문제인가?</p>
     <details><summary>확인해 보기</summary><p style="margin:6px 0 0">손 흔들기 0프레임에서 점프 꼭대기로 바꾸면 관절이 평균 63.0cm, 왼손목은 137.8cm 움직여야 한다. 앞모습에서 옆모습으로 몸까지 돈다. AI는 몇 초 안에 <b>겉모습 바꾸기 + 자세 바꾸기 + 방향 바꾸기</b>를 한꺼번에 해야 해서 몸이 뭉개지기 쉽다. 변신은 같은 포즈로 먼저 하고, 점프는 6-3에서 이어 붙인다. 손 흔들기 안에서 0 → 12프레임처럼 가까운 포즈도 손목은 31.0cm 움직인다는 점을 기억하자(코드 1).</p></details>
   </div>
   <div class="explain">
@@ -764,7 +839,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
       <tbody>
         <tr><td>포즈 맵은 자세만 알려 주니 하나로 충분하다</td><td>관절 사이 거리, 곧 뼈 길이도 알려 준다. 몸이 다르면 포즈 맵도 달라야 한다</td><td>섹션 6</td></tr>
         <tr><td>AI 그림이 늘 조각 붙이기보다 낫다</td><td>섬세함은 낫지만 프레임마다 얼굴이 달라질 수 있다. 목적에 따라 고른다</td><td>섹션 2 비교표</td></tr>
-        <tr><td>변신과 동작은 한 영상에 같이 시켜도 된다</td><td>바꿀 것이 많을수록 몸이 뭉개지기 쉽다. 같은 포즈로 변신하고 동작은 따로 잇는다</td><td>섹션 7 주판봇 제안</td></tr>
+        <tr><td>변신과 동작은 한 영상에 같이 시켜도 된다</td><td>바꿀 것이 많을수록 몸이 뭉개지기 쉽다. 같은 포즈로 변신하고 동작은 따로 잇는다</td><td>섹션 7 연구실 로봇 제안</td></tr>
         <tr><td>조각 붙이기는 그림 수가 많이 필요하다</td><td>조각 스무 개 남짓을 한 번 그리면 동작은 숫자만 늘리면 된다</td><td>섹션 4</td></tr>
       </tbody>
     </table>
@@ -801,7 +876,7 @@ canvas.posemap{display:block;width:100%;max-width:420px;aspect-ratio:1/1;border-
    <div class="log">
     <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>오늘 정리입니다.<ul style="margin:4px 0 0;padding-left:18px"><li>자세는 숫자, 겉모습은 그림</li><li>포즈 맵은 캐릭터마다 자기 뼈대로</li><li>변신은 같은 포즈로, 동작은 따로</li></ul></div></div>
     <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>X1이 저로 바뀌는 첫·끝 장면, 내려받아 뒀어요!</div></div>
-    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>점프는 다음 영상에서 하겠습니다… 대신 아주 높이요.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>점프는 다음 영상에서 하겠습니다… 대신 아주 높이요.</div></div>
     <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>다음은 AI가 사이를 채워. 채운 결과도 숫자로 확인할 거야.</div></div>
    </div>
   </div>
@@ -939,7 +1014,7 @@ if __name__ == '__main__':
     print('\n[변신 첫·끝 장면] 관절 13점 평균 거리 (같은 몸 X1 기준)')
     cases = [('같은 키 포즈 (손 흔들기 0 → 손 흔들기 0)', ('wave', 0), ('wave', 0)),
              ('반복 동작 안에서 (손 흔들기 0 → 12)', ('wave', 0), ('wave', 12)),
-             ('주판봇 제안 (손 흔들기 0 → 점프 꼭대기 18)', ('wave', 0), ('jump', 18)),
+             ('연구실 로봇 제안 (손 흔들기 0 → 점프 꼭대기 18)', ('wave', 0), ('jump', 18)),
              ('걷기 반 걸음 (걷기 0 → 12)', ('walk', 0), ('walk', 12))]
     for name, a, b in cases:
         m, mx, j = pose_gap('X1', a, b)
@@ -965,11 +1040,11 @@ except ImportError:
 OL = (42, 34, 51)
 CHAR = {
     'haru': dict(rig='X1', skin=(255, 225, 208), hair=(242, 155, 191), eye=(59, 130, 196), top=(201, 182, 234), sleeve=(246, 246, 250),
-                 coat=(246, 246, 250), leg=(74, 69, 96), shoe=(242, 127, 174), hair_len=1.15, buns=True),
+                 coat=(246, 246, 250), leg=(77, 110, 168), shoe=(185, 166, 220), hair_len=2.3, buns=True),
     'sia':  dict(rig='X2', skin=(253, 227, 211), hair=(31, 31, 43), eye=(91, 96, 112), top=(38, 38, 47), sleeve=(38, 38, 47),
                  apron=(243, 243, 246), leg=(43, 43, 53), shoe=(18, 18, 22), hair_len=2.6, skirt=(38, 38, 47), skirt_len=0.62),
     'moa':  dict(rig='X3', skin=(255, 228, 210), hair=(202, 162, 122), eye=(201, 138, 30), top=(185, 131, 79), sleeve=(185, 131, 79),
-                 apron=(255, 255, 255), blouse=(255, 255, 255), leg=(244, 241, 234), shoe=(122, 75, 42), hair_len=2.2, skirt=(138, 90, 53), skirt_len=0.7),
+                 apron=(255, 255, 255), blouse=(255, 255, 255), leg=(244, 241, 234), shoe=(122, 75, 42), hair_len=2.2, skirt=(38, 38, 47), skirt_len=0.7),
 }
 
 def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):
@@ -1091,7 +1166,7 @@ function Gloss(GL,opt){opt=opt||{};
   new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(nd){ if(nd.nodeType===3&&!nd._jt) decorate(nd); else if(nd.nodeType===1&&!nd.classList.contains('jt')&&nd.id!=='tip') decorate(nd);});});}).observe(document.body,{childList:true,subtree:true});
 }
 
-var RUN1="포즈 맵 9장 저장 → posemaps/ (1024×1024, 몸 셋 × 손 흔들기 0·춤 12·점프 18프레임)\n\n[포즈 맵 하나로 셋 다?] X1의 포즈 맵으로 다른 캐릭터를 그리면, 키를 맞췄을 때 뼈가 얼마나 달라지나\n  X1 포즈 맵 → 시아: 몸통 +3.5%, 목~머리 +10.4%, 위팔 -1.9%, 아래팔 +3.5%, 허벅지 -6.0%, 정강이 -6.0%\n      가장 크게: 목~머리 +10.4%\n  X1 포즈 맵 → 모아: 몸통 +0.9%, 목~머리 -19.2%, 위팔 +7.7%, 아래팔 +9.4%, 허벅지 +11.8%, 정강이 +11.8%\n      가장 크게: 목~머리 -19.2%\n\n[변신 첫·끝 장면] 관절 13점 평균 거리 (같은 몸 X1 기준)\n  같은 키 포즈 (손 흔들기 0 → 손 흔들기 0)        평균   0.0 cm · 가장 크게   0.0 cm (머리)\n  반복 동작 안에서 (손 흔들기 0 → 12)           평균   2.7 cm · 가장 크게  31.0 cm (오른손목)\n  주판봇 제안 (손 흔들기 0 → 점프 꼭대기 18)       평균  63.0 cm · 가장 크게 137.8 cm (왼손목)\n  걷기 반 걸음 (걷기 0 → 12)                평균  24.2 cm · 가장 크게  64.0 cm (오른발목)";
+var RUN1="포즈 맵 9장 저장 → posemaps/ (1024×1024, 몸 셋 × 손 흔들기 0·춤 12·점프 18프레임)\n\n[포즈 맵 하나로 셋 다?] X1의 포즈 맵으로 다른 캐릭터를 그리면, 키를 맞췄을 때 뼈가 얼마나 달라지나\n  X1 포즈 맵 → 시아: 몸통 +3.5%, 목~머리 +10.4%, 위팔 -1.9%, 아래팔 +3.5%, 허벅지 -6.0%, 정강이 -6.0%\n      가장 크게: 목~머리 +10.4%\n  X1 포즈 맵 → 모아: 몸통 +0.9%, 목~머리 -19.2%, 위팔 +7.7%, 아래팔 +9.4%, 허벅지 +11.8%, 정강이 +11.8%\n      가장 크게: 목~머리 -19.2%\n\n[변신 첫·끝 장면] 관절 13점 평균 거리 (같은 몸 X1 기준)\n  같은 키 포즈 (손 흔들기 0 → 손 흔들기 0)        평균   0.0 cm · 가장 크게   0.0 cm (머리)\n  반복 동작 안에서 (손 흔들기 0 → 12)           평균   2.7 cm · 가장 크게  31.0 cm (오른손목)\n  연구실 로봇 제안 (손 흔들기 0 → 점프 꼭대기 18)    평균  63.0 cm · 가장 크게 137.8 cm (왼손목)\n  걷기 반 걸음 (걷기 0 → 12)                평균  24.2 cm · 가장 크게  64.0 cm (오른발목)";
 var RUN2="캐릭터  동작    프레임  시트 크기(px)   조각 수  쓴 색 수\nharu   walk      24     768 × 360       19       11\nsia    dance     48     768 × 720       20        9\nmoa    wave      24     768 × 360       20       10\n\n저장 → sprites/ (투명 배경 PNG). 게임 엔진에서 96×120픽셀씩 잘라 1초 24프레임으로 재생한다.\n조각은 프레임마다 같은 색·같은 모양으로 그려진다. 바뀌는 것은 6-1의 각도 숫자 12개뿐이다.";
 var APP=(function(){
 'use strict';
@@ -1215,9 +1290,9 @@ var last=0;function loop(t){var dt=Math.min(0.1,(t-(last||t))/1000);last=t;ticks
 /* ── 캐릭터: 몸(뼈대)과 겉모습(색·머리 모양) ── */
 var OL='#2a2233';
 var CHAR={
- haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4a4560',shoe:'#f27fae',hairLen:1.15,hairW:1.0,buns:true,coat_on:true},
- sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62},
- moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#8a5a35',skirtLen:0.7,band:true}};
+ haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4d6ea8',shoe:'#b9a6dc',hairLen:2.3,hairW:1.0,buns:true,coat_on:true},
+ sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62,bow:'#8c8c99'},
+ moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#26262f',skirtLen:0.7,band:true}};
 var KEYS={X1:'haru',X2:'sia',X3:'moa'};
 function shade(h,k){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return '#'+[c(r),c(g),c(b)].map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
 function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null,pts.map(function(p){return p[1]}))),maxY=Math.round(Math.max.apply(null,pts.map(function(p){return p[1]})));
@@ -1306,7 +1381,7 @@ function sheet(){var c=$('cSheet'),o=$('oSheet'),px=P(c.getContext('2d')),ck='ha
       var nm={skin:'피부',hair:'머리',hair2:'머리 그림자',eye:'눈',top:'윗옷',sleeve:'소매',coat:'가운',blouse:'블라우스',apron:'앞치마',skirt:'치마',bow:'리본',leg:'다리',shoe:'신발'}[k];
       return '<span class="sw"><i style="background:'+st[k]+'"></i>'+nm+'</span>'}).join('')+'<span class="sw"><i style="background:'+OL+'"></i>외곽선</span>';
     kpis($('kSheet'),[[st.rig,'뼈대 (6-1의 몸)','t'],[Math.round(rig.height*170)+'cm','키'],[(rig.head_r*2*1.4/rig.height*100).toFixed(1)+'%','머리 지름 ÷ 키',''],[n+'색','이 그림에 실제로 쓴 색','b']]);
-    var msg={haru:'하루는 X1의 뼈대 그대로다. 분홍 쪽머리, 남색 앞머리 줄, 라벤더 후드 위의 흰 가운. 옆모습에서는 쪽머리 하나가 뒤통수에 보인다.',
+    var msg={haru:'하루는 X1의 뼈대 그대로다. 분홍 쪽머리와 긴 머리, 남색 앞머리 줄, 라벤더 후드 위의 흰 가운, 청바지. 옆모습에서는 쪽머리 하나가 뒤통수에 보인다.',
       sia:'시아는 X2의 뼈대다. 다리가 가장 길어서(허벅지+정강이 0.54) 같은 치마도 짧아 보인다. 긴 검은 머리가 허리까지 내려온다.',
       moa:'모아는 X3의 뼈대다. 키가 가장 작고 머리가 커서(머리 지름이 키의 23%) 귀여운 비율이 된다. 흰 머리띠와 빨간 리본이 표시다.'};
     $('insSheet').innerHTML='<p>'+msg[ck]+' 뒷모습은 앞모습의 좌우를 뒤집고 얼굴 대신 뒷머리를 그린다. <b>세 그림 모두 같은 각도 숫자</b>(서 있기 0프레임)에서 나왔다.</p>'}
@@ -1379,7 +1454,7 @@ function duel(){var pick=null,opened=false,c=$('cDuel'),o=$('oDuel'),px=P(c.getC
       '<tr><td>X1 포즈 맵 → 모아</td>'+g3.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
       '<tr><td>X1 포즈 맵 → 시아</td>'+g2.map(function(g){return '<td class="n"'+(Math.abs(g[1])>0.1?' style="color:#c2410c;font-weight:700"':'')+'>'+(g[1]>=0?'+':'−')+Math.abs(g[1]*100).toFixed(1)+'%</td>'}).join('')+'</tr>'+
       '<tr class="hl"><td>몸마다 포즈 맵 (X2→시아, X3→모아)</td>'+BONES.map(function(){return '<td class="n">0.0%</td>'}).join('')+'</tr></tbody>';
-    var m={bot:'주판봇을 골랐다면: 편하긴 하다. 그러나 모아의 목~머리가 19.2% 짧아지고 다리가 11.8% 길어져 "모아처럼 옷을 입은 하루"가 된다.',
+    var m={bot:'연구실 로봇을 골랐다면: 편하긴 하다. 그러나 모아의 목~머리가 19.2% 짧아지고 다리가 11.8% 길어져 "모아처럼 옷을 입은 하루"가 된다.',
       fly:'초파리 연구원을 골랐다면: 맞았다. 포즈 맵은 "자세"만이 아니라 "몸 비율"까지 알려 준다. 6-1의 각도 표에서 몸마다 다시 그리면 된다.',
       tie:'"상관없다"를 골랐다면: 시아는 가장 큰 차이가 10.4%(목~머리)지만 모아는 19.2%다. 몸이 다를수록 차이가 커진다.'};
     $('duelVerdict').innerHTML='<div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사의 판정</span><b>몸마다 포즈 맵 승.</b> '+m[pick]+' 업무 말로 바꾸면 이렇습니다. "포즈 맵은 캐릭터마다 그 캐릭터의 뼈대로 뽑는다. 각도 표가 있으니 1초면 된다."</div></div>'}
@@ -1423,9 +1498,9 @@ function init(){avatars();hero();sheet();cutout();posemap();duel();morph();outro
 return {init:init,drawChar:drawChar,propGap:propGap,poseGap:poseGap};
 })();
 /* ══ 시리즈 목록 ══ */
-var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 라이브러리',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'키 포즈를 픽셀 캐릭터로',ready:1},{n:'6-3',t:'사이는 AI가 채운다'},{n:'6-4',t:'캐릭터가 바뀌지 않게'},{n:'6-5',t:'길게, 여럿이'},{n:'6-6',t:'다시 픽셀로, 그리고 검수'}];
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{n:'6-3',t:'사이를 채워라'},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
 (function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
-  el.innerHTML='<span class="lab">애니메이션 생성</span><a href="index.html">처음 화면</a>'+SERIES.map(function(s){
+  el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
     if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
     if(s.ready)return '<a href="'+s.f+'">'+s.n+' '+s.t+'</a>';return '<span class="off" title="준비 중">'+s.n+' '+s.t+'</span>'}).join('')})();
 

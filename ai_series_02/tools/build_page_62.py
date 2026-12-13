@@ -72,6 +72,7 @@ out = (tpl.replace('{{PXFIX}}', pxfix).replace('{{STYLE}}', style)
           .replace('{{LIB}}', json.dumps(lib, ensure_ascii=False, separators=(',', ':')))
           .replace('{{CODE1}}', code1).replace('{{CODE2}}', code2).replace('{{GLOSS}}', gloss).replace('{{APP}}', app))
 assert '{{' not in out.split('<script type="text/plain"')[0]
+out = out.replace('</head>', open(os.path.join(HERE, 'theme_mission.css'), encoding='utf-8').read() + '</head>', 1)
 open(os.path.join(ROOT, PAGE + '.html'), 'w', encoding='utf-8').write(out)
 print('page', len(out) // 1024, 'KB')
 

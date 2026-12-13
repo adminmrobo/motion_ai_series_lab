@@ -1,0 +1,74 @@
+<style id="theme-mission">
+/* ai_series_01과 같은 '긴급 미션' 어두운 테마. 이 블록을 지우면 흰 배경판으로 돌아간다. */
+:root{
+  --bg:#13141f; --paper:#1c1e2d; --wash:#25283a; --wash2:#2b2e42; --rule:#363a52; --rule2:#4a4f6a;
+  --text:#eceaf3; --muted:#9d9bb8; --faint:#7f7d99;
+  --teal:#5ee39c; --teal-soft:rgba(94,227,156,.12); --amber:#f1b646; --amber-soft:rgba(241,182,70,.11);
+  --red:#f0604d; --red-soft:rgba(240,96,77,.13); --blue:#82b8ff; --blue-soft:rgba(130,184,255,.11);
+  --pink:#d672d6; --pink-soft:rgba(214,114,214,.13); --violet:#b18cff; --violet-soft:rgba(177,140,255,.12);
+  --panel:#1c1e2d; --panel2:#25283a; --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg) linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 28px}
+a{color:var(--blue)}
+nav.top{background:rgba(19,20,31,.93)}
+nav.top a:hover{background:var(--wash)}
+.series a.cur{color:#10131c}
+.lede{color:#d6d3e6}
+/* 단계 머리: 01처럼 육각형 번호 */
+.lvhead{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:start}
+.lvhead>*{grid-column:2}.lvhead>.hexno{grid-column:1;grid-row:1/span 4}
+.hexno{width:74px;height:84px;display:grid;place-items:center;align-content:center;gap:3px;padding:0;border-radius:0;background:var(--wash);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+.hexno small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);opacity:1;text-align:center;max-width:62px;line-height:1.2}
+.common .hexno{background:var(--wash);color:var(--violet)}
+@media (max-width:600px){.lvhead{grid-template-columns:60px 1fr;column-gap:12px}.hexno{width:56px;height:64px;font-size:22px}.hexno small{font-size:9px}}
+/* 흰 배경을 쓰던 부품 */
+.three,.cast .c,.pair>div,.panel,.check,.quiz details,.dl a,.codepanel,.pcard,.duel .side,.verdict,.film button,.map3>div,.morph>div,.flowrow>div,.kpi,.tagline span{background:var(--paper)}
+.bt{background:var(--wash);border-color:var(--rule2);color:var(--text)}
+.bt:hover{background:var(--wash2)}
+.bt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#10131c}
+.bt.primary{color:#10131c}
+.bt:disabled{opacity:.45}
+.bub{background:var(--paper);border-color:var(--rule)}
+.say.doc .bub{background:#18242a;border-color:#2c5146}.say.asst .bub{background:#271d2c;border-color:#5a3554}
+.say.fly .bub{border-color:#3b4a6a}.say.bot .bub{background:#262317;border-color:#5b4c2a}.say.x .bub{background:var(--paper)}
+.say img,.say canvas,.cast .c img,.doclead img,.duel .side img,.eq .q img{background:var(--wash)}
+.doclead{background:var(--wash)}
+.why{background:var(--amber-soft);border-color:#5b4c2a}.why .easy{border-top-color:#5b4c2a}
+.eq{background:var(--blue-soft);border-color:#34486b}.eq table{background:var(--paper)}.eq td{border-top-color:var(--rule)}
+.formula,.tryit{background:var(--paper);border-color:#34486b;color:var(--text)}
+.talk{background:rgba(255,255,255,.02);border-color:var(--rule2)}
+.sys{background:#0d0e16;color:#f1b646;border:1px dashed #f1b646}
+.duel{background:#1a1830;border-color:var(--violet)}
+.aicheck{background:#211d14}
+.tb tr.hl td{background:rgba(241,182,70,.10)}
+.datarow td.chg{background:rgba(241,182,70,.28)}
+.readout{background:var(--wash)}
+canvas.graph{background:var(--paper)}
+svg.fk{background:#f4f5fa}
+pre.code{background:#0d0e16}
+.runtxt{background:#0d0e16;color:#cfd3e6;border-color:var(--rule)}
+textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
+.outro{background:#171827}
+.outro nav.nav a{background:var(--paper);border-color:var(--rule2);color:var(--text)}
+.cmp th,.tb th{background:var(--wash)}
+.prereq{background:var(--teal-soft)}
+.insight{background:var(--teal-soft)}
+.three{border-color:var(--teal)}
+/* 실험 화면: 01의 CCTV 틀 + 안쪽은 밝은 작화대 모니터 */
+.stage{background:#0d0e16;border:1px solid var(--rule);border-radius:12px;padding:12px;position:relative}
+.stage::before{content:"";position:absolute;inset:6px;pointer-events:none;z-index:3;
+  background:linear-gradient(#e9e6f5,#e9e6f5) left top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) left bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left bottom/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right bottom/2px 18px no-repeat;opacity:.7}
+.stage::after{content:"";position:absolute;left:14px;top:14px;width:8px;height:8px;border-radius:50%;background:#f0604d;box-shadow:0 0 8px #f0604d;z-index:3}
+.stage canvas.pix{border-radius:6px}
+.stage canvas.ov{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.stage .stamp{position:absolute;right:20px;top:18px;z-index:4;font:700 13px/1 ui-monospace,monospace;color:#f0604d;border:2px solid #f0604d;padding:5px 8px;transform:rotate(4deg);background:rgba(13,14,22,.75);letter-spacing:.06em}
+.stage .clock{position:absolute;left:20px;bottom:18px;z-index:4;font:600 12px/1 ui-monospace,monospace;color:#f1b646;background:rgba(13,14,22,.8);padding:5px 8px;border:1px solid #5b4c2a}
+.stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.kicker .st{color:var(--amber)}
+#tip{background:#0d0e16;border:1px solid var(--rule2)}
+</style>

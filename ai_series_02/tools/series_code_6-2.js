@@ -1,7 +1,7 @@
 /* ══ 시리즈 목록 ══ */
-var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 라이브러리',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'키 포즈를 픽셀 캐릭터로',ready:1},{n:'6-3',t:'사이는 AI가 채운다'},{n:'6-4',t:'캐릭터가 바뀌지 않게'},{n:'6-5',t:'길게, 여럿이'},{n:'6-6',t:'다시 픽셀로, 그리고 검수'}];
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{n:'6-3',t:'사이를 채워라'},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
 (function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
-  el.innerHTML='<span class="lab">애니메이션 생성</span><a href="index.html">처음 화면</a>'+SERIES.map(function(s){
+  el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
     if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
     if(s.ready)return '<a href="'+s.f+'">'+s.n+' '+s.t+'</a>';return '<span class="off" title="준비 중">'+s.n+' '+s.t+'</span>'}).join('')})();
 
