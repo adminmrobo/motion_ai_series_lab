@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성</title>
+<meta name="description" content="막대 인형 X1·X2·X3의 뼈대를 만들고, 관절 각도의 키 포즈로 걷기·뛰기·점프·손 흔들기·인사·춤·서 있기 일곱 동작을 모은다. 정방향 운동학, 사이 채우기, 반복 고리, 위치 저장과 각도 저장의 차이를 직접 움직여 본다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다">
+<meta property="og:description" content="애니메이션 생성 시리즈 1편. 막대 인형 셋의 뼈대와 동작 일곱 개를 숫자 표로 모으고, 다음 편에서 하루·시아·모아로 변신시킨다.">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-1.png">
+<meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성">
+<meta name="citation_author" content="안상선">
+<meta name="dc.title" content="6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성">
+<meta name="dc.date" content="2026-12-13">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="dcterms.isPartOf" content="애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --wash:#f6f7fb; --wash2:#eef0f7; --rule:#dfe2ec; --rule2:#c9cede;
+  --text:#1d2030; --muted:#5d6278; --faint:#8a8fa3;
+  --teal:#0f766e; --teal-soft:#e2f3f1; --amber:#b7791f; --amber-soft:#fdf3e1; --red:#c2410c; --red-soft:#fdebe3;
+  --blue:#1d64c8; --blue-soft:#e6efff; --pink:#c0367a; --pink-soft:#fbe7f1; --violet:#6d4fc4; --violet-soft:#efeafe;
+  --warm:#ff6a3d; --cool:#22a7e0; --mid:#e0a800;
+  --font:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35}
+h3{font-size:19px;line-height:1.5}
+h4{font-size:16px}
+p{margin:0 0 12px;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+b,strong{font-weight:750}
+.muted{color:var(--muted)} .small{font-size:14px} .num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 상단 내비 */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:2px;align-items:center;overflow-x:auto;height:56px;scrollbar-width:thin}
+nav.top a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:7px}
+nav.top a:hover{background:var(--wash);color:var(--text)}
+nav.top .brand{font-weight:800;color:var(--text);margin-right:8px}
+/* 히어로 */
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--rule)}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;font-size:13.5px}
+.series .lab{font-weight:800;color:var(--teal);margin-right:4px;align-self:center}
+.series a,.series span.off{padding:3px 10px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--muted)}
+.series a.cur{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.series span.off{color:var(--faint);border-style:dashed}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.kicker{font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.02em;margin-bottom:8px}
+.lede{font-size:17.5px;color:#33374a;margin-top:14px}
+.byline{font-size:14px;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(#fbfcff,#f2f4fa);overflow:hidden}
+.stage canvas.pix{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.stage canvas.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:1px 8px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:10px;margin:22px 0 0}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:12px 12px 10px;background:var(--paper)}
+.kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.kpi.t b{color:var(--teal)} .kpi.a b{color:var(--amber)} .kpi.r b{color:var(--red)} .kpi.b b{color:var(--blue)} .kpi.p b{color:var(--pink)}
+.prereq{margin-top:18px;border-left:4px solid var(--teal);background:var(--teal-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;display:flex;flex-direction:column;gap:3px}
+/* 3줄 상자 */
+.three{border:2px solid var(--teal);border-radius:16px;padding:20px 22px;margin:30px 0 0;background:#fff}
+.three h2{font-size:20px;margin-bottom:10px}
+.three ol{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.three li{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.three li b{color:var(--teal)}
+.three .nocode{margin-top:12px;font-size:14px;color:var(--muted)}
+.three details{margin-top:8px;font-size:14px}
+.three summary{cursor:pointer;color:var(--blue)}
+/* 등장인물 */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;background:#fff}
+.cast .c img,.cast .c canvas{width:52px;height:52px;flex:none;border-radius:10px;background:var(--wash)}
+.cast .c b{display:block;font-size:14.5px} .cast .c span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+/* 단계 */
+section.level{padding:64px 0 8px}
+@media (min-width:860px){section.level{padding-top:88px}}
+.lvhead{margin-bottom:18px}
+.hexno{display:inline-flex;align-items:baseline;gap:8px;font-weight:900;font-size:15px;color:#fff;background:var(--teal);padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.hexno small{font-weight:700;font-size:13px;opacity:.9}
+.common .hexno{background:var(--violet)}
+.lvhead .sub{color:var(--muted);margin-top:8px;max-width:78ch}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagline span{font-size:12.5px;border:1px solid var(--rule2);border-radius:6px;padding:1px 8px;color:var(--muted);background:#fff}
+.doclead{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border-radius:14px;padding:14px 16px;margin:14px 0}
+.doclead img{width:54px;height:54px;flex:none;border-radius:12px;background:#fff}
+.doclead p{margin:0}
+.doclead .who{font-weight:800;font-size:13px;color:var(--teal);display:block}
+/* 대화 */
+.log{display:flex;flex-direction:column;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img,.say canvas{width:46px;height:46px;flex:none;border-radius:10px;background:var(--wash)}
+.bub{background:#fff;border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:9px 13px;font-size:15px;line-height:1.7;max-width:760px}
+.bub .who{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:1px}
+.say.doc .bub{border-color:#bfe3de;background:#f5fbfa} .say.asst .bub{border-color:#f3c6dc;background:#fff7fb}
+.say.fly .bub{border-color:#cfd8ea} .say.bot .bub{border-color:#ecd9b3;background:#fffbf2}
+.say.x .bub{border-color:#d9d9e3;background:#fafafd}
+.sys{font-family:var(--mono);font-size:13px;background:#1d2030;color:#d8f5ef;padding:10px 14px;border-radius:10px}
+.talk{margin:14px 0 10px;padding:12px 14px;border:1px dashed var(--rule2);border-radius:14px;background:#fcfcfe}
+.talk .ttl{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+/* 왜·수식 상자 */
+.duo>*,.split>*,.pair>*,.hero-grid>*,.cols>*,.map3>*{min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.why,.eq{border-radius:14px;padding:18px 20px;border:1px solid var(--rule)}
+.why{background:var(--amber-soft);border-color:#f0d7a8}
+.eq{background:var(--blue-soft);border-color:#c4d6f5}
+.why h4,.eq h4{margin-bottom:8px;font-size:16px}
+.why ol{margin:0;padding-left:20px} .why li{margin:4px 0}
+.why .easy{margin-top:10px;padding-top:10px;border-top:1px dashed #e3c48a;font-size:15px}
+.eq .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.eq .q img{width:44px;height:44px;border-radius:10px;background:#fff;flex:none}
+.eq .school{font-size:13.5px;color:var(--blue);font-weight:700;margin:8px 0 6px}
+.eq table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:8px;overflow:hidden}
+.eq td{border-top:1px solid #dce6f7;padding:6px 9px;vertical-align:top}
+.eq td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--blue);font-weight:700}
+.formula{font-family:var(--mono);font-size:15px;background:#fff;border:1px solid #c4d6f5;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.tryit{background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14.5px;border:1px solid #c4d6f5}
+.tryit .ln{margin:6px 0}
+/* 일상 비유 짝 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.pair>div{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+.pair .tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.tag.day{background:var(--pink-soft);color:var(--pink)} .tag.job{background:var(--teal-soft);color:var(--teal)}
+.tag.ok{background:var(--teal-soft);color:var(--teal)} .tag.no{background:var(--red-soft);color:var(--red)}
+.pair ul{margin:4px 0 0;padding-left:18px} .pair li{margin:4px 0}
+/* 패널·조작 */
+.panel{border:1px solid var(--rule);border-radius:16px;padding:16px;background:#fff;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.glabel{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
+.bt{border:1px solid var(--rule2);background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer;line-height:1.3}
+.bt:hover{background:var(--wash)}
+.bt[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.bt.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.range input{width:170px;accent-color:var(--teal)}
+.val{font-family:var(--mono);font-size:14px;min-width:52px;display:inline-block}
+.insight{margin-top:12px;font-size:15px;border-left:4px solid var(--teal);padding:8px 12px;background:var(--teal-soft);border-radius:0 10px 10px 0}
+.insight p{margin:2px 0}
+.insight .r{color:var(--red)} .insight .g{color:var(--teal)}
+.explain{border-radius:14px;background:var(--wash);padding:16px 20px;margin:14px 0}
+.explain h4{margin-bottom:6px}
+.explain ol,.explain ul{margin:4px 0;padding-left:20px} .explain li{margin:4px 0}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+svg.fk{width:100%;height:auto;display:block;background:#fbfcff;border-radius:12px;border:1px solid var(--rule)}
+.readout{font-family:var(--mono);font-size:14px;background:var(--wash);border-radius:10px;padding:10px 12px;line-height:1.75;overflow-x:auto}
+.readout b{color:var(--teal)}
+canvas.graph{display:block;width:100%;height:170px;margin-top:10px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+/* 표 */
+.tw{overflow-x:auto}
+table.tb{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tb th,.tb td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+.tb th{background:var(--wash);font-size:13.5px;color:var(--muted)}
+.tb td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.tb tr.hl td{background:#fff8e6}
+.datarow{font-family:var(--mono);font-size:13px}
+.datarow td,.datarow th{text-align:center;padding:5px 4px;white-space:nowrap}
+.datarow th{font-family:var(--font);font-size:11.5px;line-height:1.3}
+.datarow td.chg{background:#fff1c9}
+/* 필름 띠 */
+.film{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.film button{flex:none;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px;cursor:pointer;text-align:center;font-size:11.5px;color:var(--muted)}
+.film button[aria-current="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft);color:var(--teal);font-weight:700}
+.film canvas{display:block;width:84px;height:84px;image-rendering:pixelated}
+/* 대결 */
+.duel{border:2px solid var(--violet);border-radius:18px;padding:18px;background:#fbfaff}
+.duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:700px){.duel .sides{grid-template-columns:1fr}}
+.duel .side{border:1px solid var(--rule);border-radius:14px;padding:12px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.duel .side img{width:56px;height:56px;border-radius:12px;background:var(--wash);flex:none}
+.duel .side p{margin:2px 0;font-size:15px}
+.duel .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.verdict{margin-top:12px;border-radius:12px;padding:12px 14px;background:#fff;border:1px solid var(--rule)}
+.aicheck{border:2px dashed var(--amber);border-radius:14px;padding:14px 16px;margin:14px 0;background:#fffdf7}
+.aicheck h4{color:var(--amber);margin-bottom:6px}
+.aicheck details{margin-top:8px} .aicheck summary{cursor:pointer;font-weight:700}
+/* 퀴즈 */
+.check{margin:16px 0 0;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:#fff}
+.check summary{cursor:pointer;font-weight:700}
+.check p{margin:8px 0 2px}
+.quiz details{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.quiz summary{cursor:pointer;font-weight:700}
+/* 내려받기 */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.dl a{display:block;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--text);background:#fff}
+.dl a:hover{border-color:var(--teal)}
+.dl a b{display:block} .dl a span{font-size:13px;color:var(--muted)}
+/* 코드 */
+.codepanel{border:1px solid var(--rule);border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--wash);border-bottom:1px solid var(--rule)}
+.codehead b{display:block} .codehead span{font-size:13px;color:var(--muted)}
+.codebtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.codenote{padding:10px 14px 0;font-size:14.5px;margin:0}
+details.codefold{margin:0 14px 12px}
+details.codefold>summary{cursor:pointer;color:var(--blue);font-size:14px;padding:6px 0}
+pre.code{margin:0;max-height:440px;overflow:auto;background:#1d2030;color:#e6e6f0;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;border-radius:10px}
+.cm-k{color:#ff9ad5}.cm-s{color:#9be89b}.cm-c{color:#8f95b2;font-style:italic}
+.runtxt{white-space:pre;font-family:var(--mono);font-size:12.5px;background:#f7f8fc;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 14px;overflow-x:auto;line-height:1.6}
+figure.runshot{margin:0 0 14px} figure.runshot figcaption{font-size:13px;color:var(--muted);padding:6px 14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1d2030;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.pcard{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard .use{font-size:13.5px;color:var(--muted)}
+.pcard pre{white-space:pre-wrap;font-family:var(--font);font-size:13.5px;background:var(--wash);border-radius:10px;padding:10px;margin:0;max-height:220px;overflow:auto}
+.pcard .tip{font-size:13px;color:var(--amber)}
+.note{font-size:13.5px;color:var(--muted)}
+.reflist{padding-left:20px} .reflist li{margin:6px 0;font-size:14.5px}
+.str{font-size:12px;font-weight:800;border-radius:5px;padding:0 6px;white-space:nowrap}
+.str.s3{background:var(--teal-soft);color:var(--teal)} .str.s2{background:var(--amber-soft);color:var(--amber)} .str.s1{background:var(--wash2);color:var(--muted)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){.map3{grid-template-columns:1fr}}
+.map3>div{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff}
+.map3 .ic{font-size:12.5px;font-weight:800;color:var(--violet)}
+h3.th3{margin:22px 0 8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:760px){.cols{grid-template-columns:1fr}}
+/* 다음 미션 */
+.morph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:700px){.morph{grid-template-columns:1fr}}
+.morph>div{border:1px solid var(--rule);border-radius:14px;padding:10px;background:#fff;text-align:center}
+.morph .pairimg{display:flex;align-items:center;justify-content:center;gap:6px}
+.morph canvas,.morph img{width:84px;height:84px;image-rendering:pixelated;border-radius:10px;background:var(--wash)}
+.morph .arrow{font-size:20px;color:var(--teal);font-weight:900}
+.morph b{display:block;margin-top:6px}
+.flowrow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:12px;font-size:14px;text-align:center}
+@media (max-width:700px){.flowrow{grid-template-columns:1fr}.flowrow .ar{transform:rotate(90deg)}}
+.flowrow>div{border:1px solid var(--rule);border-radius:12px;padding:10px;background:#fff}
+.flowrow .ar{color:var(--teal);font-weight:900}
+/* 아웃트로 */
+.outro{margin-top:80px;background:var(--wash);padding:46px 0 40px;border-top:1px solid var(--rule)}
+.outro .ow{max-width:980px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.outro .stage2{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:16px;align-items:center}
+@media (max-width:800px){.outro .stage2{grid-template-columns:1fr}}
+.outro nav.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.outro nav.nav a{border:1px solid var(--rule2);background:#fff;border-radius:10px;padding:8px 14px;text-decoration:none;color:var(--text);font-weight:700}
+.outro .sp{flex:1}
+footer{padding:26px 0 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+/* 용어 말풍선 */
+.jt{border-bottom:2px dotted #e0a800;cursor:help}
+#tip{position:fixed;z-index:60;max-width:320px;background:#1d2030;color:#fff;font-size:13.5px;line-height:1.6;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s}
+#tip.on{opacity:1} #tip b{display:block;font-size:14px} #tip small{display:block;color:#b9c0d8;margin-bottom:4px}
+/* 지식 색인 (kgx.js) */
+.kgx-sec{padding:50px 0 10px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)} .kgx-sub{color:var(--muted)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.three li{grid-template-columns:1fr;gap:0}body{font-size:16px}}
+@media print{nav.top{display:none}.stage canvas{max-height:300px}}
+</style>
+<script type="application/json" id="page-meta">{"title":"6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성","number":"01","series":"애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지","date":"2026-12-13","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/skeleton","lab:method/forward-kinematics","lab:concept/keyframe","lab:method/interpolation","lab:method/retargeting"],"basedOn":[],"educationalLevel":"입문~중급","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_01/","suggestedCitation":"안상선 (2026). 6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성. 애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지, v1.0."}</script>
+</head>
+<body>
+<nav class="top" aria-label="이 페이지의 목차">
+  <div class="wrap">
+    <a class="brand" href="#top">6-1 동작 라이브러리</a>
+    <a href="#brief">지령</a><a href="#bone">뼈대</a><a href="#fk">각도로 저장</a><a href="#tween">사이 채우기</a><a href="#lib">라이브러리</a><a href="#duel">대결</a><a href="#next">한계와 다음</a><a href="#code">코드</a><a href="#teach">교육자 TIP</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="series" id="series" data-cur="6-1" aria-label="애니메이션 생성 시리즈 목록"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker">애니메이션 생성 · 6-1 · 긴급 미션</div>
+        <h1>X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다</h1>
+        <p class="lede">하루·시아·모아가 움직이는 픽셀 애니메이션을 만들라는 지령이 떨어졌다. 그런데 연구실 박사는 그림부터 그리지 말라고 한다. 먼저 겉모습이 없는 막대 인형 X1·X2·X3의 몸으로 <b>동작을 숫자 표로 모아 두라</b>는 것이다. 뼈대를 세우고, 관절 각도로 키 포즈를 적고, 사이를 채워 일곱 동작을 만든다. 그리고 왜 위치가 아니라 각도로 저장해야 다음 편의 "변신"이 가능한지 직접 확인한다.</p>
+        <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
+      </div>
+      <figure style="margin:0"><div class="stage" id="heroStage">
+        <canvas class="pix" id="cHero" width="320" height="150" aria-label="검은 막대 인형 셋이 나란히 춤추는 픽셀 애니메이션. 왼쪽부터 분홍 리본의 X1, 베레모와 초록 안경의 X2, 고양이 귀 후드의 X3"></canvas>
+        <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
+      </div><figcaption class="note" style="margin-top:6px">같은 숫자 표 하나로 셋이 함께 춤춘다 (라이브러리의 "춤")</figcaption></figure>
+    </div>
+    <section class="kpis" style="--n:6" aria-label="이 페이지의 숫자 요약">
+      <div class="kpi t"><b>13</b><span>관절 수 (동작 AI 5-1과 같은 체계)</span></div>
+      <div class="kpi b"><b>3</b><span>몸 (X1→하루, X2→시아, X3→모아)</span></div>
+      <div class="kpi"><b>7</b><span>라이브러리의 동작</span></div>
+      <div class="kpi a"><b>12</b><span>한 프레임을 이루는 숫자 (각도 11 + 띄우기 1)</span></div>
+      <div class="kpi p"><b>2,760</b><span>일곱 동작 전체의 숫자 (230프레임 × 12)</span></div>
+      <div class="kpi r"><b>27.8%</b><span>위치로 저장해 옮겼을 때 뼈 길이 어긋남 (코드 2)</span></div>
+    </section>
+    <aside class="prereq" aria-label="먼저 읽으면 좋은 편">
+      <b>먼저 읽으면 좋은 편</b>
+      <span><a href="../ai_series_01/5-1_cctv_litter.html">5-1 CCTV 쓰레기 투기</a> — 사람을 관절 13점 막대 인형으로 바꾸는 법. 이 편의 뼈대가 같은 13점이다</span>
+      <span><a href="../ai_series_01/5-2_recognize_to_generate.html">5-2 알아보기에서 만들기로</a> — "좌표 평균 대 각도 평균". 섹션 4의 사이 채우기와 이어진다</span>
+      <span><a href="https://adminmrobo.github.io/ai_rendering/part3/3-3_frame_generation.html" target="_blank" rel="noopener">AI 렌더링 3-3 사이 프레임</a> — 반복·섞기·움직임 따라 옮기기. 3편에서 AI가 사이를 채울 때 다시 쓴다</span>
+    </aside>
+
+    <section class="three" aria-labelledby="three-h">
+      <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+      <ol>
+        <li><b>무엇을</b><span>막대 인형의 동작을 "관절마다 몇 도 꺾였나"를 적은 숫자 표로 만들고, 일곱 동작을 한곳에 모은다(동작 라이브러리).</span></li>
+        <li><b>왜 중요한가</b><span>각도로 적어 두면 키와 팔다리 길이가 다른 몸에도 같은 동작을 그대로 입힐 수 있다. 다음 편에서 X1·X2·X3가 하루·시아·모아로 변신하는 바탕이다.</span></li>
+        <li><b>현장에서는</b><span>게임·애니메이션 회사는 동작을 캐릭터와 떼어 따로 모아 두고 여러 캐릭터가 함께 쓴다. AI 영상 도구에 넣을 첫 장면·끝 장면도 이 표에서 뽑는다.</span></li>
+      </ol>
+      <p class="nocode">코드와 수식을 몰라도 됩니다. 버튼과 슬라이더만 움직여도 끝까지 따라올 수 있어요. 수식은 하루가 대신 물어보는 파란 상자에서 하나씩 풀어 드립니다.</p>
+      <details><summary>이 페이지의 영어 약어 풀이 (눌러서 펼치기)</summary>
+        <p style="margin:6px 0 0"><b>FK</b> Forward Kinematics, 정방향 운동학 — 각도에서 관절 위치를 계산하는 방법 · <b>fps</b> frames per second, 1초에 보여 주는 장면 수 · <b>JSON</b> 숫자와 글을 담는 표준 파일 형식 · <b>BVH</b> Biovision Hierarchy, 뼈대와 각도를 담는 애니메이션 파일 형식</p></details>
+    </section>
+
+    <h2 style="font-size:20px;margin-top:30px">등장인물</h2>
+    <div class="cast">
+      <div class="c"><img src="assets/chars/doc_front.webp" alt="박사"><div><b>박사</b><span>연구실 책임자. 오늘은 순서를 지키는 선생님</span></div></div>
+      <div class="c"><img src="assets/chars/asst_smile.webp" alt="하루"><div><b>하루 (조수)</b><span>실험 담당. 수식이 나오면 대신 물어본다</span></div></div>
+      <div class="c"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>의심 담당. "확인해 봤어?"</span></div></div>
+      <div class="c"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div><b>주판봇</b><span>확신 담당. 빠르고 자신만만하다</span></div></div>
+      <div class="c"><canvas data-avatar="X1" width="48" height="48" aria-label="X1 막대 인형"></canvas><div><b>X1</b><span>분홍 리본 포니테일. 하루의 뼈대</span></div></div>
+      <div class="c"><canvas data-avatar="X2" width="48" height="48" aria-label="X2 막대 인형"></canvas><div><b>X2</b><span>베레모와 초록 안경. 시아의 뼈대</span></div></div>
+      <div class="c"><canvas data-avatar="X3" width="48" height="48" aria-label="X3 막대 인형"></canvas><div><b>X3</b><span>고양이 귀 후드. 모아의 뼈대</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 1 지령 ============ -->
+<section class="level" id="brief">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">1<small>지령</small></div>
+    <h2>"하루·시아·모아를 움직여라" — 그런데 그림은 나중에</h2>
+    <p class="sub">AI 영상 도구에 그림 한 장과 글 한 줄을 넣으면 움직이는 영상이 나온다. 그러나 매번 동작이 조금씩 다르고, 셋이 같은 춤을 추게 하기도 어렵다. 연구실의 답은 이렇다. <b>동작은 따로 모아 두고, 겉모습은 나중에 입힌다.</b></p>
+    <div class="tagline"><span>설정: 막대 인형 X1·X2·X3</span><span>일상: 춤 안무 노트</span><span>다음 편: 변신</span></div>
+  </div>
+  <div class="split">
+    <div class="log">
+      <div class="sys">[SYSTEM] 09:00 · 애니메이션 생성 시리즈 1번 지령. 목표: 하루·시아·모아의 16비트 픽셀 애니메이션. 1단계: X1·X2·X3의 동작 라이브러리 (걷기·뛰기·점프·손 흔들기·인사·춤·서 있기).</div>
+      <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>회사에서 캐릭터가 셋인 광고를 만든다고 해 봐요. 셋이 같은 춤을 춰야 하는데, 그림마다 따로 그리면 동작이 조금씩 어긋나요. 그래서 순서를 정합니다. <b>뼈대 → 각도 → 키 포즈 → 사이 채우기 → 모아 두기</b>. 변신은 그다음이에요.</div></div>
+      <div class="say asst"><img src="assets/chars/asst_shock.webp" alt="하루"><div class="bub"><span class="who">하루</span>잠깐만요, X1이 제 뼈대라고요? 그럼 X1이 걷는 게 곧 제가 걷는 거예요?</div></div>
+      <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>그렇게 되려면 조건이 있어. X1과 하루는 키도 팔다리 길이도 같아야 하고, 동작을 <b>어떤 숫자로 적었는지</b>가 중요해. 섹션 6에서 확인하자.</div></div>
+      <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>간단합니다! 관절 좌표를 프레임마다 다 적어 두면 되죠. 그게 제일 정확합니다.</div></div>
+    </div>
+    <div class="panel" style="margin:0">
+      <h3 style="font-size:16px;margin-bottom:6px">이 시리즈의 큰 그림</h3>
+      <ol class="small" style="margin:0;padding-left:20px">
+        <li><b>6-1 동작 라이브러리 (이 편)</b> — X1·X2·X3의 뼈대와 동작 일곱 개</li>
+        <li>6-2 키 포즈를 픽셀 캐릭터로 — X1→하루, X2→시아, X3→모아 변신</li>
+        <li>6-3 사이는 AI가 채운다 — 첫 장면·끝 장면으로 영상 만들기</li>
+        <li>6-4 캐릭터가 바뀌지 않게 — 참고 그림과 프롬프트</li>
+        <li>6-5 길게, 여럿이 — 잇기와 셋이 한 화면에</li>
+        <li>6-6 다시 픽셀로, 그리고 검수 — 영상을 막대 인형으로 되돌려 채점</li>
+      </ol>
+      <p class="note" style="margin:10px 0 0">이 편에서 만든 숫자 표는 6-2의 키 포즈 그림, 6-3의 첫·끝 장면, 6-6의 채점 기준으로 계속 쓰인다.</p>
+    </div>
+  </div>
+  <details class="check"><summary>확인 질문 · 왜 그림보다 동작 숫자를 먼저 만드나?</summary><p>그림마다 동작을 따로 정하면 셋의 동작이 어긋나고 고치기도 어렵다. 동작을 숫자 표 하나로 정해 두면, 겉모습만 바꿔 여러 캐릭터가 같은 동작을 쓸 수 있다.</p></details>
+</div>
+</section>
+
+<!-- ============ 2 뼈대 ============ -->
+<section class="level" id="bone">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">2<small>뼈대</small></div>
+    <h2>뼈대 세우기 — 관절 13점, 몸 셋, 뼈 길이만 다르다</h2>
+    <p class="sub">세 막대 인형의 관절은 같은 13점이다. 다른 것은 뼈의 길이뿐이다. X2(시아)는 다리가 길고, X3(모아)는 키가 작고 머리가 크다.</p>
+    <div class="tagline"><span>방법: 뼈와 관절의 부모·자식 관계</span><span>일상: 관절 인형(데생 인형)</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_think.webp" alt="박사"><p><span class="who">박사의 질문</span>옷 가게 마네킹 셋이 있다고 해 봐요. 같은 자세를 시키려면 무엇을 알려 줘야 할까요? "손을 어디에 두라"일까요, "팔을 몇 도 들라"일까요? 이 질문을 들고 아래 세 몸을 보세요.</p></div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say asst"><img src="assets/chars/asst_smile.webp" alt="하루"><div class="bub"><span class="who">하루</span>"같은 키로 맞춰 보기"를 누르면 셋의 비율 차이가 보여요. 모아의 다리가 확실히 짧네요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"부모·자식"도 켜 봐. 화살표가 골반에서 손끝까지 한 방향으로만 가.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cBone" width="320" height="168" aria-label="X1, X2, X3 세 막대 인형이 나란히 서 있는 픽셀 그림. 관절마다 색 점이 찍혀 있다"></canvas><canvas class="ov" id="oBone" aria-hidden="true"></canvas></div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">표시</span><button class="bt" data-bl="num" aria-pressed="true">관절 번호</button><button class="bt" data-bl="tree" aria-pressed="false">부모·자식</button><button class="bt" data-bl="none" aria-pressed="false">끄기</button></div>
+      <div class="group"><button class="bt" id="boneNorm" aria-pressed="false">같은 키로 맞춰 보기</button></div>
+    </div>
+    <div class="tw" style="margin-top:12px"><table class="tb" id="boneTab"></table></div>
+    <div class="insight" id="insBone" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">미술 시간의 나무 관절 인형이다. 어깨를 돌리면 팔꿈치와 손이 함께 따라온다. 팔꿈치는 어깨에 매달려 있고, 손은 팔꿈치에 매달려 있다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">이 매달림 관계를 "뼈대 계층(리그)"이라 부른다. 3D든 2D든 캐릭터를 움직이기 전에 뼈대부터 심는다. 관절 색은 포즈 추정 도구 OpenPose의 관례처럼 오른쪽은 주황, 왼쪽은 하늘색으로 칠했다 <a href="#ref-openpose">[R1]</a>.</p></div>
+  </div>
+  <div class="explain">
+    <h4>초보자를 위한 풀이</h4>
+    <p style="margin:0">관절 13점은 머리 1, 어깨·팔꿈치·손목 각 2, 엉덩이·무릎·발목 각 2다. 동작 AI 5-1에서 CCTV 속 사람을 바꾼 막대 인형과 같은 체계라서, 나중에 영상에서 뽑은 관절과 그대로 맞대어 볼 수 있다. 뼈대의 뿌리는 골반이다. 골반 → 몸통 → 팔, 골반 → 다리로 이어지고, 자식은 부모가 움직이면 함께 움직인다. 이 페이지는 이해를 돕기 위해 <b>평면(2D) 뼈대</b>로 단순하게 봤다. 실제 3D 뼈대는 관절마다 세 방향으로 돈다.</p>
+  </div>
+  <details class="check"><summary>확인 질문 · 어깨를 30° 들면 손목은 어떻게 되나?</summary><p>손목은 팔꿈치에, 팔꿈치는 어깨에 매달린 자식이라 함께 30° 돌아 올라간다. 손목의 숫자를 따로 바꿀 필요가 없다. 이것이 부모·자식 관계의 쓸모다.</p></details>
+</div>
+</section>
+
+<!-- ============ 3 각도로 저장 (FK) ============ -->
+<section class="level" id="fk">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">3<small>각도로 저장</small></div>
+    <h2>위치 대신 각도를 적는다 — 각도에서 위치를 계산하는 정방향 운동학</h2>
+    <p class="sub">손이 어디 있는지를 적는 대신, 어깨와 팔꿈치가 몇 도 꺾였는지를 적는다. 손의 위치는 그 각도와 뼈 길이로 언제든 다시 계산할 수 있다.</p>
+    <div class="tagline"><span>방법: 정방향 운동학(FK)</span><span>설정: 각도는 아래 방향에서 잰다</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_front.webp" alt="박사"><p><span class="who">박사의 질문</span>내비게이션은 "목적지 좌표"로 길을 알려 주지만, 사람에게 길을 알려 줄 때는 "100m 가서 오른쪽으로 꺾어"라고 하죠. 어느 쪽이 키가 다른 사람에게도 통할까요? 동작도 같은 고민입니다.</p></div>
+  <div class="duo">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <ol>
+        <li><b>문제 상황</b> — 손목 좌표를 적어 두면, 팔이 짧은 X3에게는 그 자리에 손이 닿지 않는다.</li>
+        <li><b>앞 방법의 한계</b> — 좌표는 "이 몸"에만 맞는 답이다. 몸이 바뀌면 처음부터 다시 적어야 한다.</li>
+        <li><b>해법</b> — 관절마다 꺾인 각도만 적고, 위치는 몸마다 자기 뼈 길이로 계산한다. 뼈를 따라 골반에서 손끝 쪽으로 차례로 계산하므로 정방향 운동학이라 부른다.</li>
+      </ol>
+      <p class="easy"><b>쉽게 말하면</b> — 안무 노트에 "손을 바닥에서 150cm"가 아니라 "팔을 어깨높이로"라고 적는 것. 키가 달라도 모두 같은 춤이 된다.</p>
+    </div>
+    <div class="eq">
+      <h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/chars/asst_shock.webp" alt="하루"><p style="margin:0"><b>하루:</b> 각도랑 길이만 있는데 손 위치가 어떻게 나와요? sin, cos가 보이면 눈앞이 하얘져요…</p></div>
+      <p class="school">학교 수학으로 보면 — 삼각함수(직각삼각형의 밑변·높이)와 벡터의 덧셈</p>
+      <div class="formula">팔꿈치 = 어깨 + L₁ × (sin ψ₁, −cos ψ₁)</div>
+      <div class="formula">손목 = 팔꿈치 + L₂ × (sin ψ₂, −cos ψ₂),  ψ₂ = ψ₁ + θ₂</div>
+      <table>
+        <tr><td>θ (세타)</td><td>관절이 부모 뼈에서 꺾인 각도. "어깨 90°"는 팔이 아래에서 90° 돌아 옆을 가리킨다는 뜻</td></tr>
+        <tr><td>ψ (프사이)</td><td>뼈가 실제로 가리키는 방향. 부모의 방향에 내 각도를 더한 값</td></tr>
+        <tr><td>L₁, L₂</td><td>위팔·아래팔의 길이. 몸마다 다르다 (X1은 0.16, 0.15)</td></tr>
+        <tr><td>(sin ψ, −cos ψ)</td><td>방향 ψ로 길이 1만큼 갈 때의 가로·세로 이동. 아래가 0°, 시계 반대 방향이 양수</td></tr>
+      </table>
+      <div class="tryit"><b>숫자로 한 번 해 보기</b> (X1, 어깨 θ₁ = 90°, 팔꿈치 θ₂ = 30°, 어깨를 (0, 0)에 둔다)
+        <div class="ln">① 팔꿈치 = 0.16 × (sin 90°, −cos 90°) = 0.16 × (1, 0) = <b>(0.160, 0.000)</b></div>
+        <div class="ln">② ψ₂ = 90° + 30° = 120°, sin 120° ≈ 0.866, −cos 120° = 0.5</div>
+        <div class="ln">③ 손목 = (0.160, 0.000) + 0.15 × (0.866, 0.5) = <b>(0.290, 0.075)</b></div>
+        <div class="ln">아래 슬라이더를 90°, 30°에 놓으면 같은 숫자가 나온다.</div>
+      </div>
+      <div class="q" style="margin:10px 0 0"><img src="assets/chars/asst_spark.webp" alt="하루"><p style="margin:0"><b>하루:</b> 아, 화살표를 하나씩 이어 붙이는 거네요! 뼈마다 "방향 × 길이"를 더하면 끝이에요.</p></div>
+    </div>
+  </div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say bot"><img src="assets/chars/robo_calc.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>각도가 같으면 손 위치도 같겠죠? X1이든 X3든 말이에요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>각도는 그대로 두고 "팔 길이"만 X3로 바꿔 봐. 손이 어디로 가는지.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="split">
+      <svg class="fk" id="fkSvg" viewBox="0 0 420 320" role="img" aria-label="어깨에서 팔꿈치, 손목으로 이어지는 팔의 각도와 좌표를 보여 주는 도식"></svg>
+      <div>
+        <div class="readout" id="fkRead" aria-live="polite"></div>
+        <div class="stage" style="margin-top:10px"><canvas class="pix" id="cFk" width="120" height="96" aria-label="같은 각도를 적용한 막대 인형 미리 보기"></canvas></div>
+      </div>
+    </div>
+    <div class="ctrl">
+      <div class="group range"><span class="glabel">어깨 θ₁</span><input type="range" id="fkA" min="-180" max="180" step="1" value="90" aria-label="어깨 각도"><span class="val" id="fkAv">90°</span></div>
+      <div class="group range"><span class="glabel">팔꿈치 θ₂</span><input type="range" id="fkB" min="-150" max="150" step="1" value="30" aria-label="팔꿈치 각도"><span class="val" id="fkBv">30°</span></div>
+      <div class="group"><span class="glabel">팔 길이</span><button class="bt" data-fr="X1" aria-pressed="true">X1</button><button class="bt" data-fr="X2" aria-pressed="false">X2</button><button class="bt" data-fr="X3" aria-pressed="false">X3</button></div>
+    </div>
+    <div class="insight" id="insFk" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">"집에서 북쪽으로 100걸음, 동쪽으로 50걸음"처럼 걸음으로 길을 알려 주는 것. 보폭이 다른 사람이 따라가면 도착점은 달라지지만 <b>가는 모양</b>은 같다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">BVH 같은 동작 파일은 관절마다 각도를 적고, 뼈 길이는 파일 맨 앞에 한 번만 적는다 <a href="#ref-bvh">[R5]</a>. 이 편의 라이브러리도 같은 방식으로 BVH를 내보낸다.</p></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 어깨 0°, 팔꿈치 0°면 팔은 어디를 가리키나?</summary><p>둘 다 0°면 팔이 몸통을 따라 아래로 곧게 내려온다. 이 편의 각도는 모두 "아래 방향"에서 재고, 시계 반대 방향으로 돌면 양수다.</p></details>
+</div>
+</section>
+
+<!-- ============ 4 사이 채우기 ============ -->
+<section class="level" id="tween">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">4<small>사이 채우기</small></div>
+    <h2>키 포즈 두 장, 사이는 계산으로 — 위치를 섞으면 팔이 줄어든다</h2>
+    <p class="sub">애니메이터는 중요한 순간(키 포즈)만 직접 정하고, 그 사이는 채운다. 무엇을 섞느냐(위치냐 각도냐), 어떻게 섞느냐(곧게냐 부드럽게냐)에 따라 결과가 크게 달라진다.</p>
+    <div class="tagline"><span>방법: 보간 (사이 채우기)</span><span>설정: 키 포즈 사이 12프레임</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_think.webp" alt="박사"><p><span class="who">박사의 질문</span>1초에 24장을 다 그리려면 하루에 몇 장을 그려야 할까요? 그래서 애니메이션 회사에서는 선배가 키 포즈를, 후배가 사이 그림을 그렸어요 <a href="#ref-disney">[R2]</a>. 오늘은 그 후배 역할을 계산이 맡습니다.</p></div>
+  <div class="duo">
+    <div class="why">
+      <h4>왜 이 방법을 쓰나</h4>
+      <ol>
+        <li><b>문제 상황</b> — 동작 하나에 프레임이 수십 장이다. 모두 손으로 정하면 느리고, 조금씩 어긋난다.</li>
+        <li><b>앞 방법의 한계</b> — 앞 장면을 그냥 반복하면 툭툭 끊기고(저더), 두 장면의 위치를 평균하면 팔이 짧아진다.</li>
+        <li><b>해법</b> — 각도를 섞는다. 그리고 시작과 끝에서 천천히 움직이도록 "부드럽게" 섞는다. 이어지는 동작(걷기·춤)은 키 포즈를 지나도 속도가 끊기지 않는 곡선으로 섞는다 <a href="#ref-catmull">[R3]</a>.</li>
+      </ol>
+      <p class="easy"><b>쉽게 말하면</b> — 차를 출발시킬 때 가속 페달을 한 번에 밟지 않고 서서히 밟는 것. 사람 몸도 그렇게 움직인다 <a href="#ref-lasseter">[R4]</a>.</p>
+    </div>
+    <div class="eq">
+      <h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/chars/asst_shock.webp" alt="하루"><p style="margin:0"><b>하루:</b> "3t² − 2t³"이요? 갑자기 왜 t가 세제곱이 돼요?</p></div>
+      <p class="school">학교 수학으로 보면 — 일차함수(곧게 섞기)와 삼차함수(부드럽게 섞기)</p>
+      <div class="formula">θ(t) = θ_A + (θ_B − θ_A) × s(t)</div>
+      <div class="formula">곧게: s(t) = t      부드럽게: s(t) = 3t² − 2t³</div>
+      <table>
+        <tr><td>t</td><td>두 키 포즈 사이에서 얼마나 왔나. 0은 첫 키 포즈, 1은 둘째 키 포즈, 0.5는 한가운데</td></tr>
+        <tr><td>θ_A, θ_B</td><td>두 키 포즈의 각도</td></tr>
+        <tr><td>s(t)</td><td>"얼마나 섞을지". 부드럽게는 시작과 끝에서 기울기(속도)가 0이다</td></tr>
+      </table>
+      <div class="tryit"><b>숫자로 한 번 해 보기</b> (팔을 −60°에서 +60°로, t = 0.25)
+        <div class="ln">① 곧게: s = 0.25 → θ = −60 + 120 × 0.25 = <b>−30°</b></div>
+        <div class="ln">② 부드럽게: s = 3(0.25)² − 2(0.25)³ = 0.1875 − 0.03125 = 0.156 → θ = −60 + 120 × 0.156 ≈ <b>−41.3°</b></div>
+        <div class="ln">③ 부드럽게는 4분의 1 시점에 아직 덜 왔다. 처음에 천천히 출발하기 때문이다.</div>
+      </div>
+      <div class="q" style="margin:10px 0 0"><img src="assets/chars/asst_spark.webp" alt="하루"><p style="margin:0"><b>하루:</b> 세제곱은 "출발과 도착에서 살살"을 만드는 장치였군요. 한가운데(t = 0.5)에서는 둘 다 0.5로 같아요!</p></div>
+    </div>
+  </div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>사이는 두 장면의 위치를 평균하면 되죠. 제일 간단합니다!</div></div>
+    <div class="say fly"><img src="assets/chars/fly_magnify.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"위치 섞기"를 눌러 봐. 한가운데 프레임의 팔 길이가 몇 %인지.</div></div>
+    <div class="say asst"><img src="assets/chars/asst_firm.webp" alt="하루"><div class="bub"><span class="who">하루</span>잔상(옅은 그림)으로 13장을 한꺼번에 보여 드릴게요. 아래 그래프는 팔 각도와 팔 길이예요.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cTween" width="320" height="150" aria-label="팔을 왼쪽 아래에서 오른쪽 아래로 휘두르는 X1의 13장 잔상"></canvas><canvas class="ov" id="oTween" aria-hidden="true"></canvas></div>
+    <canvas class="graph" id="gTween" aria-label="프레임별 팔 각도와 팔 길이 그래프"></canvas>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">사이 채우기</span><button class="bt" data-tw="hold" aria-pressed="false">① 반복</button><button class="bt" data-tw="pos" aria-pressed="true">② 위치 섞기</button><button class="bt" data-tw="lin" aria-pressed="false">③ 각도 곧게</button><button class="bt" data-tw="ease" aria-pressed="false">④ 각도 부드럽게</button></div>
+      <div class="group"><button class="bt primary" id="twPlay">▶ 재생</button></div>
+    </div>
+    <section class="kpis" id="kTween" style="--n:3"></section>
+    <div class="insight" id="insTween" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">문을 열 때 손잡이의 위치를 "처음과 끝의 중간 지점"으로 옮기면 문이 아니라 손잡이가 벽을 뚫고 직선으로 간다. 문은 경첩을 중심으로 <b>돌아야</b> 한다. 관절도 마찬가지다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">애니메이션 프로그램은 키 포즈 사이를 곡선 그래프(그래프 편집기)로 채우고, 애니메이터가 곡선 모양을 손본다. 6-3에서는 이 사이를 AI 영상 도구가 "생성"으로 채운다. 계산으로 채우기와 무엇이 다른지가 그 편의 질문이다.</p></div>
+  </div>
+  <div class="explain">
+    <h4>이 결과를 읽는 법</h4>
+    <ol>
+      <li><b>① 반복</b>은 12프레임 동안 멈췄다가 한 번에 바뀐다. AI 렌더링 3-3의 "끊김(저더)"과 같다.</li>
+      <li><b>② 위치 섞기</b>는 한가운데에서 손끝이 어깨에 가까워진다. 120°를 휘두르면 팔 길이가 절반(50%)이 된다. 5-2에서 본 "좌표 평균의 함정"이다.</li>
+      <li><b>③ 각도 곧게</b>는 팔 길이를 지키지만, 출발하자마자 최고 속도(10°/프레임)로 움직여 기계 같다.</li>
+      <li><b>④ 각도 부드럽게</b>는 첫 프레임 속도가 2.4°/프레임으로 천천히 출발해 한가운데에서 가장 빠르다. 라이브러리의 점프·인사가 이 방식이다.</li>
+    </ol>
+  </div>
+  <details class="check"><summary>확인 질문 · 위치 섞기에서 팔이 줄어드는 이유는?</summary><p>두 손끝 위치의 중간점은 두 점을 잇는 직선 위에 있다. 어깨를 중심으로 한 원 위에 있지 않으므로 어깨와 가까워진다. 각도를 섞으면 손끝이 원을 따라 돌아 길이가 그대로다.</p></details>
+</div>
+</section>
+
+<!-- ============ 5 라이브러리 ============ -->
+<section class="level" id="lib">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">5<small>라이브러리</small></div>
+    <h2>동작 일곱 개를 모으다 — 한 프레임은 숫자 12개</h2>
+    <p class="sub">걷기·뛰기·점프·손 흔들기·인사·춤·서 있기. 동작마다 키 포즈 2~6장을 정하고 1초 24프레임으로 채웠다. 아래 표의 숫자 12개가 지금 화면의 자세 전부다.</p>
+    <div class="tagline"><span>방법: 키 포즈 + 사이 채우기 + 반복 고리</span><span>설정: 24fps</span><span>파일: JSON · BVH</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_front.webp" alt="박사"><p><span class="who">박사의 질문</span>노래방 반주기에 노래 수천 곡이 들어 있듯, 게임 캐릭터도 동작 수백 개를 꺼내 씁니다. 그 동작 하나는 결국 무엇일까요? 표의 숫자가 움직이는 걸 보면서 답해 보세요.</p></div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say asst"><img src="assets/chars/asst_smile.webp" alt="하루"><div class="bub"><span class="who">하루</span>"셋 다"를 누르면 X1·X2·X3가 같은 숫자로 함께 움직여요. 표에서 노랗게 칠해진 숫자가 이번 프레임에 바뀐 값이에요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>걷기에서 "이동"을 켜고 바닥 눈금을 봐. 땅에 닿은 발이 미끄러지지 않아야 진짜 걷기야.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cLib" width="320" height="160" aria-label="고른 동작을 하는 막대 인형 애니메이션"></canvas><canvas class="ov" id="oLib" aria-hidden="true"></canvas></div>
+    <div class="film" id="libFilm" aria-label="키 포즈 필름 띠"></div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">동작</span><span id="libClips" class="group"></span></div>
+      <div class="group"><span class="glabel">몸</span><button class="bt" data-lb="X1" aria-pressed="true">X1</button><button class="bt" data-lb="X2" aria-pressed="false">X2</button><button class="bt" data-lb="X3" aria-pressed="false">X3</button><button class="bt" data-lb="all" aria-pressed="false">셋 다</button></div>
+    </div>
+    <div class="ctrl" style="border-top:0;margin-top:0">
+      <div class="group"><button class="bt primary" id="libPlay">❚❚ 정지</button><input type="range" id="libScrub" min="0" max="23" step="1" value="0" aria-label="프레임 고르기" style="width:180px;accent-color:var(--teal)"><span class="val" id="libF">0</span></div>
+      <div class="group"><span class="glabel">속도</span><button class="bt" data-ls="0.25" aria-pressed="false">¼</button><button class="bt" data-ls="0.5" aria-pressed="false">½</button><button class="bt" data-ls="1" aria-pressed="true">1×</button></div>
+      <div class="group"><button class="bt" id="libMove" aria-pressed="true">이동</button><button class="bt" id="libTrail" aria-pressed="false">손목·발목 궤적</button></div>
+    </div>
+    <div class="tw" style="margin-top:12px"><table class="tb datarow" id="libRow"></table></div>
+    <section class="kpis" id="kLib" style="--n:5"></section>
+    <div class="insight" id="insLib" aria-live="polite"></div>
+  </section>
+  <div class="aicheck">
+    <h4>AI 판단 코너 — 이 결과, 그대로 믿어도 될까?</h4>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>X1의 걷기는 한 바퀴(1초)에 128cm 갑니다. 그러니 X3도 같은 걷기 숫자를 쓰면 1초에 128cm 가겠죠!</div></div>
+    <p style="margin:10px 0 0">위 재생기에서 동작을 "걷기", 몸을 "X3"로 바꾸고 아래 숫자를 보자. 무엇이 이상한가?</p>
+    <details><summary>확인해 보기</summary><p style="margin:6px 0 0">X3는 다리(허벅지+정강이)가 0.36으로 X1(0.46)보다 짧다. 같은 각도로 다리를 휘둘러도 보폭이 짧아서, 발이 미끄러지지 않으려면 1초에 <b>100.2cm</b>만 가야 한다. 각도는 그대로 써도 되지만, <b>골반이 얼마나 가는지는 몸마다 다시 계산해야</b> 한다. 이 라이브러리는 그래서 골반 이동을 몸마다 따로 저장한다(섹션 6에서 숫자로 확인).</p></details>
+  </div>
+  <div class="panel">
+    <h3 style="font-size:17px;margin-bottom:6px">라이브러리 내려받기</h3>
+    <p class="muted small" style="margin:0">모든 숫자는 코드 1이 만든다. JSON은 이 시리즈의 다음 편과 내 프로그램이 읽고, BVH는 Blender 같은 애니메이션 프로그램에서 연다. BVH는 평면 뼈대라 앞뒤로 도는 값(Z축 회전)만 들어 있다.</p>
+    <div class="dl">
+      <a href="library/motion_library.json" download><b>motion_library.json</b><span>몸 셋 · 동작 일곱 · 프레임마다 숫자 12개 · 몸별 골반 이동</span></a>
+      <a href="library/bvh/X1_walk.bvh" download><b>X1_walk.bvh</b><span>X1(하루의 뼈대)의 걷기 · 24프레임</span></a>
+      <a href="library/bvh/X2_dance.bvh" download><b>X2_dance.bvh</b><span>X2(시아의 뼈대)의 춤 · 48프레임</span></a>
+      <a href="library/bvh/X3_jump.bvh" download><b>X3_jump.bvh</b><span>X3(모아의 뼈대)의 제자리 점프 · 33프레임</span></a>
+      <a href="https://github.com/adminmrobo/motion_ai_series_lab/tree/main/ai_series_02/library" target="_blank" rel="noopener"><b>전체 21개 BVH</b><span>몸 셋 × 동작 일곱 · GitHub 폴더</span></a>
+    </div>
+  </div>
+  <div class="explain">
+    <h4>이 라이브러리의 규칙</h4>
+    <ol>
+      <li><b>각도의 기준</b>: 모든 각도는 "아래 방향"에서 재고, 시계 반대 방향이 양수다. 팔은 몸통에, 아래팔은 위팔에, 다리는 골반에, 정강이는 허벅지에 대한 각도다.</li>
+      <li><b>땅에 붙이기</b>: 더 낮은 발목을 땅(높이 0)에 붙이고, "띄우기" 숫자만큼 올린다. 점프는 이 숫자로 공중에 뜬다.</li>
+      <li><b>반복 고리</b>: 걷기·뛰기·손 흔들기·춤·서 있기는 마지막 프레임 다음이 첫 프레임이다. 곡선 보간으로 이음매에서도 속도가 끊기지 않게 했다(이음매의 각도 변화가 보통 프레임과 같은 크기, 코드 2).</li>
+      <li><b>골반 이동</b>: 걷기·뛰기는 땅에 닿은 발이 미끄러지지 않도록 골반의 가로 이동을 몸마다 계산해 따로 저장했다.</li>
+    </ol>
+  </div>
+  <details class="codefold check"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary>
+    <p><code>fk(rig, f, view)</code> — 각도 묶음 f와 몸 rig로 관절 13점을 계산한다 · <code>bake(clip)</code> — 키 포즈 사이를 채워 프레임마다 숫자 12개를 만든다 · <code>foot_plant_x()</code> — 발이 미끄러지지 않도록 골반 이동을 정한다. 전체는 아래 코드 1에 있다.</p></details>
+  <details class="check"><summary>확인 질문 · 동작 하나는 결국 무엇인가?</summary><p>프레임마다 숫자 12개(각도 11개 + 띄우기 1개)가 줄줄이 쌓인 표다. 걷기는 24줄, 춤은 48줄. 몸의 뼈 길이와 합쳐야 비로소 그림이 된다.</p></details>
+</div>
+</section>
+
+<!-- ============ 6 대결 ============ -->
+<section class="level" id="duel">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">6<small>대결</small></div>
+    <h2>대결 — 위치로 저장할까, 각도로 저장할까</h2>
+    <p class="sub">X1의 걷기를 X3(모아의 뼈대)에게 옮긴다. 주판봇은 프레임마다 관절 좌표를 저장하자고 하고, 초파리 연구원은 각도를 저장하자고 한다. 먼저 승자를 예측하고 결과를 열어 보자.</p>
+  </div>
+  <div class="duel">
+    <div class="sides">
+      <div class="side"><img src="assets/chars/robo_calc.webp" alt="주판봇"><div><b>주판봇 · 위치 저장</b><p>"좌표를 그대로 옮기면 X1과 똑같은 동작이 나옵니다. 오차 0이에요."</p></div></div>
+      <div class="side"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div><b>초파리 연구원 · 각도 저장</b><p>"좌표는 X1의 몸에만 맞아. 각도를 옮기고 X3의 뼈 길이로 다시 계산해야 해."</p></div></div>
+    </div>
+    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">주판봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="tie">둘 다 문제 있음</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
+    <div id="duelBody" hidden>
+      <div class="stage" style="margin-top:14px"><canvas class="pix" id="cDuel" width="360" height="130" aria-label="X3가 세 가지 방법으로 걷는 픽셀 애니메이션. 땅에 닿은 발의 자리가 점으로 찍힌다"></canvas><canvas class="ov" id="oDuel" aria-hidden="true"></canvas></div>
+      <div class="tw" style="margin-top:12px"><table class="tb" id="duelTab"></table></div>
+      <div class="verdict" id="duelVerdict"></div>
+    </div>
+  </div>
+  <div class="explain">
+    <h4>판정을 읽는 법</h4>
+    <ol>
+      <li><b>(가) 위치 저장</b>은 X3의 머리를 단 X1이다. 뼈 길이가 X3와 최대 27.8% 다르다. "변신"이 아니라 "가면 쓰기"가 된다.</li>
+      <li><b>(나) 각도 저장</b>은 뼈 길이를 정확히 지킨다(0%). 그러나 골반 이동을 X1의 것(1초 128cm)으로 쓰면 다리가 짧은 X3의 발이 한 바퀴에 27.2cm 미끄러진다. 화면에서 발자국 점이 붉게 번진다.</li>
+      <li><b>(다) 각도 + 골반 이동 다시 계산</b>은 다리 길이 비율(0.783)만큼 골반 이동을 줄여 미끄러짐이 사라진다(0.2cm, 숫자 반올림 수준). 이것이 리타기팅(동작 옮기기)의 가장 작은 형태다 <a href="#ref-gleicher">[R6]</a>.</li>
+    </ol>
+  </div>
+  <details class="check"><summary>확인 질문 · (다)는 언제나 통할까?</summary><p>아니다. 여기서는 X3의 허벅지와 정강이가 같은 비율로 짧아서 비율 하나로 맞았다. 허벅지만 짧은 몸, 발이 땅을 디뎌야 하는 계단에서는 발 위치에서 거꾸로 각도를 구하는 방법(역운동학)과 발 미끄러짐 정리 <a href="#ref-footskate">[R7]</a>가 필요하다. 6-6의 검수에서 다시 다룬다.</p></details>
+</div>
+</section>
+
+<!-- ============ 7 한계와 다음 미션 ============ -->
+<section class="level" id="next">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">7<small>한계와 다음</small></div>
+    <h2>이 라이브러리가 못 하는 것, 그리고 변신</h2>
+    <p class="sub">막대 인형의 숫자 표는 가볍고, 몸을 바꿔 쓸 수 있고, 다음 편의 기준이 된다. 그만큼 빠진 것도 분명하다.</p>
+  </div>
+  <div class="pair">
+    <div><span class="tag ok">잘하는 것</span><ul>
+      <li><b>가볍다</b>: 일곱 동작 전체가 숫자 2,760개, JSON 파일 하나다.</li>
+      <li><b>몸을 바꿔 쓴다</b>: 같은 표로 X1·X2·X3가 함께 움직인다. 섹션 6의 (다)처럼 골반 이동만 몸에 맞추면 된다.</li>
+      <li><b>기준이 된다</b>: AI가 만든 영상에서 관절을 뽑아 이 표와 견주면 "동작이 맞았나"를 숫자로 잴 수 있다(6-6).</li>
+    </ul></div>
+    <div><span class="tag no">한계</span><ul>
+      <li><b>평면이다</b>: 몸이 화면 앞뒤로 돌지 못한다. 옆모습 동작과 앞모습 동작을 따로 만들었다.</li>
+      <li><b>손가락·얼굴이 없다</b>: 표정과 손 모양은 6-2의 그림과 6-4의 프롬프트가 맡는다.</li>
+      <li><b>무게가 없다</b>: 점프의 높이, 착지의 충격은 사람이 키 포즈로 흉내 낸 것이다. 물리 계산이 아니다.</li>
+      <li><b>숫자는 교육용</b>: 뼈 길이와 각도는 설명을 위해 정한 값이다. 실제 사람 측정값이 아니다.</li>
+    </ul></div>
+  </div>
+  <h3 class="th3">다음 미션 예고 · 6-2 키 포즈를 픽셀 캐릭터로</h3>
+  <div class="morph">
+    <div><div class="pairimg"><canvas data-avatar="X1" width="48" height="48" aria-label="X1"></canvas><span class="arrow">→</span><img src="assets/chars/asst_smile.webp" alt="하루"></div><b>X1 → 하루</b><span class="small muted">분홍 리본이 분홍 머리로</span></div>
+    <div><div class="pairimg"><canvas data-avatar="X2" width="48" height="48" aria-label="X2"></canvas><span class="arrow">→</span><img src="assets/chars/sia_smile.webp" alt="시아"></div><b>X2 → 시아</b><span class="small muted">긴 다리, 긴 검은 머리</span></div>
+    <div><div class="pairimg"><canvas data-avatar="X3" width="48" height="48" aria-label="X3"></canvas><span class="arrow">→</span><img src="assets/chars/moa_smile.webp" alt="모아"></div><b>X3 → 모아</b><span class="small muted">작은 키, 큰 머리</span></div>
+  </div>
+  <div class="flowrow" aria-label="변신 장면을 만드는 흐름">
+    <div><b>라이브러리</b><br><span class="small muted">X1의 키 포즈 (이 편)</span></div><span class="ar">→</span>
+    <div><b>첫 장면 · 끝 장면</b><br><span class="small muted">같은 포즈의 X1 그림과 하루 그림 (6-2)</span></div><span class="ar">→</span>
+    <div><b>AI 영상 도구</b><br><span class="small muted">두 장면 사이를 채워 변신 영상 (6-3)</span></div>
+  </div>
+  <div class="talk" style="margin-top:16px"><div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>변신할 때 원칙은 하나예요. <b>포즈는 그대로, 겉모습만 바뀐다.</b> 변신하는 동안 동작까지 바뀌면 AI가 몸을 뭉개기 쉬워요. 그래서 오늘 만든 키 포즈가 첫 장면과 끝 장면의 "같은 포즈"가 됩니다.</div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>그럼 다음 편에서 드디어 제가 나오는 거죠? X1의 손 흔들기 그대로요!</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>Google Flow의 "첫 장면·끝 장면으로 영상 만들기"가 딱 그 구조야 <a href="#ref-flow">[R8]</a>. 길이는 4·6·8초 중에 고를 수 있어.</div></div>
+  </div></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 A: 코드 ═════════════ -->
+<section class="level common" id="code">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">A</div>
+    <h2>Colab 코드 — 라이브러리를 직접 만들어 보기</h2>
+    <p class="sub">두 코드 모두 numpy만 쓴다. "노트북(.ipynb) 내려받기" 후 Colab에서 <b>파일 → 노트북 업로드</b>로 열거나, 복사해서 새 코드 상자에 붙여 넣는다. 코드 2는 코드 1을 먼저 실행한 노트북에서 실행한다.</p>
+  </div>
+  <div class="codepanel" data-code="code1">
+    <div class="codehead">
+      <div><b>코드 1 · 뼈대와 동작 일곱 개를 만들고 JSON·BVH로 저장</b><span>섹션 2·3·5와 연결 · numpy · CPU 1초 안팎</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">RIGS(몸 셋의 뼈 길이), fk(각도 → 관절 좌표), CLIPS(동작 일곱 개의 키 포즈), bake(사이 채우기), foot_plant_x(골반 이동)가 들어 있다. <b>내 동작을 더하려면</b> CLIPS에 키 포즈 몇 장을 적어 넣고 다시 실행한다.</p>
+    <details class="codefold" open><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run1"></div><figcaption>실행 결과 (2026-12-13 실행, Python 3 · numpy). 난수를 쓰지 않아 언제 실행해도 같다. library 폴더에 JSON 1개와 BVH 21개가 생긴다.</figcaption></figure>
+  </div>
+  <div class="codepanel" data-code="code2">
+    <div class="codehead">
+      <div><b>코드 2 · 점검: 사이 채우기, 반복 고리, 위치 저장 대 각도 저장</b><span>섹션 4·5·6과 연결 · numpy · CPU 1초 안팎</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">섹션 4의 팔 길이 50%, 섹션 5의 이음매, 섹션 6 대결표의 숫자가 이 출력에서 그대로 나온다. 페이지의 그림은 같은 계산을 브라우저에서 다시 한 것이다.</p>
+    <details class="codefold"><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run2"></div><figcaption>실행 결과 (2026-12-13 실행, Python 3 · numpy). 발 미끄러짐 0.2cm는 각도를 소수 둘째 자리로 반올림해 저장해서 생기는 값이다.</figcaption></figure>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 B: 프롬프트 ═════════════ -->
+<section class="level common" id="prompt">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">B</div>
+    <h2>AI 응용 프롬프트 — 이 코드를 출발점으로 삼기</h2>
+    <p class="sub">ChatGPT, Gemini, Claude 같은 AI 도우미에 붙여 넣는 프롬프트다. "복사"를 누르면 프롬프트 뒤에 고른 코드가 함께 붙는다. 〔 〕 안을 내 상황으로 바꿔 쓴다.</p>
+  </div>
+  <div class="ctrl" style="border-top:0;margin-top:0;padding-top:0">
+    <div class="group"><span class="glabel">함께 붙일 코드</span><button class="bt" data-pcode="code1" aria-pressed="true">코드 1 (라이브러리 만들기)</button><button class="bt" data-pcode="code2" aria-pressed="false">코드 2 (점검)</button></div>
+  </div>
+  <div class="prompts" id="prompts"></div>
+  <p class="note">AI의 답은 출발점일 뿐이다. 제안된 논문·수치·함수는 원문과 공식 문서로 확인한다. 실제 사람의 춤 영상을 참고할 때는 저작권과 초상권을 먼저 확인한다.</p>
+</div>
+</section>
+
+<!-- ═════════════ 공통 C: 용어 ═════════════ -->
+<section class="level common" id="terms">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">C</div>
+    <h2>용어 정리</h2>
+    <p class="sub">본문의 노란 점선 밑줄과 같은 사전이다. 섹션 이름을 누르면 처음 나온 곳으로 간다.</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px"><table class="tb" id="termTable"></table></div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 D: 비유 ═════════════ -->
+<section class="level common" id="analogy">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">D</div>
+    <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+    <p class="sub">비유는 이해의 첫걸음이지만 오해의 씨앗도 된다. 사람의 몸과 견준 비유에는 강도를 표시했다. <span class="str s3">직접</span> 실제로 같은 일을 함 · <span class="str s2">부분</span> 일부만 닮음 · <span class="str s1">없음</span> 대응 없음</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>개념</th><th>일상 비유</th><th>사람의 몸 비유</th><th>비유가 틀리는 지점</th></tr></thead>
+      <tbody>
+        <tr><td><b>뼈대 계층</b></td><td>나무 관절 인형</td><td><span class="str s3">직접</span> 위팔뼈에 아래팔뼈가 이어져 함께 움직임</td><td>실제 어깨는 공 모양 관절이라 세 방향으로 돈다. 이 편의 뼈대는 평면에서 한 방향만 돈다</td></tr>
+        <tr><td><b>각도로 저장</b></td><td>"팔을 어깨높이로" 같은 안무 노트</td><td><span class="str s2">부분</span> 뇌는 근육과 관절의 감각으로 자세를 안다</td><td>뇌는 각도 숫자를 저장하지 않는다. 손을 뻗을 목표 위치를 먼저 정하는 경우가 많다(역운동학에 가깝다)</td></tr>
+        <tr><td><b>키 포즈와 사이 채우기</b></td><td>선배가 키 포즈, 후배가 사이 그림</td><td><span class="str s1">없음</span></td><td>사이를 채우는 계산은 "그럴듯한 중간"만 만든다. 사람 후배는 무게와 감정을 생각해 사이를 그린다</td></tr>
+        <tr><td><b>반복 고리</b></td><td>회전목마</td><td><span class="str s2">부분</span> 걸음은 거의 같은 주기를 되풀이함</td><td>실제 걸음은 한 걸음마다 조금씩 다르다. 완벽히 같은 반복은 오히려 기계처럼 보인다</td></tr>
+        <tr><td><b>리타기팅</b></td><td>남의 옷을 내 몸에 맞게 수선하기</td><td><span class="str s1">없음</span></td><td>옷 수선은 길이만 바꾸지만, 동작은 발이 땅에 닿는 자리까지 맞춰야 한다(섹션 6)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 E: 저자·레퍼런스 ═════════════ -->
+<section class="level common" id="refs">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">E</div>
+    <h2>저자 소개와 레퍼런스</h2>
+    <p class="sub">E-1 저자 소개 · E-2 학술 레퍼런스 · E-3 그림과 숫자의 출처</p>
+  </div>
+  <div class="panel" id="author">
+    <h3>E-1 저자 소개</h3>
+    <p><b>안상선</b> ((주)M-Robo 대표)</p>
+    <p>한국전기안전공사, 매일경제신문을 거쳐 현재 매일경제 사외벤처 (주)M-Robo를 창업해 대표로 재직하고 있다. (주)M-Robo는 언론사 사내 벤처로 시작한 미디어 벤처로, 국민일보에 로봇기자(스톡봇)을 서비스 했으며, 한국인터넷진흥원, 한국언론진흥재단, 한국방송통신전파진흥원 등에서 다수의 프로젝트를 진행했다. 이후 자체 A.I 뉴스 신문인 Money-Robo를 서비스 중이다. 대표 재직 중 아시아오픈 데이터 해커톤 우승, 데이터창업 분야 공로로 행정안전부 장관상을 2회 수상했으며, 인공지능 및 블록체인 분야에 대한 5개 특허 발명 및 등록자이다. 저서로는 “AI범죄와 자기방어”가 있으며, 핀테크분야, 통계학, 인공지능 분야에 대해서 한국기술교육대학교 온라인평생교육원 이러닝 콘텐츠 개발을 진행했다. 최종학위는 경제학 박사(동국대, 미시수리경제학)이다. 국민대학교, 호서대학교 등 여러 대학교에서 데이터 및 인공지능과 관련한 과목을 강의하고 있다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">자세한 프로필</a></p>
+  </div>
+  <div class="panel">
+    <h3>E-2 학술 레퍼런스</h3>
+    <ol class="reflist">
+      <li id="ref-openpose">[R1] Cao, Z., Simon, T., Wei, S.-E., &amp; Sheikh, Y. (2017). Realtime multi-person 2D pose estimation using part affinity fields. <i>CVPR 2017</i>, 7291–7299. <a href="https://arxiv.org/abs/1611.08050" target="_blank" rel="noopener">arXiv:1611.08050</a> — 섹션 2 (관절 색 관례)</li>
+      <li id="ref-disney">[R2] Thomas, F., &amp; Johnston, O. (1981). <i>Disney Animation: The Illusion of Life</i>. Abbeville Press. — 섹션 4 (키 포즈와 사이 그림)</li>
+      <li id="ref-catmull">[R3] Catmull, E., &amp; Rom, R. (1974). A class of local interpolating splines. In R. Barnhill &amp; R. Riesenfeld (Eds.), <i>Computer Aided Geometric Design</i> (pp. 317–326). Academic Press. — 섹션 4·5 (곡선 보간)</li>
+      <li id="ref-lasseter">[R4] Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. <i>ACM SIGGRAPH Computer Graphics</i>, 21(4), 35–44. — 섹션 4 (천천히 출발·천천히 멈춤)</li>
+      <li id="ref-bvh">[R5] Meredith, M., &amp; Maddock, S. (2001). <i>Motion capture file formats explained</i> (CS-01-11). Department of Computer Science, University of Sheffield. — 섹션 3·5 (BVH 형식)</li>
+      <li id="ref-gleicher">[R6] Gleicher, M. (1998). Retargetting motion to new characters. <i>Proceedings of SIGGRAPH 98</i>, 33–42. — 섹션 6 (리타기팅)</li>
+      <li id="ref-footskate">[R7] Kovar, L., Schreiner, J., &amp; Gleicher, M. (2002). Footskate cleanup for motion capture editing. <i>Proceedings of the ACM SIGGRAPH/Eurographics Symposium on Computer Animation</i>, 97–104. — 섹션 6 (발 미끄러짐)</li>
+      <li id="ref-flow">[R8] Google. Learn about Google Flow models &amp; supported features. Google Flow 도움말. <a href="https://support.google.com/flow/answer/16352836" target="_blank" rel="noopener">support.google.com/flow/answer/16352836</a> (2026-12-13 확인) — 섹션 7 (첫·끝 장면으로 영상 만들기, 4·6·8초)</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>E-3 그림과 숫자의 출처</h3>
+    <ul class="reflist">
+      <li>막대 인형 X1·X2·X3의 픽셀 그림은 페이지 안에서 코드로 그린다. 리본·베레모·고양이 귀는 연구실 캐릭터 X1·X2·X3의 특징을 옮긴 것이다</li>
+      <li>박사·하루·초파리 연구원·주판봇·시아·모아의 그림은 연구실 캐릭터 팩(저자 제작 픽셀아트)이다</li>
+      <li>뼈 길이, 키 포즈 각도는 설명을 위해 저자가 정한 값이다. 모든 숫자는 코드 1·2를 실행해 얻었다</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<!-- ═════════════ 공통 F: 교육자 TIP ═════════════ -->
+<section class="level common" id="teach">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">F</div>
+    <h2>교육자를 위한 TIP</h2>
+    <p class="sub">강사, 실무 OJT 담당자, 튜터를 위한 운영 안내다. 시간은 예상치이므로 수업에 맞춰 조정한다.</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb"><tbody>
+      <tr><th style="width:150px">대상</th><td>애니메이션·게임·영상 제작을 처음 배우는 대학생과 직장인. AI 영상 도구로 캐릭터 콘텐츠를 만들려는 기획자·마케터</td></tr>
+      <tr><th>선수 지식</th><td>좌표 평면, 삼각함수의 뜻(직각삼각형의 밑변·높이). 동작 AI 5-1의 관절 13점을 알면 좋다</td></tr>
+      <tr><th>학습 목표</th><td>① 뼈대의 부모·자식 관계와 정방향 운동학을 설명한다 ② 위치 섞기와 각도 섞기, 곧게와 부드럽게의 차이를 예로 든다 ③ 동작을 각도로 저장해야 다른 몸에 옮길 수 있는 이유와, 그래도 남는 발 미끄러짐을 설명한다</td></tr>
+      <tr><th>예상 시간</th><td>읽기 35~45분 · 위젯 시연 20분 · Colab 실습 25분 (코드 1 15분, 코드 2 10분)</td></tr>
+    </tbody></table>
+  </div>
+  <h3 class="th3">운영안 세 가지</h3>
+  <div class="map3">
+    <div><div class="ic">강의형 50분</div><h4>개념 중심</h4><p>도입 5분(섹션 1) → 섹션 2·3 뼈대와 각도 15분 → 섹션 4 사이 채우기 10분 → 섹션 5 라이브러리 10분 → 섹션 6 대결 예측·판정 7분 → 확인 문제 3분.</p></div>
+    <div><div class="ic">실무 OJT 90분</div><h4>제작 파이프라인 중심</h4><p>섹션 1·7로 시리즈 전체 흐름 15분 → 섹션 5에서 우리 캐릭터에 필요한 동작 목록 만들기 20분 → 코드 1에 동작 하나 추가 30분 → BVH를 Blender로 열어 보기 15분 → 섹션 6 토론 10분.</p></div>
+    <div><div class="ic">1:1 튜터링</div><h4>수준별 진도</h4><p>입문자는 섹션 2·4·5·6의 위젯만. 중급자는 코드 1의 fk 함수를 손으로 따라가게 한 뒤, CLIPS에 "앉기" 키 포즈 세 장을 직접 적어 보게 한다.</p></div>
+  </div>
+  <h3 class="th3">섹션별 운영 포인트</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>섹션</th><th>멈춰서 물어볼 질문</th><th>조작 팁</th></tr></thead>
+      <tbody>
+        <tr><td><b>2 뼈대</b></td><td>"셋의 관절 수는 같은데 무엇이 다른가?"</td><td>"같은 키로 맞춰 보기"로 비율만 비교한다</td></tr>
+        <tr><td><b>3 각도로 저장</b></td><td>"각도가 같으면 손 위치도 같을까?"</td><td>90°, 30°에 둔 채 팔 길이만 X1 → X3로 바꾼다</td></tr>
+        <tr><td><b>4 사이 채우기</b></td><td>"한가운데 프레임에서 팔이 왜 짧아졌나?"</td><td>② 위치 섞기를 고르고 그래프의 팔 길이 선을 가리킨다</td></tr>
+        <tr><td><b>5 라이브러리</b></td><td>"이 동작은 숫자 몇 개로 되어 있나?"</td><td>¼ 속도로 재생하며 표의 노란 숫자를 따라간다</td></tr>
+        <tr><td><b>6 대결</b></td><td>"각도로 저장했는데 왜 발이 미끄러지나?"</td><td>예측을 먼저 고르게 한 뒤 결과를 연다</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="th3">흔한 오해 Top 5</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>오해</th><th>바른 설명</th><th>보여 줄 장면</th></tr></thead>
+      <tbody>
+        <tr><td>관절 좌표를 다 저장하는 게 가장 정확하다</td><td>그 몸에만 정확하다. 다른 몸에 옮기면 뼈 길이가 어긋난다</td><td>섹션 6 (가)</td></tr>
+        <tr><td>각도만 같으면 어떤 몸이든 똑같이 움직인다</td><td>모양은 같지만 보폭이 달라 골반 이동을 다시 맞춰야 한다</td><td>섹션 5 AI 판단 코너, 섹션 6 (나)</td></tr>
+        <tr><td>사이 그림은 두 그림의 평균이다</td><td>위치를 평균하면 팔이 줄어든다. 관절은 각도로 섞어야 한다</td><td>섹션 4 ②</td></tr>
+        <tr><td>곧게 섞는 것이 가장 자연스럽다</td><td>실제 몸은 천천히 출발하고 천천히 멈춘다</td><td>섹션 4 ③과 ④의 그래프</td></tr>
+        <tr><td>AI 영상 도구가 있으면 동작 데이터는 필요 없다</td><td>여러 캐릭터가 같은 동작을 하게 하고, 결과를 채점하려면 기준이 되는 동작 표가 필요하다</td><td>섹션 7</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="th3">확인 문제 (해설은 눌러서 펼치기)</h3>
+  <div class="quiz">
+    <details><summary>Q1. X2의 어깨 θ₁ = 0°, 팔꿈치 θ₂ = 90°일 때 어깨 (0, 0)에서 손목의 좌표는? (X2 위팔 0.18, 아래팔 0.16)</summary><p>팔꿈치 = 0.18 × (sin 0°, −cos 0°) = (0, −0.18). ψ₂ = 90°이므로 손목 = (0, −0.18) + 0.16 × (1, 0) = (0.16, −0.18).</p></details>
+    <details><summary>Q2. 팔을 −45°에서 +45°로 휘두를 때, 위치 섞기의 한가운데 프레임에서 팔 길이는 몇 %가 되나?</summary><p>두 손끝의 중간점까지 거리는 L × cos(45°) ≈ 0.707L. 약 71%다. 휘두르는 각도가 클수록 더 많이 줄어든다(120°면 50%).</p></details>
+    <details><summary>Q3. 부드럽게 섞기 s(t) = 3t² − 2t³에서 t = 0.75일 때 s는?</summary><p>3 × 0.5625 − 2 × 0.421875 = 1.6875 − 0.84375 = 0.84375. 곧게(0.75)보다 앞서 있다. 끝에서는 천천히 도착하기 때문이다.</p></details>
+    <details><summary>Q4. 이 라이브러리의 한 프레임은 숫자 12개다. 48프레임짜리 춤을 몸 셋에 쓰려면 숫자가 몇 개 필요한가?</summary><p>48 × 12 = 576개면 된다. 각도 표는 몸 셋이 함께 쓰고, 뼈 길이만 몸마다 따로 있다. (골반 이동이 필요한 걷기·뛰기만 몸마다 한 줄씩 더 저장한다.)</p></details>
+    <details><summary>Q5. X1의 걷기 각도를 그대로 X3에 쓰고, 골반 이동도 X1의 것(1초 128cm)을 쓰면 어떤 일이 생기나? 어떻게 고치나?</summary><p>X3의 다리가 짧아 보폭이 작은데 몸은 X1만큼 앞으로 가므로, 땅에 닿은 발이 한 바퀴에 27.2cm 미끄러진다. 다리 길이 비율(0.783)만큼 골반 이동을 줄이거나, X3의 발에 맞춰 골반 이동을 다시 계산하면 된다.</p></details>
+  </div>
+  <h3 class="th3">Colab 과제</h3>
+  <div class="cols">
+    <div class="explain" style="margin:0"><h4>기본</h4><p style="margin:0">코드 1의 CLIPS에 "앉기"(서 있기 → 무릎 90° → 서 있기, 36프레임, 부드럽게)를 더한다. 실행해 X1·X2·X3의 BVH가 생겼는지 확인하고, 키 포즈 각도를 표로 정리한다.</p></div>
+    <div class="explain" style="margin:0"><h4>도전</h4><p style="margin:0">허벅지만 짧은 새 몸 X4(허벅지 0.18, 정강이 0.23)를 RIGS에 더하고, 코드 2의 대결을 X1 → X4로 다시 한다. 다리 길이 비율 하나로 골반 이동을 줄이는 방법이 여전히 통하는지 보고한다.</p></div>
+  </div>
+  <h3 class="th3">난이도 조절과 더 배우기</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb"><tbody>
+      <tr><th style="width:150px">입문자</th><td>섹션 3의 수식 상자는 "화살표를 이어 붙인다"만 이해해도 충분하다</td></tr>
+      <tr><th>심화</th><td>BVH 파일을 Blender(파일 → 가져오기 → Motion Capture)로 열어 뼈대 계층을 확인한다</td></tr>
+      <tr><th>다음 편</th><td>6-2 키 포즈를 픽셀 캐릭터로 — 이 편의 키 포즈를 X1→하루, X2→시아, X3→모아의 그림으로 바꾼다</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</section>
+
+<section class="outro" id="outro" aria-labelledby="outro-h">
+ <div class="ow">
+  <h2 id="outro-h">미션 6-1 완료!</h2>
+  <p class="muted">「6-1 동작 라이브러리」 편을 끝까지 읽었어요. 연구실 식구들이 한마디씩 정리해 드립니다.</p>
+  <div class="stage2">
+   <div class="stage"><canvas class="pix" id="cOutro" width="240" height="140" aria-label="X1, X2, X3가 함께 인사하는 픽셀 애니메이션"></canvas></div>
+   <div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>오늘 판정은 초파리 연구원 쪽이에요. 다만 숙제가 하나 남았죠.<ul style="margin:4px 0 0;padding-left:18px"><li>동작은 뼈대 + 각도의 숫자 표</li><li>사이는 각도로, 부드럽게 채운다</li><li>몸이 바뀌면 골반 이동을 다시 맞춘다</li></ul></div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>다음 편에서 X1이 저로 변신해요. 포즈는 그대로, 겉모습만!</div></div>
+    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="주판봇"><div class="bub"><span class="who">주판봇</span>좌표가 몸마다 다르다는 걸 깜빡했습니다… 다음엔 각도로 저장할게요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>발이 미끄러지는지는 끝까지 확인해야 해. 6-6에서 채점하자고.</div></div>
+   </div>
+  </div>
+  <nav class="nav" aria-label="편 이동"><a href="index.html">시리즈 처음 화면</a><span class="sp"></span><a href="../index.html">생성형 AI 시리즈 연구실</a></nav>
+ </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기)</div></footer>
+
+<script type="application/json" id="kg-raw">{{KG}}</script>
+<script type="application/json" id="refs-csl">{{CSL}}</script>
+<script type="application/json" id="motion-lib">{{LIB}}</script>
+<script type="text/plain" id="src-code1">
+{{CODE1}}</script>
+<script type="text/plain" id="src-code2">
+{{CODE2}}</script>
+<script>
+{{GLOSS}}
+{{APP}}
+</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>

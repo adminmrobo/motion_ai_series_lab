@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지</title>
+<meta name="description" content="막대 인형 X1·X2·X3의 동작 라이브러리에서 출발해, 16비트 픽셀 캐릭터 하루·시아·모아를 AI 영상 도구로 움직이는 원리와 방법을 여섯 편으로 따라간다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:title" content="애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-1.png">
+<meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+body{margin:0;background:#fff;color:#1d2030;font-family:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+main{max-width:940px;margin:0 auto;padding:42px clamp(14px,3vw,28px) 56px}
+.kicker{font-size:14px;font-weight:800;color:#0f766e}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.25;margin:6px 0 10px;letter-spacing:-.02em;word-break:keep-all}
+.lede{font-size:17px;color:#3a3e52;word-break:keep-all}
+.by{color:#5d6278;font-size:14px}
+.banner{width:100%;height:auto;display:block;border:1px solid #dfe2ec;border-radius:14px;margin:22px 0 8px;background:#f8f9fd}
+.cast{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 6px}
+.cast div{border:1px solid #dfe2ec;border-radius:12px;padding:10px;display:flex;gap:8px;align-items:center;font-size:14px}
+.cast img{width:46px;height:46px;border-radius:10px;background:#eef0f7}
+.cast b{display:block}
+@media (max-width:640px){.cast{grid-template-columns:1fr}}
+h2{font-size:21px;margin:30px 0 10px}
+ol.eps{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ol.eps li{border:1px solid #dfe2ec;border-radius:14px}
+ol.eps a,ol.eps .soon{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:14px 16px;color:inherit;text-decoration:none}
+ol.eps a:hover{background:#f6f7fb}
+.no{font-weight:900;color:#0f766e;font-size:18px}
+.t{font-weight:800;font-size:16.5px;word-break:keep-all}
+.d{color:#5d6278;font-size:14px;word-break:keep-all}
+.st{font-size:12.5px;font-weight:800;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.st.ok{background:#e2f3f1;color:#0f766e}.st.wait{background:#f2f3f8;color:#8a8fa3}
+ol.eps li.off{border-style:dashed} ol.eps li.off .no{color:#8a8fa3}
+.box{border-radius:14px;background:#f6f7fb;padding:14px 18px;margin-top:22px;font-size:15px}
+.box a{color:#1d64c8}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid #dfe2ec;color:#5d6278;font-size:14px}
+footer a{color:#1d64c8}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">생성형 AI 시리즈 연구실 · ai_series_02</div>
+  <h1>애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지</h1>
+  <p class="lede">겉모습 없는 막대 인형 X1·X2·X3의 동작을 숫자 표로 모으고, 그 동작을 16비트 픽셀 캐릭터 하루·시아·모아에게 입힌다. 첫 장면과 끝 장면을 AI 영상 도구에 넣어 움직임을 만들고, 만든 영상을 다시 막대 인형으로 되돌려 채점한다. 원칙은 하나, <b>포즈는 그대로, 겉모습만 바뀐다.</b></p>
+  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
+  <img class="banner" src="assets/img/og_6-1.png" width="1200" height="630" alt="흰 바탕에 검은 막대 인형 셋이 춤추는 픽셀 그림. 분홍 리본의 X1, 베레모와 초록 안경의 X2, 고양이 귀 후드의 X3">
+  <div class="cast">
+    <div><img src="assets/chars/x1_hint.webp" alt="X1"><span><b>X1 → 하루</b>분홍 리본 · 키 159cm</span></div>
+    <div><img src="assets/chars/x2_hint.webp" alt="X2"><span><b>X2 → 시아</b>베레모와 안경 · 키 175cm</span></div>
+    <div><img src="assets/chars/x3_hint.webp" alt="X3"><span><b>X3 → 모아</b>고양이 귀 후드 · 키 139cm</span></div>
+  </div>
+
+  <h2>편 목록</h2>
+  <ol class="eps">
+    <li><a href="6-1_motion_library.html"><span class="no">6-1</span><span><span class="t">동작 라이브러리 — 뼈대와 각도로 동작을 모은다</span><br><span class="d">관절 13점과 몸 셋, 정방향 운동학, 키 포즈와 사이 채우기, 동작 일곱 개, 위치 저장 대 각도 저장</span></span><span class="st ok">공개</span></a></li>
+    <li class="off"><div class="soon"><span class="no">6-2</span><span><span class="t">키 포즈를 픽셀 캐릭터로</span><br><span class="d">기준 그림, 같은 포즈를 셋에게 입히기, 변신 장면의 첫·끝 그림</span></span><span class="st wait">준비 중</span></div></li>
+    <li class="off"><div class="soon"><span class="no">6-3</span><span><span class="t">사이는 AI가 채운다</span><br><span class="d">첫 장면·끝 장면으로 영상 만들기, 계산으로 채우기와 생성으로 채우기</span></span><span class="st wait">준비 중</span></div></li>
+    <li class="off"><div class="soon"><span class="no">6-4</span><span><span class="t">캐릭터가 바뀌지 않게</span><br><span class="d">참고 그림과 프롬프트, 닮은꼴 구별</span></span><span class="st wait">준비 중</span></div></li>
+    <li class="off"><div class="soon"><span class="no">6-5</span><span><span class="t">길게, 여럿이</span><br><span class="d">영상 잇기와 셋이 한 화면에서 함께 움직이기</span></span><span class="st wait">준비 중</span></div></li>
+    <li class="off"><div class="soon"><span class="no">6-6</span><span><span class="t">다시 픽셀로, 그리고 검수</span><br><span class="d">영상을 막대 인형으로 되돌려 동작 일치율 재기, 팔레트·프레임 정리, 스프라이트 시트</span></span><span class="st wait">준비 중</span></div></li>
+  </ol>
+  <div class="box">
+    <b>먼저 보면 좋은 시리즈</b><br>
+    <a href="../ai_series_01/">ai_series_01 · AI는 동작을 어떻게 알아보고 만들까?</a> — 관절 13점 막대 인형, 좌표 평균 대 각도 평균, "춤춰"에서 춤 영상으로<br>
+    <a href="https://adminmrobo.github.io/ai_rendering/" target="_blank" rel="noopener">AI 렌더링 연구실</a> — 사이 프레임, 시간 누적, 어느 각도에서든 조수<br>
+    <b style="display:inline-block;margin-top:8px">내려받기</b> · <a href="library/motion_library.json" download>동작 라이브러리 JSON</a> · <a href="library/README.md">라이브러리 설명</a>
+  </div>
+  <footer>글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 · <a href="../index.html">생성형 AI 시리즈 연구실 처음 화면</a></footer>
+</main>
+</body>
+</html>
