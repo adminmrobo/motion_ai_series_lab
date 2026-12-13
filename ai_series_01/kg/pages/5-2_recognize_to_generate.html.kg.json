@@ -1,0 +1,351 @@
+{
+ "version": "1.0",
+ "page": "5-2_recognize_to_generate",
+ "nodes": [
+  {
+   "id": "lab:concept/vector-2d",
+   "type": "Concept",
+   "label": {
+    "ko": "화살표(벡터)",
+    "en": "Vector"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#series",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "geom",
+    "math"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "자리가 아닌 이동. 같은 자리끼리 더한다."
+   }
+  },
+  {
+   "id": "lab:concept/prompt",
+   "type": "Concept",
+   "label": {
+    "ko": "프롬프트",
+    "en": "prompt"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#prompt",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "AI에게 무엇을 만들지 알려 주는 글."
+   }
+  },
+  {
+   "id": "lab:concept/noise-temperature",
+   "type": "Concept",
+   "label": {
+    "ko": "흔들기(온도)",
+    "en": "Noise / temperature"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#flip",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "rl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것."
+   }
+  },
+  {
+   "id": "lab:concept/centroid",
+   "type": "Concept",
+   "label": {
+    "ko": "중심",
+    "en": "centroid"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#teach",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "ml"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "묶음에 든 데이터들의 평균 위치."
+   }
+  },
+  {
+   "id": "lab:concept/loss-function",
+   "type": "Concept",
+   "label": {
+    "ko": "손실 함수",
+    "en": "Loss function"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#insGen",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "stats",
+    "ai",
+    "dl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "예측이 정답과 얼마나 다른지 숫자 하나로 잰 것. 회귀는 평균 제곱 오차, 분류는 교차 엔트로피를 쓴다. 학습은 이 숫자를 줄이는 일이다."
+   }
+  },
+  {
+   "id": "lab:method/gan",
+   "type": "Method",
+   "label": {
+    "ko": "GAN",
+    "en": "Generative adversarial network"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#insFlip",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "crime",
+    "ai",
+    "genai"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "생성자와 판별자가 겨루며 학습하는 구조"
+   }
+  },
+  {
+   "id": "lab:concept/time-series",
+   "type": "Concept",
+   "label": {
+    "ko": "시계열",
+    "en": "time series"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#author",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "domain": [
+    "stats",
+    "biz",
+    "fin"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "시간 순서대로 쌓인 측정값."
+   }
+  },
+  {
+   "id": "lab:topic/vectors-geometry",
+   "type": "Topic",
+   "label": {
+    "ko": "벡터와 내적의 기하",
+    "en": "Vectors and the geometry of inner products"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "geom"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/prompting",
+   "type": "Topic",
+   "label": {
+    "ko": "프롬프팅",
+    "en": "Prompting"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/exploration",
+   "type": "Topic",
+   "label": {
+    "ko": "탐험과 활용",
+    "en": "Exploration–exploitation"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/clustering",
+   "type": "Topic",
+   "label": {
+    "ko": "군집화",
+    "en": "Clustering"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/loss-function",
+   "type": "Topic",
+   "label": {
+    "ko": "손실 함수",
+    "en": "Loss function"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/deepfake-crime",
+   "type": "Topic",
+   "label": {
+    "ko": "딥페이크 범죄",
+    "en": "Deepfake crime"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "crime"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/time-series",
+   "type": "Topic",
+   "label": {
+    "ko": "시계열 예측",
+    "en": "Time-series forecasting"
+   },
+   "page": "5-2_recognize_to_generate",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/vector-2d",
+   "p": "lab:broader",
+   "o": "lab:topic/vectors-geometry",
+   "anchor": "#series",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/prompt",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#prompt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/noise-temperature",
+   "p": "lab:broader",
+   "o": "lab:topic/exploration",
+   "anchor": "#flip",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#teach",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/loss-function",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#insGen",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/gan",
+   "p": "lab:broader",
+   "o": "lab:topic/deepfake-crime",
+   "anchor": "#insFlip",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/time-series",
+   "p": "lab:broader",
+   "o": "lab:topic/time-series",
+   "anchor": "#author",
+   "confidence": "medium"
+  }
+ ]
+}

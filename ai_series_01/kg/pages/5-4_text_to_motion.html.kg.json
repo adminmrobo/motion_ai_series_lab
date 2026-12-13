@@ -1,0 +1,543 @@
+{
+ "version": "1.0",
+ "page": "5-4_text_to_motion",
+ "nodes": [
+  {
+   "id": "lab:method/bag-of-words",
+   "type": "Method",
+   "label": {
+    "ko": "단어 주머니",
+    "en": "Bag of words"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#bag",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "data",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "순서를 버리고 낱말 개수만 센 숫자 줄"
+   }
+  },
+  {
+   "id": "lab:concept/contrastive",
+   "type": "Concept",
+   "label": {
+    "ko": "대조 학습",
+    "en": "Contrastive learning"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#insMatch",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24"
+  },
+  {
+   "id": "lab:concept/prompt",
+   "type": "Concept",
+   "label": {
+    "ko": "프롬프트",
+    "en": "prompt"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#prompt",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "AI에게 무엇을 만들지 알려 주는 글."
+   }
+  },
+  {
+   "id": "lab:concept/centroid",
+   "type": "Concept",
+   "label": {
+    "ko": "중심",
+    "en": "centroid"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#teach",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "ml"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "묶음에 든 데이터들의 평균 위치."
+   }
+  },
+  {
+   "id": "lab:concept/noise-temperature",
+   "type": "Concept",
+   "label": {
+    "ko": "흔들기(온도)",
+    "en": "Noise / temperature"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#t2m",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "dl",
+    "ai",
+    "rl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "가끔 일부러 아무 숫자로 바꿔 작은 웅덩이를 빠져나오는 것."
+   }
+  },
+  {
+   "id": "lab:concept/loss",
+   "type": "Concept",
+   "label": {
+    "ko": "손실",
+    "en": "loss"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#insMatch",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "dl",
+    "genai"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "그린 그림과 정답이 얼마나 다른지 나타내는 숫자. 이 페이지에서는 픽셀 차이의 제곱 평균."
+   }
+  },
+  {
+   "id": "lab:concept/softmax",
+   "type": "Concept",
+   "label": {
+    "ko": "소프트맥스",
+    "en": "Softmax"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#insMatch",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "data",
+    "ai",
+    "dl"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "점수 여러 개를 합이 1인 확률로"
+   }
+  },
+  {
+   "id": "lab:concept/latent-space",
+   "type": "Concept",
+   "label": {
+    "ko": "잠재공간",
+    "en": "Latent space"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#insT2M",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "art",
+    "genai",
+    "ai"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "그림 하나 = 지도 위 점 하나"
+   }
+  },
+  {
+   "id": "lab:term/transformer",
+   "type": "Concept",
+   "label": {
+    "ko": "트랜스포머",
+    "en": "Transformer"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#series",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "domain": [
+    "ai",
+    "dl",
+    "llm"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "어텐션으로 문장의 모든 단어를 한 번에 보고 관계를 계산하는 신경망 구조(8회차)."
+   }
+  },
+  {
+   "id": "lab:method/gpt",
+   "type": "Term",
+   "label": {
+    "ko": "GPT",
+    "en": "generative pre-trained transformer"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#insT2M",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "domain": [
+    "dl",
+    "ai",
+    "genai"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "생성형 사전훈련 트랜스포머. 디코더로 다음 단어를 차례로 예측."
+   }
+  },
+  {
+   "id": "lab:concept/time-series",
+   "type": "Concept",
+   "label": {
+    "ko": "시계열",
+    "en": "time series"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#author",
+   "level": 2,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "mentioned",
+   "domain": [
+    "stats",
+    "biz",
+    "fin"
+   ],
+   "match": [],
+   "auto": "autokg-2026-11-24",
+   "definition": {
+    "ko": "시간 순서대로 쌓인 측정값."
+   }
+  },
+  {
+   "id": "lab:topic/text-vectorization",
+   "type": "Topic",
+   "label": {
+    "ko": "텍스트 벡터화",
+    "en": "Text vectorization"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "data"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/contrastive",
+   "type": "Topic",
+   "label": {
+    "ko": "대조 학습",
+    "en": "Contrastive learning"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/prompting",
+   "type": "Topic",
+   "label": {
+    "ko": "프롬프팅",
+    "en": "Prompting"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/clustering",
+   "type": "Topic",
+   "label": {
+    "ko": "군집화",
+    "en": "Clustering"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/exploration",
+   "type": "Topic",
+   "label": {
+    "ko": "탐험과 활용",
+    "en": "Exploration–exploitation"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/loss-function",
+   "type": "Topic",
+   "label": {
+    "ko": "손실 함수",
+    "en": "Loss function"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/activation-function",
+   "type": "Topic",
+   "label": {
+    "ko": "활성화 함수",
+    "en": "Activation function"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/embedding-space",
+   "type": "Topic",
+   "label": {
+    "ko": "임베딩 공간",
+    "en": "Embedding space"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/transformer",
+   "type": "Topic",
+   "label": {
+    "ko": "트랜스포머",
+    "en": "Transformer"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/autoregressive-generation",
+   "type": "Topic",
+   "label": {
+    "ko": "자기회귀 생성",
+    "en": "Autoregressive generation"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 4,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  },
+  {
+   "id": "lab:topic/time-series",
+   "type": "Topic",
+   "label": {
+    "ko": "시계열 예측",
+    "en": "Time-series forecasting"
+   },
+   "page": "5-4_text_to_motion",
+   "anchor": "#kg",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "domain": [
+    "ai"
+   ],
+   "match": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:method/bag-of-words",
+   "p": "lab:broader",
+   "o": "lab:topic/text-vectorization",
+   "anchor": "#bag",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/contrastive",
+   "p": "lab:broader",
+   "o": "lab:topic/contrastive",
+   "anchor": "#insMatch",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/prompt",
+   "p": "lab:broader",
+   "o": "lab:topic/prompting",
+   "anchor": "#prompt",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/centroid",
+   "p": "lab:broader",
+   "o": "lab:topic/clustering",
+   "anchor": "#teach",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/noise-temperature",
+   "p": "lab:broader",
+   "o": "lab:topic/exploration",
+   "anchor": "#t2m",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/loss",
+   "p": "lab:broader",
+   "o": "lab:topic/loss-function",
+   "anchor": "#insMatch",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/softmax",
+   "p": "lab:broader",
+   "o": "lab:topic/activation-function",
+   "anchor": "#insMatch",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/latent-space",
+   "p": "lab:broader",
+   "o": "lab:topic/embedding-space",
+   "anchor": "#insT2M",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:term/transformer",
+   "p": "lab:broader",
+   "o": "lab:topic/transformer",
+   "anchor": "#series",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:method/gpt",
+   "p": "lab:broader",
+   "o": "lab:topic/autoregressive-generation",
+   "anchor": "#insT2M",
+   "confidence": "medium"
+  },
+  {
+   "s": "lab:concept/time-series",
+   "p": "lab:broader",
+   "o": "lab:topic/time-series",
+   "anchor": "#author",
+   "confidence": "medium"
+  }
+ ]
+}

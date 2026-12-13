@@ -1,0 +1,33 @@
+{
+ "title": "5-5 \"춤춰\"에서 춤 영상으로 — 프롬프트가 조수의 춤이 되기까지 | 동작 AI",
+ "number": "05",
+ "series": "AI는 동작을 어떻게 알아보고 만들까? — 긴급 미션 다섯 개",
+ "date": "2026-11-24",
+ "version": "1.1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "about": [
+  "lab:concept/prompt",
+  "lab:concept/centroid",
+  "lab:concept/multi-head",
+  "lab:concept/time-series",
+  "lab:concept/diffusion"
+ ],
+ "basedOn": [],
+ "educationalLevel": "입문~중급",
+ "license": "",
+ "url": "https://adminmrobo.github.io/https-adminmrobo.github.io-motion_ai_series_lab/ai_series_01/5-5_prompt_to_dance.html",
+ "registry": "KG_00_registry 0.3",
+ "seeAlso": "",
+ "suggestedCitation": "안상선 (2026). 5-5 \"춤춰\"에서 춤 영상으로 — 프롬프트가 조수의 춤이 되기까지 | 동작 AI. AI는 동작을 어떻게 알아보고 만들까? — 긴급 미션 다섯 개, v1.1."
+}
