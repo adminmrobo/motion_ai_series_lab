@@ -30,8 +30,9 @@ def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):
     p = fk(rig, f, view)
     sc = lambda q: (ox + (q[0] + x) * S, gy - q[1] * S)
     J = {n: sc(v) for n, v in p.items()}
-    tl, ta = max(3, round(S * 0.042)), max(3, round(S * 0.036))
-    hr = rig['head_r'] * S * 1.4
+    tl, ts = max(5, round(S * 0.085)), max(4, round(S * 0.066))      # 허벅지·정강이 두께
+    ta, tf = max(4, round(S * 0.058)), max(3, round(S * 0.048))      # 위팔·아래팔 두께
+    hr = rig['head_r'] * S * 1.9                                       # 스프라이트 머리 크기
     side = view == 'side'
     parts = 0
     nonlocal_parts = [0]                      # 신발 조각 수 (안쪽 함수에서 센다)
@@ -46,27 +47,30 @@ def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):
         a = ('어깨', '팔꿈치', '손목') if kind == 'arm' else ('엉덩이', '무릎', '발목')
         col = st['sleeve'] if kind == 'arm' else st['leg']
         if far: col = tuple(int(c * 0.78) for c in col)
-        seg(J[nm + a[0]], J[nm + a[1]], ta if kind == 'arm' else tl, col)
-        seg(J[nm + a[1]], J[nm + a[2]], ta if kind == 'arm' else tl, col)
+        w1, w2 = (ta, tf) if kind == 'arm' else (tl, ts)
+        seg(J[nm + a[0]], J[nm + a[1]], w1, col)
+        seg(J[nm + a[1]], J[nm + a[2]], w2, col)
+        m = J[nm + a[1]]; r = w2 / 2                                    # 관절 덮개 (이음매를 둥글게)
+        dr.ellipse([m[0] - r, m[1] - r, m[0] + r, m[1] + r], fill=col)
         e = J[nm + a[2]]
-        if kind == 'arm': disc(e, max(1.5, ta * 0.55), st['skin'])
+        if kind == 'arm': disc(e, max(2, tf * 0.62), st['skin'])
         else:
-            w = max(3, S * 0.05) if side else tl + 2
-            dr.rectangle([e[0] - (0 if side else w / 2), e[1], e[0] + (w if side else w / 2), e[1] + 2], fill=st['shoe'], outline=OL)
+            w = max(5, S * 0.1) if side else ts + 3; h = max(3, round(S * 0.035))
+            dr.rectangle([e[0] - (2 if side else w / 2), e[1] - h + 2, e[0] + (w - 2 if side else w / 2), e[1] + 2], fill=st['shoe'], outline=OL)
             nonlocal_parts[0] += 1
     H, N, P = J['머리'], J['목'], J['골반']
     # 뒷머리
-    L = hr * st['hair_len'] * 2; cx = H[0] - (hr * 0.45 if side else 0)
+    L = hr * st['hair_len'] * 1.55; cx = H[0] - (hr * 0.45 if side else 0)
     dr.polygon([(cx - hr, H[1]), (cx + hr * (0.6 if side else 1), H[1]), (cx + hr * (0.2 if side else 1.08), H[1] + L), (cx - hr * 1.08, H[1] + L)],
                fill=tuple(int(c * 0.85) for c in st['hair']), outline=OL); parts += 1
     if side: limb('왼', 'arm', True); limb('왼', 'leg', True); limb('오른', 'leg')
     else: limb('오른', 'leg'); limb('왼', 'leg')
     k = 1 if view == 'front' else 0.2
     if 'skirt' in st:
-        w0 = max(rig['hip'] * k * S + tl, S * 0.07); w1 = w0 * 1.75; Ls = rig['thigh'] * S * st['skirt_len']
+        w0 = max(rig['hip'] * k * S + tl * 0.8, S * 0.09); w1 = w0 * 1.7; Ls = rig['thigh'] * S * st['skirt_len']
         dr.polygon([(P[0] - w0, P[1]), (P[0] + w0, P[1]), (P[0] + w1, P[1] + Ls), (P[0] - w1, P[1] + Ls)], fill=st['skirt'], outline=OL); parts += 1
         dr.polygon([(P[0] - w0 * .55, P[1] + 1), (P[0] + w0 * .55, P[1] + 1), (P[0] + w1 * .55, P[1] + Ls - 1), (P[0] - w1 * .55, P[1] + Ls - 1)], fill=st['apron'], outline=OL); parts += 1
-    wt = max(rig['shoulder'] * k * S * 1.05, S * 0.05); wb = max(rig['hip'] * k * S * 1.25, S * 0.045)
+    wt = max(rig['shoulder'] * k * S * 1.15, S * 0.075); wb = max(rig['hip'] * k * S * 1.35, S * 0.07)
     if 'coat' in st:
         cl = rig['thigh'] * S * 0.45
         dr.polygon([(N[0] - wt - 1, N[1]), (N[0] + wt + 1, N[1]), (P[0] + wb + 3, P[1] + cl), (P[0] - wb - 3, P[1] + cl)], fill=st['coat'], outline=OL); parts += 1
@@ -82,7 +86,8 @@ def draw_char(dr, ck, f, view, ox, gy, S, x=0.0):
     else: limb('오른', 'arm'); limb('왼', 'arm')
     seg(N, (N[0] + (H[0] - N[0]) * .35, N[1] + (H[1] - N[1]) * .35), ta, st['skin'])
     disc(H, hr, st['skin'])
-    dr.pieslice([H[0] - hr - 1, H[1] - hr * 1.12 - 1, H[0] + hr + 1, H[1] + hr * .88 + 1], 180, 360, fill=st['hair'], outline=OL); parts += 1
+    box = [H[0] - hr - 1, H[1] - hr * 1.12 - 1, H[0] + hr + 1, H[1] + hr * .88 + 1]
+    dr.pieslice(box, 180, 360, fill=st['hair']); dr.arc(box, 180, 360, fill=OL); parts += 1   # 앞머리 (외곽선은 둥근 쪽만)
     for ex in ([H[0] + hr * .5] if side else [H[0] - hr * .42, H[0] + hr * .42]):
         dr.rectangle([ex - 1, H[1] + hr * .12 - 1, ex, H[1] + hr * .12 + 1], fill=st['eye'])
     if st.get('buns'):
