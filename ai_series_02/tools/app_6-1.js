@@ -405,5 +405,9 @@ var GL={
   var rows=Object.keys(GL).map(function(k){var g=GL[k],m=g[0].match(/^(.*?)\s*\((.*)\)\s*$/);
     return '<tr><td><b>'+(m?m[1]:g[0])+'</b></td><td>'+(m?m[2]:'')+'</td><td>'+g[2]+'</td><td><a href="#'+g[3]+'">'+SEC[g[3]]+'</a></td></tr>'});
   document.getElementById('termTable').innerHTML='<thead><tr><th>용어</th><th>영어</th><th>뜻</th><th>처음 나온 곳</th></tr></thead><tbody>'+rows.join('')+'</tbody>'})();
+(function(){var b=document.getElementById('heroLive'),st=document.getElementById('heroStage');if(!b||!st)return;
+  if(!st.querySelector('img.cover')){b.remove();return}
+  b.addEventListener('click',function(){var on=st.classList.toggle('live');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'표지 보기':'움직여 보기'});
+  var hb=document.getElementById('heroBones');if(hb)hb.addEventListener('click',function(){if(!st.classList.contains('live')){st.classList.add('live');b.setAttribute('aria-pressed','true');b.textContent='표지 보기'}});})();
 APP.init();
 Gloss(GL,{scope:'section.level, header.hero',skip:['codepanel','prompts','series','str','reflist','prereq','quiz','common','formula','readout','datarow','cast','tagline','sys','dl','film','eq'],noAuto:[]});

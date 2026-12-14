@@ -14,29 +14,29 @@ M = [  # 번호, 태그, 별, 색, 제목, 부제, 지령, 장비, 파일(없으
  ('6-1', '창고', 1, '#5ee39c', '동작 창고', 'X1·X2·X3의 동작을 숫자로 모은다',
   '셋에게 같은 춤을 추게 하려면 동작부터 모아야 한다. 걷기·뛰기·점프·춤… 일곱 동작을 각도 숫자로 창고에 넣고, 위치가 아니라 각도로 적어야 하는 이유를 밝혀라.',
   '뼈대 13점 · 정방향 운동학 · 키 포즈와 사이 채우기 · 반복 고리 · 위치 저장 대 각도 저장', '6-1_motion_library.html',
-  '필름 띠가 꽂힌 선반 앞에서 막대 인형 X1·X2·X3가 걷기와 점프 자세를 잡고 있다'),
+  '필름 릴이 쌓인 동작 창고 앞에서 검은 실루엣의 X1이 걷고, X2가 뛰어오르고, X3가 손을 흔든다. 연구실 로봇이 필름 수레를 민다'),
  ('6-2', '변신', 2, '#82b8ff', '변신 준비', '같은 숫자에 픽셀 캐릭터를 입힌다',
   'X1은 하루로, X2는 시아로, X3는 모아로. 포즈는 그대로 두고 겉모습만 바꿀 첫 장면과 끝 장면을 만들어라.',
   '조각 붙이기 · 캐릭터 시트 · 포즈 맵 · 몸마다 다른 포즈 맵 · 첫·끝 장면 점검', '6-2_pixel_characters.html',
-  '작화대 위에서 손을 흔드는 막대 인형 X1과 같은 자세의 하루가 나란히 있다'),
+  '작화대 위에 막대 인형 X1과 하루가 손을 흔들고(흔드는 손은 좌우가 반대), 그 사이에 하루의 그림 조각이 놓여 있다'),
  ('6-3', '생성', 3, '#f1b646', '사이를 채워라', 'AI 영상 도구가 두 장면 사이를 그린다',
   '첫 장면과 끝 장면만 주고 4초를 AI에게 맡겨라. 계산으로 채운 사이와 생성으로 채운 사이는 무엇이 다른가.',
   'Frames to Video · 반복·섞기·보간 대 생성 · 사이 프레임 비교 · 손발 오류 찾기', None,
-  '모니터 속 두 장면 사이로 빛나는 사이 프레임들이 채워지고 있다'),
+  '모니터의 여섯 장면이 X1의 검은 실루엣에서 하루로 차츰 바뀌고, 초파리 연구원과 하루가 지켜본다'),
  ('6-4', '일관성', 4, '#d672d6', '얼굴을 지켜라', '프레임마다 하루가 하루로 남게',
   '영상 중간에 하루의 앞머리 남색 줄이 사라졌다. 참고 그림과 프롬프트로 캐릭터를 지키고, 닮은꼴을 가려내라.',
   '참고 그림(Ingredients) · 캐릭터 시트 · 닮은꼴 구별 · 프롬프트와 그림의 일치', None,
-  '벽에 붙은 캐릭터 시트 앞에서 초파리 연구원이 돋보기로 화면 속 하루 셋을 비교한다'),
+  '하루·시아·모아의 캐릭터 시트가 붙은 벽 옆 화면에 하루 얼굴 셋이 떠 있고, 초파리 연구원이 돋보기로 비교한다. 세 얼굴은 거의 같아 보인다'),
  ('6-5', '합성', 4, '#4fd1e0', '셋이 함께', '영상을 잇고 한 화면에 모은다',
   '4초짜리 영상 여러 개를 이어 30초 오프닝으로, 그리고 셋을 한 화면에. 이음매에서 동작이 튀지 않게 하라.',
   'Extend(마지막 24프레임으로 잇기) · 반복 고리 · 여럿이 한 화면 · 이음매 점검', None,
-  '긴 타임라인 위에서 하루·시아·모아가 함께 춤추고, 클립 이음매가 빛난다'),
+  '빛나는 클립 블록이 이어진 타임라인 위에서 하루·시아·모아가 같은 동작으로 춤춘다'),
  ('6-6', '최종 미션', 5, '#f0604d', '최종 검수', '영상을 다시 막대 인형으로 되돌려 채점한다',
   '완성된 오프닝을 막대 인형으로 되돌려 창고의 숫자와 견줘라. 5-5의 동작 일치율로 셋의 춤을 채점하고, 16비트 스프라이트로 정리하라.',
   '포즈 추정 · 동작 일치율 · 최근접 축소와 팔레트 · 스프라이트 시트', None,
-  '춤추는 세 캐릭터 위에 막대 인형 뼈대가 겹쳐지고, 박사가 판정을 내린다'),
+  '화면 속 춤추는 하루·시아·모아 위에 빛나는 뼈대가 겹쳐지고, 박사가 엄지를 들고 연구실 로봇이 스프라이트 시트를 들고 있다'),
 ]
-FALLBACK = {'6-1': 'assets/img/og_6-1.png', '6-2': 'assets/img/og_6-2.png'}
+FALLBACK = {'6-1': 'assets/img/og_6-1.jpg', '6-2': 'assets/img/og_6-2.jpg'}
 
 def card(n, tag, star, col, title, sub, brief, tools, href, alt):
     fb = FALLBACK.get(n)
@@ -66,7 +66,7 @@ body = f'''<body>
   <div class="series"><span class="tag">긴급</span><span>AI로 애니메이션을 어떻게 만들까?</span><span>· 미션 6-1 ~ 6-6</span></div>
   <figure class="scene pbox">
     <img src="assets/img/cover_series.webp" alt="연구실 작화대 모니터 위에서 막대 인형 X1·X2·X3가 빛을 받으며 하루·시아·모아로 바뀌고 있다" width="1100" height="880" onerror="this.closest('.scene').classList.add('wait')">
-    <img class="fallback" src="assets/img/og_6-2.png" alt="하루·시아·모아가 나란히 춤추는 픽셀 그림 (표지 그림 준비 중)" width="1200" height="630">
+    <img class="fallback" src="assets/img/og_6-2.jpg" alt="하루·시아·모아가 나란히 춤추는 픽셀 그림 (표지 그림 준비 중)" width="1200" height="630">
     <span class="stamp">MISSION RECEIVED</span><span class="clock">AM 09:00 · HQ-PR</span>
   </figure>
   <h1>오전 아홉 시, 본부에서 두 번째 지령이 왔다<br><span class="q">"막대 인형을 하루·시아·모아로, 그리고 움직이는 영상으로"</span></h1>
@@ -140,7 +140,7 @@ html = f'''<!DOCTYPE html>
 <meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-2.png">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_series.jpg">
 <meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

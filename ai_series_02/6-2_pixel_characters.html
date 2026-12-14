@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지">
 <meta property="og:description" content="애니메이션 생성 시리즈 2편. 같은 각도 숫자로 하루·시아·모아를 움직이고, 변신 영상의 첫 장면·끝 장면을 만든다.">
-<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-2.png">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-2.jpg">
 <meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-2_pixel_characters.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="6-2 키 포즈를 픽셀 캐릭터로 — X1이 하루가 되기까지 | 애니메이션 생성">
@@ -346,6 +346,7 @@ textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
 .stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
 .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
 .kicker .st{color:var(--amber)}
+.stage.live img.cover{display:none}
 #tip{background:#0d0e16;border:1px solid var(--rule2)}
 </style>
 </head>
@@ -368,10 +369,10 @@ textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
         <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
       </div>
       <figure style="margin:0"><div class="stage" id="heroStage">
-        <img class="cover" src="assets/img/card_6-2.webp" alt="" onerror="this.remove()"><span class="stamp">MISSION 6-2</span><span class="clock">PM 13:00 · STUDIO-2</span>
+        <img class="cover" src="assets/img/card_6-2.webp" alt="빛나는 작화대 위에 막대 인형 X1과 하루가 손을 흔들고(흔드는 손은 좌우가 반대), 그 사이에 하루의 머리·옷·팔다리 조각이 놓여 있다. 박사가 하루를 가리킨다" onerror="this.remove()"><span class="stamp">MISSION 6-2</span><span class="clock">PM 13:00 · STUDIO-2</span>
         <canvas class="pix" id="cHero" width="320" height="156" aria-label="하루, 시아, 모아가 나란히 춤추는 픽셀 애니메이션"></canvas>
         <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
-      </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>6-1의 "춤" 숫자 그대로. 그림 조각만 붙였다</span><button class="bt" id="heroBones" aria-pressed="false">뼈대 겹쳐 보기</button></figcaption></figure>
+      </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>미션 표지 · "움직여 보기"를 누르면 6-1의 "춤" 숫자에 그림 조각만 붙여 셋이 춤춘다</span><span class="group"><button class="bt" id="heroLive" aria-pressed="false">움직여 보기</button><button class="bt" id="heroBones" aria-pressed="false">뼈대 겹쳐 보기</button></span></figcaption></figure>
     </div>
     <section class="kpis" style="--n:6" aria-label="이 페이지의 숫자 요약">
       <div class="kpi t"><b>12</b><span>프레임마다 바뀌는 숫자 (6-1과 같음)</span></div>
@@ -1566,6 +1567,10 @@ var GL={
   var rows=Object.keys(GL).map(function(k){var g=GL[k],m=g[0].match(/^(.*?)\s*\((.*)\)\s*$/);
     return '<tr><td><b>'+(m?m[1]:g[0])+'</b></td><td>'+(m?m[2]:'')+'</td><td>'+g[2]+'</td><td><a href="#'+g[3]+'">'+SEC[g[3]]+'</a></td></tr>'});
   document.getElementById('termTable').innerHTML='<thead><tr><th>용어</th><th>영어</th><th>뜻</th><th>처음 나온 곳</th></tr></thead><tbody>'+rows.join('')+'</tbody>'})();
+(function(){var b=document.getElementById('heroLive'),st=document.getElementById('heroStage');if(!b||!st)return;
+  if(!st.querySelector('img.cover')){b.remove();return}
+  b.addEventListener('click',function(){var on=st.classList.toggle('live');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'표지 보기':'움직여 보기'});
+  var hb=document.getElementById('heroBones');if(hb)hb.addEventListener('click',function(){if(!st.classList.contains('live')){st.classList.add('live');b.setAttribute('aria-pressed','true');b.textContent='표지 보기'}});})();
 APP.init();
 Gloss(GL,{scope:'section.level, header.hero',skip:['codepanel','prompts','series','str','reflist','prereq','quiz','common','formula','readout','datarow','cast','tagline','sys','dl','film','eq','pal'],noAuto:[]});
 

@@ -70,5 +70,6 @@ textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
 .stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
 .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
 .kicker .st{color:var(--amber)}
+.stage.live img.cover{display:none}
 #tip{background:#0d0e16;border:1px solid var(--rule2)}
 </style>

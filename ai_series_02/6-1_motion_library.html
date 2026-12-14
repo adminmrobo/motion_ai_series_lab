@@ -10,7 +10,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다">
 <meta property="og:description" content="애니메이션 생성 시리즈 1편. 막대 인형 셋의 뼈대와 동작 일곱 개를 숫자 표로 모으고, 다음 편에서 하루·시아·모아로 변신시킨다.">
-<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-1.png">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-1.jpg">
 <meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-1_motion_library.html">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="citation_title" content="6-1 X1·X2·X3의 동작 라이브러리 — 뼈대와 각도로 동작을 모은다 | 애니메이션 생성">
@@ -337,6 +337,7 @@ textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
 .stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
 .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
 .kicker .st{color:var(--amber)}
+.stage.live img.cover{display:none}
 #tip{background:#0d0e16;border:1px solid var(--rule2)}
 </style>
 </head>
@@ -359,10 +360,10 @@ textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
         <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
       </div>
       <figure style="margin:0"><div class="stage" id="heroStage">
-        <img class="cover" src="assets/img/card_6-1.webp" alt="" onerror="this.remove()"><span class="stamp">MISSION 6-1</span><span class="clock">AM 09:20 · STUDIO-1</span>
+        <img class="cover" src="assets/img/card_6-1.webp" alt="필름 릴이 쌓인 동작 창고 앞에서 검은 실루엣의 X1이 걷고, X2가 뛰어오르고, X3가 손을 흔든다. 연구실 로봇이 필름 수레를 민다" onerror="this.remove()"><span class="stamp">MISSION 6-1</span><span class="clock">AM 09:20 · STUDIO-1</span>
         <canvas class="pix" id="cHero" width="320" height="150" aria-label="검은 막대 인형 셋이 나란히 춤추는 픽셀 애니메이션. 왼쪽부터 분홍 리본의 X1, 베레모와 초록 안경의 X2, 고양이 귀 후드의 X3"></canvas>
         <canvas class="ov" id="oHero" aria-hidden="true"></canvas>
-      </div><figcaption class="note" style="margin-top:6px">같은 숫자 표 하나로 셋이 함께 춤춘다 (라이브러리의 "춤")</figcaption></figure>
+      </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>미션 표지 · "움직여 보기"를 누르면 같은 숫자 표 하나로 셋이 함께 춤춘다</span><button class="bt" id="heroLive" aria-pressed="false">움직여 보기</button></figcaption></figure>
     </div>
     <section class="kpis" style="--n:6" aria-label="이 페이지의 숫자 요약">
       <div class="kpi t"><b>13</b><span>관절 수 (동작 AI 5-1과 같은 체계)</span></div>
@@ -1767,6 +1768,10 @@ var GL={
   var rows=Object.keys(GL).map(function(k){var g=GL[k],m=g[0].match(/^(.*?)\s*\((.*)\)\s*$/);
     return '<tr><td><b>'+(m?m[1]:g[0])+'</b></td><td>'+(m?m[2]:'')+'</td><td>'+g[2]+'</td><td><a href="#'+g[3]+'">'+SEC[g[3]]+'</a></td></tr>'});
   document.getElementById('termTable').innerHTML='<thead><tr><th>용어</th><th>영어</th><th>뜻</th><th>처음 나온 곳</th></tr></thead><tbody>'+rows.join('')+'</tbody>'})();
+(function(){var b=document.getElementById('heroLive'),st=document.getElementById('heroStage');if(!b||!st)return;
+  if(!st.querySelector('img.cover')){b.remove();return}
+  b.addEventListener('click',function(){var on=st.classList.toggle('live');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'표지 보기':'움직여 보기'});
+  var hb=document.getElementById('heroBones');if(hb)hb.addEventListener('click',function(){if(!st.classList.contains('live')){st.classList.add('live');b.setAttribute('aria-pressed','true');b.textContent='표지 보기'}});})();
 APP.init();
 Gloss(GL,{scope:'section.level, header.hero',skip:['codepanel','prompts','series','str','reflist','prereq','quiz','common','formula','readout','datarow','cast','tagline','sys','dl','film','eq'],noAuto:[]});
 

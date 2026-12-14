@@ -76,15 +76,4 @@ out = out.replace('</head>', open(os.path.join(HERE, 'theme_mission.css'), encod
 open(os.path.join(ROOT, PAGE + '.html'), 'w', encoding='utf-8').write(out)
 print('page', len(out) // 1024, 'KB')
 
-# og 그림: 코드 2의 그리기로 하루·시아·모아
-sys.path.insert(0, tmp)
-from PIL import Image, ImageDraw
-import cutout as cu
-W, H = 300, 158
-im = Image.new('RGB', (W, H), (255, 255, 255)); dr = ImageDraw.Draw(im)
-dr.rectangle([0, 146, W, 146], fill=(201, 206, 222))
-for ck, ox, clip, fi in (('haru', 70, 'wave', 0), ('sia', 150, 'dance', 0), ('moa', 230, 'dance', 12)):
-    cu.draw_char(dr, ck, cu.frame(clip, fi), cu.CLIPS[clip]['view'], ox, 146, 100)
-im.resize((W * 4, H * 4), Image.NEAREST).crop((0, 1, 1200, 631)).save(os.path.join(ROOT, 'assets', 'img', 'og_6-2.png'))
-print('og saved')
 shutil.rmtree(tmp)
