@@ -1231,7 +1231,7 @@ function P(ctx){
    ghost(한 색으로만), joints(관절 점), look(장식에 쓸 몸: 대결 (가)용) */
 function drawFig(px,rigKey,f,view,opt){
   var rig=RIGS[opt.body||rigKey], look=opt.look||rigKey, lookRig=RIGS[look], S=opt.S;
-  var r=fk(rig,f,view,opt.x||0), cam=opt.cam||0;
+  var r=opt.pre||fk(rig,f,view,opt.x||0), cam=opt.cam||0;
   function sc(p){return [opt.ox+(p[0]-cam)*S,opt.gy-p[1]*S]}
   var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P);
   var t=Math.max(2,Math.round(S*0.022)), ink=opt.ghost||INK, far=opt.ghost||(view==='side'?FAR:INK);
@@ -1309,7 +1309,7 @@ function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null
 /* 캐릭터 그리기. opt: ox,gy,S,x,cam, bones(뼈대 겹쳐 보기), parts(조각 색칠), gaps(관절 틈), body(뼈 길이에 쓸 몸: 대결용) */
 var PARTCOL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#748ffc','#da77f2','#f783ac','#a9e34b','#3bc9db','#9775fa','#ff8787','#63e6be','#e599f7','#ffc078','#74c0fc'];
 function drawChar(px,ck,f,view,opt){var st=CHAR[ck],look=RIGS[st.rig],rig=RIGS[opt.body||st.rig],S=opt.S,back=view==='back',v=back?'front':view;
-  var r=fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
+  var r=opt.pre||fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
   function sc(p){return [opt.ox+mir*(p[0]-cam)*S,opt.gy-p[1]*S]}
   var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P),H=J['머리'],side=view==='side';
   var k=v==='front'?1:0.2,spine=f.rot+f.lean,ss=[Math.cos(rad(spine)),-Math.sin(rad(spine))],sp=[Math.cos(rad(f.rot)),-Math.sin(rad(f.rot))],down=[Math.sin(rad(f.rot)),Math.cos(rad(f.rot))];
@@ -1515,7 +1515,7 @@ function init(){avatars();hero();sheet();cutout();posemap();duel();morph();outro
 return {init:init,drawChar:drawChar,propGap:propGap,poseGap:poseGap};
 })();
 /* ══ 시리즈 목록 ══ */
-var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{n:'6-3',t:'사이를 채워라'},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{f:'6-3_inbetween.html',n:'6-3',t:'사이를 채워라',ready:1},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
 (function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
   el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
     if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';

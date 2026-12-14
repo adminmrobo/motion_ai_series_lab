@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6-3 사이를 채워라 — 첫 장면과 끝 장면 사이, 계산과 AI는 무엇을 그리나 | 애니메이션 생성</title>
+<meta name="description" content="첫 장면과 끝 장면만 주고 사이를 채운다. 반복·섞기·위치 보간·각도 보간을 동작 라이브러리의 정답 프레임과 비교하고, 가운데 키 포즈의 힘을 확인한다. AI 영상 도구가 만든 영상은 페이지의 점검기로 프레임마다 채점한다.">
+<meta name="author" content="안상선">
+<meta name="ahnboat:skill" content="ai-lab-explainer-plain 1.6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="6-3 사이를 채워라 — 첫 장면과 끝 장면 사이, 계산과 AI는 무엇을 그리나">
+<meta property="og:description" content="애니메이션 생성 미션 6-3. 사이 채우기 네 가지를 정답과 비교하고, 내 AI 영상을 프레임마다 점검한다.">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/assets/img/og_6-3.jpg">
+<meta property="og:url" content="https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="6-3 사이를 채워라 | 애니메이션 생성"><meta name="citation_author" content="안상선">
+<meta name="dc.title" content="6-3 사이를 채워라 | 애니메이션 생성"><meta name="dc.date" content="2026-12-14"><meta name="dc.language" content="ko"><meta name="dc.type" content="InteractiveResource">
+<meta name="dcterms.isPartOf" content="애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지">
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
+<style>
+:root{
+  --bg:#ffffff; --paper:#ffffff; --wash:#f6f7fb; --wash2:#eef0f7; --rule:#dfe2ec; --rule2:#c9cede;
+  --text:#1d2030; --muted:#5d6278; --faint:#8a8fa3;
+  --teal:#0f766e; --teal-soft:#e2f3f1; --amber:#b7791f; --amber-soft:#fdf3e1; --red:#c2410c; --red-soft:#fdebe3;
+  --blue:#1d64c8; --blue-soft:#e6efff; --pink:#c0367a; --pink-soft:#fbe7f1; --violet:#6d4fc4; --violet-soft:#efeafe;
+  --warm:#ff6a3d; --cool:#22a7e0; --mid:#e0a800;
+  --font:"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --mono:"JetBrains Mono","D2Coding",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.02em;word-break:keep-all}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2}
+h2{font-size:clamp(23px,3vw,32px);line-height:1.35}
+h3{font-size:19px;line-height:1.5}
+h4{font-size:16px}
+p{margin:0 0 12px;word-break:keep-all;overflow-wrap:break-word}
+a{color:var(--blue)}
+b,strong{font-weight:750}
+.muted{color:var(--muted)} .small{font-size:14px} .num{font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+/* 상단 내비 */
+nav.top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+nav.top .wrap{display:flex;gap:2px;align-items:center;overflow-x:auto;height:56px;scrollbar-width:thin}
+nav.top a{white-space:nowrap;color:var(--muted);text-decoration:none;font-size:14.5px;padding:6px 10px;border-radius:7px}
+nav.top a:hover{background:var(--wash);color:var(--text)}
+nav.top .brand{font-weight:800;color:var(--text);margin-right:8px}
+/* 히어로 */
+.hero{padding:34px 0 26px;border-bottom:1px solid var(--rule)}
+.series{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;font-size:13.5px}
+.series .lab{font-weight:800;color:var(--teal);margin-right:4px;align-self:center}
+.series a,.series span.off{padding:3px 10px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;color:var(--muted)}
+.series a.cur{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.series span.off{color:var(--faint);border-style:dashed}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:center}
+.kicker{font-size:14px;font-weight:800;color:var(--teal);letter-spacing:.02em;margin-bottom:8px}
+.lede{font-size:17.5px;color:#33374a;margin-top:14px}
+.byline{font-size:14px;color:var(--muted)}
+.stage{position:relative;border:1px solid var(--rule);border-radius:14px;background:linear-gradient(#fbfcff,#f2f4fa);overflow:hidden}
+.stage canvas.pix{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.stage canvas.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage .cap{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--muted);background:rgba(255,255,255,.85);padding:1px 8px;border-radius:6px}
+.kpis{display:grid;grid-template-columns:repeat(var(--n,6),minmax(0,1fr));gap:10px;margin:22px 0 0}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:12px 12px 10px;background:var(--paper)}
+.kpi b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.kpi.t b{color:var(--teal)} .kpi.a b{color:var(--amber)} .kpi.r b{color:var(--red)} .kpi.b b{color:var(--blue)} .kpi.p b{color:var(--pink)}
+.prereq{margin-top:18px;border-left:4px solid var(--teal);background:var(--teal-soft);padding:10px 14px;border-radius:0 10px 10px 0;font-size:14.5px;display:flex;flex-direction:column;gap:3px}
+/* 3줄 상자 */
+.three{border:2px solid var(--teal);border-radius:16px;padding:20px 22px;margin:30px 0 0;background:#fff}
+.three h2{font-size:20px;margin-bottom:10px}
+.three ol{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+.three li{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.three li b{color:var(--teal)}
+.three .nocode{margin-top:12px;font-size:14px;color:var(--muted)}
+.three details{margin-top:8px;font-size:14px}
+.three summary{cursor:pointer;color:var(--blue)}
+/* 등장인물 */
+.cast{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.cast .c{border:1px solid var(--rule);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;background:#fff}
+.cast .c img,.cast .c canvas{width:52px;height:52px;flex:none;border-radius:10px;background:var(--wash)}
+.cast .c b{display:block;font-size:14.5px} .cast .c span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block}
+/* 단계 */
+section.level{padding:64px 0 8px}
+@media (min-width:860px){section.level{padding-top:88px}}
+.lvhead{margin-bottom:18px}
+.hexno{display:inline-flex;align-items:baseline;gap:8px;font-weight:900;font-size:15px;color:#fff;background:var(--teal);padding:3px 12px;border-radius:999px;margin-bottom:10px}
+.hexno small{font-weight:700;font-size:13px;opacity:.9}
+.common .hexno{background:var(--violet)}
+.lvhead .sub{color:var(--muted);margin-top:8px;max-width:78ch}
+.tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tagline span{font-size:12.5px;border:1px solid var(--rule2);border-radius:6px;padding:1px 8px;color:var(--muted);background:#fff}
+.doclead{display:flex;gap:12px;align-items:flex-start;background:var(--wash);border-radius:14px;padding:14px 16px;margin:14px 0}
+.doclead img{width:54px;height:54px;flex:none;border-radius:12px;background:#fff}
+.doclead p{margin:0}
+.doclead .who{font-weight:800;font-size:13px;color:var(--teal);display:block}
+/* 대화 */
+.log{display:flex;flex-direction:column;gap:10px}
+.say{display:flex;gap:10px;align-items:flex-start}
+.say img,.say canvas{width:46px;height:46px;flex:none;border-radius:10px;background:var(--wash)}
+.bub{background:#fff;border:1px solid var(--rule);border-radius:4px 14px 14px 14px;padding:9px 13px;font-size:15px;line-height:1.7;max-width:760px}
+.bub .who{display:block;font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:1px}
+.say.doc .bub{border-color:#bfe3de;background:#f5fbfa} .say.asst .bub{border-color:#f3c6dc;background:#fff7fb}
+.say.fly .bub{border-color:#cfd8ea} .say.bot .bub{border-color:#ecd9b3;background:#fffbf2}
+.say.x .bub{border-color:#d9d9e3;background:#fafafd}
+.sys{font-family:var(--mono);font-size:13px;background:#1d2030;color:#d8f5ef;padding:10px 14px;border-radius:10px}
+.talk{margin:14px 0 10px;padding:12px 14px;border:1px dashed var(--rule2);border-radius:14px;background:#fcfcfe}
+.talk .ttl{font-size:12.5px;font-weight:800;color:var(--muted);margin-bottom:8px;letter-spacing:.02em}
+/* 왜·수식 상자 */
+.duo>*,.split>*,.pair>*,.hero-grid>*,.cols>*,.map3>*{min-width:0}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.why,.eq{border-radius:14px;padding:18px 20px;border:1px solid var(--rule)}
+.why{background:var(--amber-soft);border-color:#f0d7a8}
+.eq{background:var(--blue-soft);border-color:#c4d6f5}
+.why h4,.eq h4{margin-bottom:8px;font-size:16px}
+.why ol{margin:0;padding-left:20px} .why li{margin:4px 0}
+.why .easy{margin-top:10px;padding-top:10px;border-top:1px dashed #e3c48a;font-size:15px}
+.eq .q{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.eq .q img{width:44px;height:44px;border-radius:10px;background:#fff;flex:none}
+.eq .school{font-size:13.5px;color:var(--blue);font-weight:700;margin:8px 0 6px}
+.eq table{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border-radius:8px;overflow:hidden}
+.eq td{border-top:1px solid #dce6f7;padding:6px 9px;vertical-align:top}
+.eq td:first-child{font-family:var(--mono);white-space:nowrap;color:var(--blue);font-weight:700}
+.formula{font-family:var(--mono);font-size:15px;background:#fff;border:1px solid #c4d6f5;border-radius:8px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.tryit{background:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:14.5px;border:1px solid #c4d6f5}
+.tryit .ln{margin:6px 0}
+/* 일상 비유 짝 */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media (max-width:760px){.pair{grid-template-columns:1fr}}
+.pair>div{border:1px solid var(--rule);border-radius:14px;padding:14px 18px;background:#fff}
+.pair .tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:6px;padding:1px 8px;margin-bottom:6px}
+.tag.day{background:var(--pink-soft);color:var(--pink)} .tag.job{background:var(--teal-soft);color:var(--teal)}
+.tag.ok{background:var(--teal-soft);color:var(--teal)} .tag.no{background:var(--red-soft);color:var(--red)}
+.pair ul{margin:4px 0 0;padding-left:18px} .pair li{margin:4px 0}
+/* 패널·조작 */
+.panel{border:1px solid var(--rule);border-radius:16px;padding:16px;background:#fff;margin:12px 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
+.group{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.glabel{font-size:13px;color:var(--muted);font-weight:700;margin-right:2px}
+.bt{border:1px solid var(--rule2);background:#fff;border-radius:9px;padding:6px 12px;font-size:14px;cursor:pointer;line-height:1.3}
+.bt:hover{background:var(--wash)}
+.bt[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.bt.primary{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.range input{width:170px;accent-color:var(--teal)}
+.val{font-family:var(--mono);font-size:14px;min-width:52px;display:inline-block}
+.insight{margin-top:12px;font-size:15px;border-left:4px solid var(--teal);padding:8px 12px;background:var(--teal-soft);border-radius:0 10px 10px 0}
+.insight p{margin:2px 0}
+.insight .r{color:var(--red)} .insight .g{color:var(--teal)}
+.explain{border-radius:14px;background:var(--wash);padding:16px 20px;margin:14px 0}
+.explain h4{margin-bottom:6px}
+.explain ol,.explain ul{margin:4px 0;padding-left:20px} .explain li{margin:4px 0}
+.split{display:grid;grid-template-columns:1.25fr .75fr;gap:14px;align-items:start}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+svg.fk{width:100%;height:auto;display:block;background:#fbfcff;border-radius:12px;border:1px solid var(--rule)}
+.readout{font-family:var(--mono);font-size:14px;background:var(--wash);border-radius:10px;padding:10px 12px;line-height:1.75;overflow-x:auto}
+.readout b{color:var(--teal)}
+canvas.graph{display:block;width:100%;height:170px;margin-top:10px;border:1px solid var(--rule);border-radius:12px;background:#fff}
+/* 표 */
+.tw{overflow-x:auto}
+table.tb{border-collapse:collapse;width:100%;font-size:14.5px;min-width:520px}
+.tb th,.tb td{border-bottom:1px solid var(--rule);padding:7px 9px;text-align:left;vertical-align:top}
+.tb th{background:var(--wash);font-size:13.5px;color:var(--muted)}
+.tb td.n{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono)}
+.tb tr.hl td{background:#fff8e6}
+.datarow{font-family:var(--mono);font-size:13px}
+.datarow td,.datarow th{text-align:center;padding:5px 4px;white-space:nowrap}
+.datarow th{font-family:var(--font);font-size:11.5px;line-height:1.3}
+.datarow td.chg{background:#fff1c9}
+/* 필름 띠 */
+.film{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:4px}
+.film button{flex:none;border:1px solid var(--rule);border-radius:10px;background:#fff;padding:4px;cursor:pointer;text-align:center;font-size:11.5px;color:var(--muted)}
+.film button[aria-current="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal-soft);color:var(--teal);font-weight:700}
+.film canvas{display:block;width:84px;height:84px;image-rendering:pixelated}
+/* 대결 */
+.duel{border:2px solid var(--violet);border-radius:18px;padding:18px;background:#fbfaff}
+.duel .sides{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+@media (max-width:700px){.duel .sides{grid-template-columns:1fr}}
+.duel .side{border:1px solid var(--rule);border-radius:14px;padding:12px;background:#fff;display:flex;gap:10px;align-items:flex-start}
+.duel .side img{width:56px;height:56px;border-radius:12px;background:var(--wash);flex:none}
+.duel .side p{margin:2px 0;font-size:15px}
+.duel .pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.verdict{margin-top:12px;border-radius:12px;padding:12px 14px;background:#fff;border:1px solid var(--rule)}
+.aicheck{border:2px dashed var(--amber);border-radius:14px;padding:14px 16px;margin:14px 0;background:#fffdf7}
+.aicheck h4{color:var(--amber);margin-bottom:6px}
+.aicheck details{margin-top:8px} .aicheck summary{cursor:pointer;font-weight:700}
+/* 퀴즈 */
+.check{margin:16px 0 0;border:1px solid var(--rule);border-radius:12px;padding:10px 14px;background:#fff}
+.check summary{cursor:pointer;font-weight:700}
+.check p{margin:8px 0 2px}
+.quiz details{border:1px solid var(--rule);border-radius:12px;padding:10px 14px;margin:8px 0;background:#fff}
+.quiz summary{cursor:pointer;font-weight:700}
+/* 내려받기 */
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:10px}
+.dl a{display:block;border:1px solid var(--rule);border-radius:12px;padding:10px 12px;text-decoration:none;color:var(--text);background:#fff}
+.dl a:hover{border-color:var(--teal)}
+.dl a b{display:block} .dl a span{font-size:13px;color:var(--muted)}
+/* 코드 */
+.codepanel{border:1px solid var(--rule);border-radius:14px;margin:14px 0;overflow:hidden;background:#fff}
+.codehead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--wash);border-bottom:1px solid var(--rule)}
+.codehead b{display:block} .codehead span{font-size:13px;color:var(--muted)}
+.codebtns{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.codenote{padding:10px 14px 0;font-size:14.5px;margin:0}
+details.codefold{margin:0 14px 12px}
+details.codefold>summary{cursor:pointer;color:var(--blue);font-size:14px;padding:6px 0}
+pre.code{margin:0;max-height:440px;overflow:auto;background:#1d2030;color:#e6e6f0;font-family:var(--mono);font-size:13px;line-height:1.6;padding:14px 16px;border-radius:10px}
+.cm-k{color:#ff9ad5}.cm-s{color:#9be89b}.cm-c{color:#8f95b2;font-style:italic}
+.runtxt{white-space:pre;font-family:var(--mono);font-size:12.5px;background:#f7f8fc;border:1px solid var(--rule);border-radius:10px;padding:12px 14px;margin:0 14px;overflow-x:auto;line-height:1.6}
+figure.runshot{margin:0 0 14px} figure.runshot figcaption{font-size:13px;color:var(--muted);padding:6px 14px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#1d2030;color:#fff;padding:8px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.prompts{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:12px}
+.pcard{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.pcard .use{font-size:13.5px;color:var(--muted)}
+.pcard pre{white-space:pre-wrap;font-family:var(--font);font-size:13.5px;background:var(--wash);border-radius:10px;padding:10px;margin:0;max-height:220px;overflow:auto}
+.pcard .tip{font-size:13px;color:var(--amber)}
+.note{font-size:13.5px;color:var(--muted)}
+.reflist{padding-left:20px} .reflist li{margin:6px 0;font-size:14.5px}
+.str{font-size:12px;font-weight:800;border-radius:5px;padding:0 6px;white-space:nowrap}
+.str.s3{background:var(--teal-soft);color:var(--teal)} .str.s2{background:var(--amber-soft);color:var(--amber)} .str.s1{background:var(--wash2);color:var(--muted)}
+.map3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:800px){.map3{grid-template-columns:1fr}}
+.map3>div{border:1px solid var(--rule);border-radius:14px;padding:14px;background:#fff}
+.map3 .ic{font-size:12.5px;font-weight:800;color:var(--violet)}
+h3.th3{margin:22px 0 8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:760px){.cols{grid-template-columns:1fr}}
+/* 다음 미션 */
+.morph{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media (max-width:700px){.morph{grid-template-columns:1fr}}
+.morph>div{border:1px solid var(--rule);border-radius:14px;padding:10px;background:#fff;text-align:center}
+.morph .pairimg{display:flex;align-items:center;justify-content:center;gap:6px}
+.morph canvas,.morph img{width:84px;height:84px;image-rendering:pixelated;border-radius:10px;background:var(--wash)}
+.morph .arrow{font-size:20px;color:var(--teal);font-weight:900}
+.morph b{display:block;margin-top:6px}
+.flowrow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;margin-top:12px;font-size:14px;text-align:center}
+@media (max-width:700px){.flowrow{grid-template-columns:1fr}.flowrow .ar{transform:rotate(90deg)}}
+.flowrow>div{border:1px solid var(--rule);border-radius:12px;padding:10px;background:#fff}
+.flowrow .ar{color:var(--teal);font-weight:900}
+/* 아웃트로 */
+.outro{margin-top:80px;background:var(--wash);padding:46px 0 40px;border-top:1px solid var(--rule)}
+.outro .ow{max-width:980px;margin:0 auto;padding:0 clamp(14px,3vw,32px)}
+.outro .stage2{display:grid;grid-template-columns:.9fr 1.1fr;gap:18px;margin-top:16px;align-items:center}
+@media (max-width:800px){.outro .stage2{grid-template-columns:1fr}}
+.outro nav.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.outro nav.nav a{border:1px solid var(--rule2);background:#fff;border-radius:10px;padding:8px 14px;text-decoration:none;color:var(--text);font-weight:700}
+.outro .sp{flex:1}
+footer{padding:26px 0 40px;font-size:14px;color:var(--muted);border-top:1px solid var(--rule)}
+/* 용어 말풍선 */
+.jt{border-bottom:2px dotted #e0a800;cursor:help}
+#tip{position:fixed;z-index:60;max-width:320px;background:#1d2030;color:#fff;font-size:13.5px;line-height:1.6;padding:10px 12px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .15s}
+#tip.on{opacity:1} #tip b{display:block;font-size:14px} #tip small{display:block;color:#b9c0d8;margin-bottom:4px}
+/* 지식 색인 (kgx.js) */
+.kgx-sec{padding:50px 0 10px} .kgx-wrap{max-width:1120px;margin:0 auto;padding:0 clamp(14px,3vw,32px)} .kgx-sub{color:var(--muted)}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.three li{grid-template-columns:1fr;gap:0}body{font-size:16px}}
+@media print{nav.top{display:none}.stage canvas{max-height:300px}}
+</style>
+<style>
+.ckwrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:start}@media (max-width:860px){.ckwrap{grid-template-columns:1fr}}
+.ckwrap video{width:100%;background:#fff;border-radius:8px;display:block}
+canvas.sheet{width:100%;height:auto;display:block;border-radius:10px;margin-top:12px;cursor:pointer;background:#fff}
+.file{display:inline-flex;align-items:center;gap:8px}
+.cmp{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}.cmp th,.cmp td{border-bottom:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}.cmp th{background:var(--wash);font-size:13.5px;color:var(--muted)}
+</style>
+<script type="application/json" id="page-meta">{"title":"6-3 사이를 채워라 — 첫 장면과 끝 장면 사이, 계산과 AI는 무엇을 그리나 | 애니메이션 생성","number":"03","series":"애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지","date":"2026-12-14","version":"1.0","creator":[{"name":"안상선","role":"author"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],"about":["lab:concept/in-between","lab:method/cross-fade","lab:concept/breakdown-pose","lab:method/frames-to-video","lab:metric/video-check"],"basedOn":[],"educationalLevel":"입문~중급","license":"CC BY-NC 4.0","url":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-3_inbetween.html","registry":"KG_00_registry 0.3","seeAlso":"https://adminmrobo.github.io/motion_ai_series_lab/ai_series_02/6-2_pixel_characters.html","suggestedCitation":"안상선 (2026). 6-3 사이를 채워라 | 애니메이션 생성. 애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지, v1.0."}</script>
+<style id="theme-mission">
+/* ai_series_01과 같은 '긴급 미션' 어두운 테마. 이 블록을 지우면 흰 배경판으로 돌아간다. */
+:root{
+  --bg:#13141f; --paper:#1c1e2d; --wash:#25283a; --wash2:#2b2e42; --rule:#363a52; --rule2:#4a4f6a;
+  --text:#eceaf3; --muted:#9d9bb8; --faint:#7f7d99;
+  --teal:#5ee39c; --teal-soft:rgba(94,227,156,.12); --amber:#f1b646; --amber-soft:rgba(241,182,70,.11);
+  --red:#f0604d; --red-soft:rgba(240,96,77,.13); --blue:#82b8ff; --blue-soft:rgba(130,184,255,.11);
+  --pink:#d672d6; --pink-soft:rgba(214,114,214,.13); --violet:#b18cff; --violet-soft:rgba(177,140,255,.12);
+  --panel:#1c1e2d; --panel2:#25283a; --font:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  color-scheme:dark;
+}
+body{background:var(--bg) linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px) 0 0/100% 28px}
+a{color:var(--blue)}
+nav.top{background:rgba(19,20,31,.93)}
+nav.top a:hover{background:var(--wash)}
+.series a.cur{color:#10131c}
+.lede{color:#d6d3e6}
+/* 단계 머리: 01처럼 육각형 번호 */
+.lvhead{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:start}
+.lvhead>*{grid-column:2}.lvhead>.hexno{grid-column:1;grid-row:1/span 4}
+.hexno{width:74px;height:84px;display:grid;place-items:center;align-content:center;gap:3px;padding:0;border-radius:0;background:var(--wash);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:30px;font-weight:700;color:var(--amber);line-height:1}
+.hexno small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);opacity:1;text-align:center;max-width:62px;line-height:1.2}
+.common .hexno{background:var(--wash);color:var(--violet)}
+@media (max-width:600px){.lvhead{grid-template-columns:60px 1fr;column-gap:12px}.hexno{width:56px;height:64px;font-size:22px}.hexno small{font-size:9px}}
+/* 흰 배경을 쓰던 부품 */
+.three,.cast .c,.pair>div,.panel,.check,.quiz details,.dl a,.codepanel,.pcard,.duel .side,.verdict,.film button,.map3>div,.morph>div,.flowrow>div,.kpi,.tagline span{background:var(--paper)}
+.bt{background:var(--wash);border-color:var(--rule2);color:var(--text)}
+.bt:hover{background:var(--wash2)}
+.bt[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#10131c}
+.bt.primary{color:#10131c}
+.bt:disabled{opacity:.45}
+.bub{background:var(--paper);border-color:var(--rule)}
+.say.doc .bub{background:#18242a;border-color:#2c5146}.say.asst .bub{background:#271d2c;border-color:#5a3554}
+.say.fly .bub{border-color:#3b4a6a}.say.bot .bub{background:#262317;border-color:#5b4c2a}.say.x .bub{background:var(--paper)}
+.say img,.say canvas,.cast .c img,.doclead img,.duel .side img,.eq .q img{background:var(--wash)}
+.doclead{background:var(--wash)}
+.why{background:var(--amber-soft);border-color:#5b4c2a}.why .easy{border-top-color:#5b4c2a}
+.eq{background:var(--blue-soft);border-color:#34486b}.eq table{background:var(--paper)}.eq td{border-top-color:var(--rule)}
+.formula,.tryit{background:var(--paper);border-color:#34486b;color:var(--text)}
+.talk{background:rgba(255,255,255,.02);border-color:var(--rule2)}
+.sys{background:#0d0e16;color:#f1b646;border:1px dashed #f1b646}
+.duel{background:#1a1830;border-color:var(--violet)}
+.aicheck{background:#211d14}
+.tb tr.hl td{background:rgba(241,182,70,.10)}
+.datarow td.chg{background:rgba(241,182,70,.28)}
+.readout{background:var(--wash)}
+canvas.graph{background:var(--paper)}
+svg.fk{background:#f4f5fa}
+pre.code{background:#0d0e16}
+.runtxt{background:#0d0e16;color:#cfd3e6;border-color:var(--rule)}
+textarea.prompt{background:#0d0e16;color:var(--text);border-color:var(--rule2)}
+.outro{background:#171827}
+.outro nav.nav a{background:var(--paper);border-color:var(--rule2);color:var(--text)}
+.cmp th,.tb th{background:var(--wash)}
+.prereq{background:var(--teal-soft)}
+.insight{background:var(--teal-soft)}
+.three{border-color:var(--teal)}
+/* 실험 화면: 01의 CCTV 틀 + 안쪽은 밝은 작화대 모니터 */
+.stage{background:#0d0e16;border:1px solid var(--rule);border-radius:12px;padding:12px;position:relative}
+.stage::before{content:"";position:absolute;inset:6px;pointer-events:none;z-index:3;
+  background:linear-gradient(#e9e6f5,#e9e6f5) left top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right top/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right top/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) left bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) left bottom/2px 18px no-repeat,
+  linear-gradient(#e9e6f5,#e9e6f5) right bottom/18px 2px no-repeat,linear-gradient(#e9e6f5,#e9e6f5) right bottom/2px 18px no-repeat;opacity:.7}
+.stage::after{content:"";position:absolute;left:14px;top:14px;width:8px;height:8px;border-radius:50%;background:#f0604d;box-shadow:0 0 8px #f0604d;z-index:3}
+.stage canvas.pix{border-radius:6px}
+.stage canvas.ov{inset:12px;width:calc(100% - 24px);height:calc(100% - 24px)}
+.stage .stamp{position:absolute;right:20px;top:18px;z-index:4;font:700 13px/1 ui-monospace,monospace;color:#f0604d;border:2px solid #f0604d;padding:5px 8px;transform:rotate(4deg);background:rgba(13,14,22,.75);letter-spacing:.06em}
+.stage .clock{position:absolute;left:20px;bottom:18px;z-index:4;font:600 12px/1 ui-monospace,monospace;color:#f1b646;background:rgba(13,14,22,.8);padding:5px 8px;border:1px solid #5b4c2a}
+.stage img.cover{position:absolute;inset:12px;width:calc(100% - 24px);height:calc(100% - 24px);object-fit:cover;border-radius:6px;z-index:2}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+.kicker .st{color:var(--amber)}
+.stage.live img.cover{display:none}
+#tip{background:#0d0e16;border:1px solid var(--rule2)}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="이 페이지의 목차">
+  <div class="wrap">
+    <a class="brand" href="#top">6-3 사이를 채워라</a>
+    <a href="#brief">지령</a><a href="#methods">네 가지 계산</a><a href="#duel">대결</a><a href="#ai">AI가 채우는 법</a><a href="#check">내 영상 점검</a><a href="#next">한계와 다음</a><a href="#code">코드</a><a href="#teach">교육자 TIP</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="series" id="series" data-cur="6-3" aria-label="애니메이션 생성 시리즈 목록"></div>
+    <div class="hero-grid">
+      <div>
+        <div class="kicker"><span class="st">MISSION 6-3</span> · 생성 · ★★★☆☆ · 사이를 채워라</div>
+        <h1>사이를 채워라 — 첫 장면과 끝 장면 사이, 계산과 AI는 무엇을 그리나</h1>
+        <p class="lede">변신의 첫 장면과 끝 장면이 준비됐다. 이제 그 사이 4초를 채울 차례다. AI 영상 도구에 맡기기 전에, 연구실은 먼저 계산으로 사이를 채워 본다. <b>반복, 섞기, 위치 보간, 각도 보간.</b> 6-1의 라이브러리에는 실제 중간 프레임이 있으니 어느 방법이 얼마나 틀리는지 숫자로 잴 수 있다. 그리고 한 가지를 발견한다. 첫·끝 장면에 없는 자세는 계산도 AI도 모른다.</p>
+        <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="#author">저자 소개</a></p>
+      </div>
+      <figure style="margin:0"><div class="stage" id="heroStage">
+        <img class="cover" src="assets/img/card_6-3.webp" alt="모니터의 여섯 장면이 X1의 검은 실루엣에서 하루로 차츰 바뀌고, 초파리 연구원과 하루가 지켜본다" onerror="this.remove()"><span class="stamp">MISSION 6-3</span><span class="clock">PM 15:30 · STUDIO-3</span>
+        <canvas class="pix" id="cHero" width="320" height="156" aria-label="하루가 옆모습으로 걷는 픽셀 애니메이션"></canvas>
+      </div><figcaption class="note" style="margin-top:6px;display:flex;justify-content:space-between;gap:8px;align-items:center"><span>미션 표지 · "움직여 보기"를 누르면 라이브러리의 걷기(정답 프레임)로 하루가 걷는다</span><button class="bt" id="heroLive" aria-pressed="false">움직여 보기</button></figcaption></figure>
+    </div>
+    <section class="kpis" style="--n:6" aria-label="이 페이지의 숫자 요약">
+      <div class="kpi t"><b>4</b><span>계산으로 사이 채우기 (반복·섞기·위치·각도)</span></div>
+      <div class="kpi b"><b>2.1cm</b><span>걷기 반 걸음, 각도 보간의 관절 평균 오차 (코드 1)</span></div>
+      <div class="kpi r"><b>23%</b><span>점프에서 위치 보간 때 가장 짧아진 팔 (코드 1)</span></div>
+      <div class="kpi a"><b>22.9 → 0.3</b><span>점프에 가운데 키 포즈 하나를 주자 줄어든 평균 오차 cm</span></div>
+      <div class="kpi p"><b>65%p</b><span>섞기 영상의 겹침 흔적 (코드 2)</span></div>
+      <div class="kpi"><b>5종</b><span>AI 영상 촬영 계획 (Flow·니지저니)</span></div>
+    </section>
+    <aside class="prereq" aria-label="먼저 읽으면 좋은 편">
+      <b>먼저 읽으면 좋은 편</b>
+      <span><a href="6-1_motion_library.html">6-1 동작 창고</a> — 섹션 4 "위치를 섞으면 팔이 줄어든다". 이 편은 그 생각을 영상 전체로 넓힌다</span>
+      <span><a href="6-2_pixel_characters.html">6-2 변신 준비</a> — 섹션 7에서 내려받는 첫·끝 장면이 이 편의 입력이다</span>
+      <span><a href="https://adminmrobo.github.io/ai_rendering/part3/3-3_frame_generation.html" target="_blank" rel="noopener">AI 렌더링 3-3 사이 프레임</a> — 반복은 끊김, 섞기는 겹침, 움직임 따라 옮기기는 가려진 곳에서 틀린다</span>
+    </aside>
+
+    <section class="three" aria-labelledby="three-h">
+      <h2 id="three-h">처음 오신 분께 — 이 페이지를 3줄로</h2>
+      <ol>
+        <li><b>무엇을</b><span>첫 장면과 끝 장면만 있을 때 그 사이를 채우는 방법 넷을 정답과 비교하고, AI 영상 도구가 채운 영상을 점검하는 법을 익힌다.</span></li>
+        <li><b>왜 중요한가</b><span>계산이든 AI든 첫·끝 장면에 없는 자세(점프의 박차기 같은)는 스스로 알아내지 못한다. 그런 자세는 장면으로 하나 더 줘야 한다.</span></li>
+        <li><b>현장에서는</b><span>애니메이터는 키 포즈 사이에 "가운데 키 포즈"를 따로 그린다. AI 영상을 쓸 때는 영상을 그 자세에서 둘로 나눈다.</span></li>
+      </ol>
+      <p class="nocode">코드와 수식을 몰라도 됩니다. 버튼으로 방법을 바꾸고, 내 영상 파일을 끌어다 넣기만 하면 점검까지 할 수 있어요.</p>
+    </section>
+
+    <h2 style="font-size:20px;margin-top:30px">등장인물</h2>
+    <div class="cast">
+      <div class="c"><img src="assets/chars/doc_front.webp" alt="박사"><div><b>박사</b><span>오늘은 "가운데"를 묻는 사람</span></div></div>
+      <div class="c"><img src="assets/chars/asst_smile.webp" alt="하루"><div><b>하루 (조수)</b><span>영상 속 주인공이자 실험 담당</span></div></div>
+      <div class="c"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div><b>초파리 연구원</b><span>프레임을 한 장씩 넘겨 보는 의심 담당</span></div></div>
+      <div class="c"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div><b>연구실 로봇</b><span>숫자 하나로 판정하고 싶은 확신 담당</span></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="level" id="brief">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">1<small>지령</small></div>
+    <h2>"4초를 채워라" — 그런데 무엇으로?</h2>
+    <p class="sub">본부는 4초짜리 변신·동작 영상을 원한다. 1초 24프레임이면 96장이다. 우리가 가진 것은 첫 장면과 끝 장면 두 장뿐이다.</p>
+    <div class="tagline"><span>입력: 6-2의 첫·끝 장면</span><span>정답: 6-1 라이브러리의 중간 프레임</span><span>도구: Google Flow · 니지저니</span></div>
+  </div>
+  <div class="log">
+    <div class="sys">[SYSTEM] 15:30 · 2차 지령 미션 6-3 「사이를 채워라」. 입력: 첫 장면·끝 장면 한 쌍. 과제: 사이 프레임을 채우는 방법을 비교하고, AI 영상 도구의 결과를 점검하는 기준을 만들 것.</div>
+    <div class="say doc"><img src="assets/chars/doc_front.webp" alt="박사"><div class="bub"><span class="who">박사</span>회사에서 AI 영상 도구로 광고 컷을 만든다고 해 봐요. 결과가 매끄러워 보이면 통과일까요? 오늘은 <b>정답을 아는 상황</b>에서 먼저 연습합니다. 라이브러리에는 실제 중간 프레임이 있으니, 어느 방법이 얼마나 틀리는지 잴 수 있어요.</div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>그럼 AI 영상은요? 제가 Flow로 찍어 오면요?</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>그건 섹션 5의 점검기로 프레임마다 볼 거야. 그 전에 계산이 어디서 틀리는지 알아야 AI가 어디서 틀리는지도 보여.</div></div>
+    <div class="say bot"><img src="assets/chars/robo_smile.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>오차 숫자가 제일 작은 방법을 고르면 끝입니다. 간단하죠!</div></div>
+  </div>
+  <details class="check"><summary>확인 질문 · 이 편에서 "정답"은 무엇인가?</summary><p>6-1 동작 라이브러리에 들어 있는 실제 중간 프레임이다. 첫·끝 장면(예: 걷기 0·12프레임) 사이의 1~11프레임이 정답이고, 각 방법이 그 관절 위치에서 평균 몇 cm 벗어났는지 잰다.</p></details>
+</div>
+</section>
+
+<section class="level" id="methods">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">2<small>네 가지 계산</small></div>
+    <h2>네 가지로 사이를 채운다 — 반복, 섞기, 위치 보간, 각도 보간</h2>
+    <p class="sub">같은 첫·끝 장면으로 네 방법을 나란히 돌린다. 연두색 잔상이 정답이다. 정답과 겹칠수록 잘 채운 것이다.</p>
+    <div class="tagline"><span>방법: 사이 프레임 채우기</span><span>비교: 관절 13점 평균 오차</span><span>일상: 플립북</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_think.webp" alt="박사"><p><span class="who">박사의 질문</span>교과서 귀퉁이에 플립북을 그린다고 해 봐요. 첫 장과 끝 장만 그려 놓고 사이를 빨리 채우는 방법은 몇 가지가 있을까요? 같은 그림을 여러 장 베끼기, 두 그림을 겹쳐 그리기, 점을 곧게 옮기기, 관절을 돌리기.</p></div>
+  <div class="duo">
+    <div class="why">
+      <h4>왜 이 비교를 하나</h4>
+      <ol>
+        <li><b>문제 상황</b> — 4초 영상은 96장이다. 첫·끝 두 장으로 나머지를 만들어야 한다.</li>
+        <li><b>각 방법의 약점</b> — 반복은 멈췄다 튀고, 섞기는 두 자세가 겹치고, 위치 보간은 팔다리가 짧아진다(6-1). 각도 보간은 몸을 지키지만 첫·끝에 없는 자세는 모른다.</li>
+        <li><b>쓸모</b> — AI 영상도 결국 이 네 가지 실수를 비슷하게 할 수 있다. 계산에서 실수의 모양을 익혀 두면 AI 결과를 볼 눈이 생긴다.</li>
+      </ol>
+      <p class="easy"><b>쉽게 말하면</b> — 정답지를 가진 채로 네 사람의 답안을 채점해 보는 것. 채점 기준이 생겨야 정답지 없는 AI의 답안도 볼 수 있다.</p>
+    </div>
+    <div class="eq">
+      <h4>수학 수식을 어려워하는 하루가 대신 물어봅니다</h4>
+      <div class="q"><img src="assets/chars/asst_shock.webp" alt="하루"><p style="margin:0"><b>하루:</b> "섞기"를 하면 왜 팔이 흐릿한 유령처럼 보여요?</p></div>
+      <p class="school">학교 수학으로 보면 — 선분의 내분점, 일차함수</p>
+      <div class="formula">섞은 픽셀 = (1 − t) × 첫 장면 픽셀 + t × 끝 장면 픽셀</div>
+      <table>
+        <tr><td>t</td><td>첫 장면에서 끝 장면까지 얼마나 왔나 (0 ~ 1)</td></tr>
+        <tr><td>픽셀 값</td><td>밝기. 검은 선은 0, 흰 바탕은 255</td></tr>
+      </table>
+      <div class="tryit"><b>숫자로 한 번 해 보기</b> (한가운데, t = 0.5)
+        <div class="ln">① 두 장면 모두 몸통이 있는 자리: 0.5 × 0 + 0.5 × 0 = <b>0</b> → 여전히 검다</div>
+        <div class="ln">② 첫 장면에만 팔이 있던 자리: 0.5 × 0 + 0.5 × 255 = <b>127.5</b> → 회색</div>
+        <div class="ln">③ 끝 장면에만 팔이 있는 자리도 똑같이 127.5 → 회색 팔이 <b>두 개</b> 보인다</div>
+      </div>
+      <div class="q" style="margin:10px 0 0"><img src="assets/chars/asst_spark.webp" alt="하루"><p style="margin:0"><b>하루:</b> 팔이 움직인 게 아니라, 옛날 팔이 옅어지고 새 팔이 짙어진 거군요! 그래서 회색 유령이 둘이에요.</p></div>
+    </div>
+  </div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>섞기가 제일 부드러워 보이는데요? 화면 전환에도 다들 쓰잖아요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_magnify.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"점프"를 고르고 ¼ 속도로 넘겨 봐. 연두 정답은 다리를 쭉 펴는데, 네 방법 중 누가 따라가?</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="stage"><canvas class="pix" id="cMeth" width="400" height="150" aria-label="같은 첫·끝 장면을 네 가지 방법으로 채운 픽셀 애니메이션 네 개"></canvas><canvas class="ov" id="oMeth" aria-hidden="true"></canvas></div>
+    <div class="ctrl">
+      <div class="group"><span class="glabel">구간</span><button class="bt" data-ms="walk" aria-pressed="true">걷기 반 걸음</button><button class="bt" data-ms="jump" aria-pressed="false">점프</button><button class="bt" data-ms="dance" aria-pressed="false">춤</button><button class="bt" data-ms="wave" aria-pressed="false">손 흔들기</button></div>
+      <div class="group"><span class="glabel">모습</span><button class="bt" data-ml="stick" aria-pressed="true">막대 인형</button><button class="bt" data-ml="haru" aria-pressed="false">하루</button></div>
+    </div>
+    <div class="ctrl" style="border-top:0;margin-top:0">
+      <div class="group"><button class="bt primary" id="methPlay">❚❚ 정지</button><input type="range" id="methScrub" min="0" max="12" step="1" value="0" aria-label="사이 프레임 고르기" style="width:170px;accent-color:var(--teal)"><span class="val" id="methF">0 / 12</span></div>
+      <div class="group"><button class="bt" id="methGhost" aria-pressed="true">정답 잔상</button><button class="bt" id="methMid" aria-pressed="false">가운데 키 포즈 주기 (③·④)</button></div>
+    </div>
+    <section class="kpis" id="kMeth" style="--n:4"></section>
+    <div class="insight" id="insMeth" aria-live="polite"></div>
+  </section>
+  <div class="pair">
+    <div><span class="tag day">일상으로 치면</span><p style="margin:0">문이 열리는 장면을 섞기로 채우면 "닫힌 문"과 "열린 문"이 반투명하게 겹친다. 문은 경첩을 중심으로 돌아야 한다(각도 보간). 그런데 문이 중간에 한 번 걸려 멈칫한다면? 그 멈칫은 첫·끝 사진 어디에도 없다.</p></div>
+    <div><span class="tag job">애니메이션 현장에서는</span><p style="margin:0">원화가는 키 포즈 사이에 "브레이크다운(가운데 키 포즈)"을 따로 그리고, 나머지 사이 그림은 동화가가 채운다. 무게가 실리는 순간(박차기, 착지)은 대개 브레이크다운이다 <a href="#ref-disney">[R1]</a>.</p></div>
+  </div>
+  <div class="explain">
+    <h4>이 결과를 읽는 법 (코드 1과 같은 숫자)</h4>
+    <ol>
+      <li><b>걷기 반 걸음</b>: 반복 12.4cm, 위치 4.0cm, 각도 2.1cm. 각도 보간이 가장 크게 틀린 곳은 6프레임의 왼발목(19.7cm). 바로 "지나가기" 자세다.</li>
+      <li><b>점프</b>: 반복 56.8cm, 위치 18.4cm, 각도 22.9cm. 평균 오차만 보면 위치가 이기지만 팔이 23%로 쪼그라든다. 섹션 3의 대결에서 다룬다.</li>
+      <li><b>춤</b>: 사이에 키 포즈가 없어 각도 보간이 2.1cm로 정답에 가깝다. 위치 보간은 팔이 55%까지 줄어든다.</li>
+      <li><b>손 흔들기</b>: 팔꿈치만 오가는 작은 동작이라 모두 1.3cm 이하. 작은 동작에서는 방법의 차이가 잘 안 보인다.</li>
+    </ol>
+  </div>
+  <details class="codefold check"><summary>교안의 파이썬 코드로 보면 (몰라도 됩니다)</summary><p><code>inbetween(method, rig, clip, a, b, t)</code> — 방법마다 t 시점의 관절 좌표를 만든다 · <code>compare(clip, a, b)</code> — 사이 프레임마다 정답과의 평균 거리를 잰다. 전체는 아래 코드 1에 있다.</p></details>
+  <details class="check"><summary>확인 질문 · 섞기 방법의 관절 오차를 "정할 수 없음"이라고 한 이유는?</summary><p>섞은 그림에는 팔이 두 개(옅은 옛 팔, 짙어지는 새 팔) 보여서 관절 위치를 하나로 정할 수 없다. 그래서 섞기는 그림의 회색 픽셀로 잰다(섹션 5, 코드 2).</p></details>
+</div>
+</section>
+
+<section class="level" id="duel">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">3<small>대결</small></div>
+    <h2>대결 — 점프의 사이는 위치 보간이 더 정확한가?</h2>
+    <p class="sub">점프 8 → 18프레임(웅크리기 → 꼭대기)에서 위치 보간의 평균 오차(18.4cm)가 각도 보간(22.9cm)보다 작다. 연구실 로봇은 위치 보간이 이겼다고 하고, 초파리 연구원은 반대한다.</p>
+  </div>
+  <div class="duel">
+    <div class="sides">
+      <div class="side"><img src="assets/chars/robo_calc.webp" alt="연구실 로봇"><div><b>연구실 로봇 · 위치 보간</b><p>"숫자가 말해 줍니다. 18.4가 22.9보다 작아요. 위치 보간 승!"</p></div></div>
+      <div class="side"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div><b>초파리 연구원 · 각도 보간</b><p>"팔이 23%로 줄어든 그림이 더 정확하다고? 몸을 지키는 게 먼저야."</p></div></div>
+    </div>
+    <div class="pick"><span class="glabel">누가 이길까?</span><button class="bt" data-pick="bot">연구실 로봇</button><button class="bt" data-pick="fly">초파리 연구원</button><button class="bt" data-pick="none">둘 다 아님</button><button class="bt primary" id="duelOpen" disabled>결과 열기</button></div>
+    <div id="duelBody" hidden>
+      <div class="stage" style="margin-top:14px"><canvas class="pix" id="cDuel" width="360" height="150" aria-label="점프 12프레임을 세 방법으로 채운 막대 인형과 정답 잔상"></canvas><canvas class="ov" id="oDuel" aria-hidden="true"></canvas></div>
+      <div class="tw" style="margin-top:12px"><table class="tb" id="duelTab"></table></div>
+      <div class="verdict" id="duelVerdict"></div>
+    </div>
+  </div>
+  <div class="explain">
+    <h4>판정을 읽는 법</h4>
+    <ol>
+      <li><b>숫자 하나의 함정</b>: 평균 오차는 "관절이 정답 자리에서 얼마나 떨어졌나"만 본다. 팔이 쪼그라든 것, 다리가 이상하게 꺾인 것은 이 숫자에 제대로 드러나지 않는다.</li>
+      <li><b>진짜 원인은 정보 부족</b>: 웅크리기(8)와 꼭대기(18)는 둘 다 무릎이 굽어 있다. 그 사이에 다리를 쭉 펴는 박차기(12)가 있다는 사실은 두 장면 어디에도 없다.</li>
+      <li><b>해법</b>: 박차기를 가운데 키 포즈로 주자 각도 보간의 오차가 0.0cm(8→12)와 0.5cm(12→18), 사이 프레임 전체 평균 0.3cm가 되었다(코드 1).</li>
+    </ol>
+  </div>
+  <details class="check"><summary>확인 질문 · 걷기 반 걸음에서 가운데 키 포즈는 무엇인가?</summary><p>6프레임의 "지나가기" 자세다. 뒷발이 서 있는 다리 옆을 무릎을 굽힌 채 지나간다. 첫·끝 장면에는 두 다리가 모두 땅 근처에 있어서, 이 자세를 주지 않으면 각도 보간이 무릎을 덜 굽혀 발이 땅을 끈다.</p></details>
+</div>
+</section>
+
+<section class="level" id="ai">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">4<small>AI가 채우는 법</small></div>
+    <h2>AI 영상 도구는 섞지 않고 "그린다" — 그래도 모르는 것은 모른다</h2>
+    <p class="sub">Google Flow의 Frames to Video나 니지저니의 영상 기능은 첫 장면과 끝 장면을 받아 그 사이를 새로 그린다. 계산처럼 섞거나 돌리는 대신, 학습한 수많은 영상을 바탕으로 "그럴듯한 다음 장면"을 생성한다.</p>
+    <div class="tagline"><span>도구: Google Flow · 니지저니(Niji 8)</span><span>방식: 생성</span><span>촬영 계획: 영상 5종</span></div>
+  </div>
+  <div class="doclead"><img src="assets/chars/doc_judge.webp" alt="박사"><p><span class="who">박사의 질문</span>AI는 머리카락이 흔들리고 옷이 펄럭이는 것까지 그려 줘요. 계산으로는 못 하는 일이죠. 그런데 점프의 박차기 자세는 AI가 알까요? 알 수도 있고, 모를 수도 있어요. 그래서 확인하는 겁니다.</p></div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="cmp">
+      <thead><tr><th></th><th>계산으로 채우기 (섹션 2)</th><th>AI가 생성으로 채우기</th></tr></thead>
+      <tbody>
+        <tr><td><b>잘하는 것</b></td><td>뼈 길이를 정확히 지킨다(각도 보간). 언제나 같은 결과</td><td>머리카락·옷의 흔들림, 빛과 그림자, 표정까지 새로 그린다</td></tr>
+        <tr><td><b>약한 것</b></td><td>첫·끝 장면에 없는 자세, 옷·머리의 흔들림</td><td>매번 결과가 다르다. 손발·얼굴이 프레임 사이에 바뀔 수 있다</td></tr>
+        <tr><td><b>가운데 자세</b></td><td>모른다. 가운데 키 포즈를 줘야 한다</td><td>흔한 동작(걷기·점프)은 학습으로 짐작할 수 있지만 보장은 없다. 확실히 하려면 영상을 둘로 나눈다</td></tr>
+        <tr><td><b>확인 방법</b></td><td>정답 프레임과 관절 거리 비교 (코드 1)</td><td>프레임마다 멈춤·튐·겹침을 재고, 뼈대를 겹쳐 눈으로 판정 (섹션 5, 코드 2)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="flowrow" aria-label="AI 영상으로 사이를 채우는 흐름">
+    <div><b>첫·끝 장면</b><br><span class="small muted">6-2에서 내려받기 또는 Niji 8로 그리기</span></div><span class="ar">→</span>
+    <div><b>Frames to Video</b><br><span class="small muted">Flow 4초 (니지저니는 끝 장면 지정)</span></div><span class="ar">→</span>
+    <div><b>점검</b><br><span class="small muted">섹션 5 점검기 · 코드 2</span></div>
+  </div>
+  <div class="explain">
+    <h4>촬영 계획 (영상 5종)</h4>
+    <ol>
+      <li><b>V1 변신</b> X1 → 하루, 같은 손 흔들기 포즈. 포즈는 그대로, 겉모습만 바뀌나.</li>
+      <li><b>V2 걷기 반 걸음</b> 하루 걷기 0 → 12. 지나가기 자세를 AI가 스스로 채우나.</li>
+      <li><b>V3 점프 첫·끝만</b> 웅크리기 → 꼭대기. 프롬프트에도 박차기를 적지 않는다.</li>
+      <li><b>V4 점프를 둘로</b> 웅크리기 → 박차기, 박차기 → 꼭대기. V3과 비교한다.</li>
+      <li><b>V5 반복</b> 손 흔들기, 첫 장면 = 끝 장면. 처음과 끝이 이어지나.</li>
+    </ol>
+    <p style="margin:6px 0 0">영상마다 쓸 프롬프트와 니지저니 설정은 <a href="specs/VIDEO_PROMPTS.md">촬영 계획서</a>에 있다. Flow의 첫·끝 장면 방식은 4·6·8초 중에서 고른다 <a href="#ref-flow">[R3]</a>. 니지저니 영상은 끝 장면 그림을 따로 지정하거나, 처음 그림으로 돌아오는 반복을 고를 수 있다 <a href="#ref-mjvideo">[R4]</a>.</p>
+  </div>
+  <details class="check"><summary>확인 질문 · AI 영상에서 가운데 자세를 확실하게 넣는 가장 쉬운 방법은?</summary><p>영상을 그 자세에서 둘로 나눈다. 첫 영상의 끝 장면과 둘째 영상의 첫 장면을 같은 가운데 자세 그림으로 두면, AI는 그 자세를 반드시 지나간다(V4).</p></details>
+</div>
+</section>
+
+<section class="level" id="check">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">5<small>내 영상 점검</small></div>
+    <h2>내 영상 점검기 — 프레임을 한 장씩 꺼내 재고 겹쳐 본다</h2>
+    <p class="sub">영상 파일을 넣으면 프레임을 꺼내 멈춘 사이, 튄 사이, 겹침 흔적을 잰다. 그리고 12장을 모아 라이브러리 뼈대를 겹쳐 보여 준다. 그림마다 눌러 "맞음/틀림"을 판정하면 일치 비율이 나온다. 영상은 이 컴퓨터 안에서만 읽고 어디에도 보내지 않는다.</p>
+    <div class="tagline"><span>지표: 멈춤 · 튐 · 겹침</span><span>판정: 뼈대 겹쳐 보기</span><span>코드 2와 같은 계산</span></div>
+  </div>
+  <div class="talk"><div class="ttl">실험 앞 대화</div><div class="log">
+    <div class="say asst"><img src="assets/chars/asst_smile.webp" alt="하루"><div class="bub"><span class="who">하루</span>아직 Flow 영상이 없으면 예시 영상 다섯 개로 먼저 해 보세요. 코드 1의 방법들로 만든 막대 인형 영상이에요.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_point.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>"② 섞기"를 점검해 봐. 겹침 흔적이 얼마나 튀어나오는지. 그 다음 "④ 각도 보간"과 비교해.</div></div>
+  </div></div>
+  <section class="panel">
+    <div class="ckwrap">
+      <div>
+        <div class="stage"><video id="ckVideo" muted playsinline loop controls preload="auto" aria-label="점검할 영상"></video></div>
+        <p class="note" id="ckName" style="margin:6px 0 0"></p>
+      </div>
+      <div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">예시 영상</span><button class="bt" data-cd="demo_truth" aria-pressed="false">정답</button><button class="bt" data-cd="demo_hold" aria-pressed="false">① 반복</button><button class="bt" data-cd="demo_blend" aria-pressed="false">② 섞기</button><button class="bt" data-cd="demo_pos" aria-pressed="false">③ 위치</button><button class="bt" data-cd="demo_ease" aria-pressed="true">④ 각도</button></div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">내 영상</span><label class="file bt"><input type="file" id="ckFile" accept="video/*" style="display:none">영상 파일 고르기 (mp4·webm)</label></div>
+        <div class="group" style="margin-bottom:8px"><span class="glabel">겹칠 뼈대</span><button class="bt" data-cs="walk" aria-pressed="true">걷기 반 걸음</button><button class="bt" data-cs="jump" aria-pressed="false">점프 8→18</button><button class="bt" data-cs="wave" aria-pressed="false">손 흔들기</button><button class="bt" data-cs="dance" aria-pressed="false">춤</button><button class="bt" id="ckOverlay" aria-pressed="true">뼈대 보기</button></div>
+        <button class="bt primary" id="ckGo">프레임 꺼내서 점검하기</button> <span class="note" id="ckStat" aria-live="polite"></span>
+      </div>
+    </div>
+    <section class="kpis" id="kCheck" style="--n:5"></section>
+    <div class="insight" id="insCheck" aria-live="polite"></div>
+    <canvas class="sheet" id="cSheet3" width="960" height="180" aria-label="영상에서 꺼낸 프레임 12장과 겹쳐 그린 뼈대. 그림을 누르면 맞음·틀림 판정이 바뀐다"></canvas>
+    <p class="note" style="margin:6px 0 0">모아 보기의 그림을 누를 때마다 판정 → ✓ 맞음 → ✗ 틀림 순서로 바뀐다. 뼈대는 그림 속 캐릭터의 크기에 맞춰 자동으로 놓는다(흰 배경 영상에서 가장 잘 맞는다).</p>
+  </section>
+  <div class="aicheck">
+    <h4>AI 판단 코너 — 매끄러워 보이면 통과일까?</h4>
+    <div class="say bot"><img src="assets/chars/robo_happy.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>Flow 영상을 재생해 봤는데 엄청 매끄러워요. 멈춘 사이도 튄 사이도 0이에요. 통과죠?</div></div>
+    <details><summary>확인해 보기</summary><p style="margin:6px 0 0">멈춤·튐·겹침이 0이라는 것은 "부드럽게 바뀌었다"는 뜻일 뿐, "맞는 자세로 바뀌었다"는 뜻이 아니다. 예시 영상 "③ 위치"도 세 지표가 모두 작지만 팔이 줄어든다. 그래서 마지막 단계는 사람의 눈이다. 모아 보기에서 가운데 프레임(걷기의 지나가기, 점프의 박차기)이 뼈대와 맞는지, 왼발·오른발이 바뀌지 않았는지, 손가락과 앞머리 남색 줄이 그대로인지(6-4) 하나씩 판정한다.</p></details>
+  </div>
+  <div class="explain">
+    <h4>예시 영상의 결과 (코드 2와 같은 숫자)</h4>
+    <ol>
+      <li><b>① 반복</b>: 13프레임 가운데 멈춘 사이 11, 튄 사이 1. 마지막에 한 번에 바뀐다.</li>
+      <li><b>② 섞기</b>: 멈춘 사이 0이지만 겹침 흔적이 65.0%p. 가운데 프레임의 팔다리가 회색 두 겹이다.</li>
+      <li><b>③ 위치 · ④ 각도 · 정답</b>: 세 지표가 모두 작다(겹침 흔적 1%p 안팎). 둘의 차이는 지표가 아니라 모아 보기에서 눈으로 가린다.</li>
+    </ol>
+  </div>
+  <details class="check"><summary>확인 질문 · 겹침 흔적이 작은데 자세가 틀린 영상은 어떻게 찾나?</summary><p>지표가 아니라 뼈대 겹쳐 보기로 찾는다. 겹침 흔적은 "두 그림을 섞었나"만 알려 준다. 자세가 맞는지는 라이브러리 뼈대와 견줘야 알 수 있다. 6-6에서는 이 판정을 사람 대신 포즈 추정으로 자동화한다.</p></details>
+</div>
+</section>
+
+<section class="level" id="next">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno">6<small>한계와 다음</small></div>
+    <h2>이 편이 못 하는 것, 그리고 얼굴을 지킬 차례</h2>
+  </div>
+  <div class="pair">
+    <div><span class="tag ok">잘하는 것</span><ul>
+      <li><b>정답이 있는 연습</b>: 라이브러리의 중간 프레임으로 네 방법의 오차를 정확히 쟀다.</li>
+      <li><b>가운데 키 포즈의 힘</b>: 점프 평균 오차가 22.9cm에서 0.3cm로 줄었다(앞 구간 0.0cm, 뒤 구간 0.5cm).</li>
+      <li><b>AI 영상 점검 틀</b>: 멈춤·튐·겹침 세 지표와 뼈대 겹쳐 보기로, 정답이 없는 AI 영상도 판정할 수 있다.</li>
+    </ul></div>
+    <div><span class="tag no">한계</span><ul>
+      <li><b>점검기는 단순하다</b>: 흰 배경, 한 사람 영상을 가정한다. 배경이 복잡하면 겹침 흔적이 틀어진다.</li>
+      <li><b>자세 판정은 사람 눈</b>: 뼈대는 크기만 맞춰 겹친다. 자동 포즈 추정은 6-6에서 한다.</li>
+      <li><b>AI 결과는 매번 다르다</b>: 같은 프롬프트로도 영상마다 다르니, 한 번의 결과로 도구 전체를 판정하지 않는다.</li>
+      <li><b>얼굴·옷은 안 본다</b>: 하루의 앞머리 남색 줄이 사라져도 이 지표는 모른다. 6-4의 과제다.</li>
+    </ul></div>
+  </div>
+  <div class="talk" style="margin-top:16px"><div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>사이를 채우는 법과 확인하는 법을 갖췄어요. 다음 미션은 영상 속 하루가 <b>끝까지 하루로 남는지</b>예요. 앞머리 줄 하나, 리본 하나가 사라지는 순간을 잡아야 합니다.</div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>Flow 영상을 찍어 오면 오늘 점검기로 먼저 볼게요!</div></div>
+  </div></div>
+</div>
+</section>
+
+<section class="level common" id="code">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">A</div>
+    <h2>Colab 코드 — 사이 채우기를 비교하고 내 영상을 점검하기</h2>
+    <p class="sub">코드 1은 numpy만, 코드 2는 imageio와 Pillow를 더 쓴다(Colab에 들어 있다). 코드 1은 6-1의 라이브러리 파일을 GitHub에서 내려받는다. 코드 2는 코드 1을 먼저 실행한 노트북에서 실행한다.</p>
+  </div>
+  <div class="codepanel" data-code="code1">
+    <div class="codehead">
+      <div><b>코드 1 · 사이 채우기 네 가지를 정답과 비교</b><span>섹션 2·3과 연결 · numpy · CPU 1초 안팎</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">fk(6-1과 같은 계산), inbetween(방법마다 사이 프레임의 관절 좌표), compare(정답과의 평균 거리), arm_length_ratio(위치 보간에서 가장 짧아진 팔)가 들어 있다. 맨 아래에서 가운데 키 포즈를 줬을 때의 오차도 잰다.</p>
+    <details class="codefold" open><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run1"></div><figcaption>실행 결과 (2026-12-14 실행, Python 3 · numpy). 난수를 쓰지 않아 언제 실행해도 같다.</figcaption></figure>
+  </div>
+  <div class="codepanel" data-code="code2">
+    <div class="codehead">
+      <div><b>코드 2 · AI 영상 프레임 점검기</b><span>섹션 5와 연결 · numpy, imageio, Pillow · CPU 몇 초</span></div>
+      <div class="codebtns"><button class="bt" data-act="copy">복사</button><button class="bt" data-act="py">.py 내려받기</button><button class="bt" data-act="ipynb">노트북(.ipynb) 내려받기</button></div>
+    </div>
+    <p class="codenote">예시로 코드 1의 방법들로 막대 인형 영상을 만들어 점검한다. 내 영상을 점검하려면 맨 아래의 <code>check_video("내영상.mp4")</code>만 실행한다. 모아 보기 그림(sheet.png)도 함께 저장된다.</p>
+    <details class="codefold"><summary>코드 보기·접기</summary><pre class="code" tabindex="0"><code></code></pre></details>
+    <figure class="runshot"><div class="runtxt" id="run2"></div><figcaption>실행 결과 (2026-12-14 실행). 영상 압축 방식에 따라 겹침 흔적이 1%p 안팎 달라질 수 있다.</figcaption></figure>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+</section>
+
+<section class="level common" id="prompt">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">B</div>
+    <h2>AI 응용 프롬프트 — 이 코드를 출발점으로 삼기</h2>
+    <p class="sub">"복사"를 누르면 프롬프트 뒤에 고른 코드가 함께 붙는다. 〔 〕 안을 내 상황으로 바꿔 쓴다. 영상 도구에 넣을 프롬프트는 <a href="specs/VIDEO_PROMPTS.md">촬영 계획서</a>에 따로 있다.</p>
+  </div>
+  <div class="ctrl" style="border-top:0;margin-top:0;padding-top:0">
+    <div class="group"><span class="glabel">함께 붙일 코드</span><button class="bt" data-pcode="code1" aria-pressed="true">코드 1 (사이 채우기 비교)</button><button class="bt" data-pcode="code2" aria-pressed="false">코드 2 (영상 점검기)</button></div>
+  </div>
+  <div class="prompts" id="prompts"></div>
+  <p class="note">AI의 답은 출발점일 뿐이다. 도구의 기능과 메뉴는 공식 문서로 확인한다. 실제 사람의 영상을 점검할 때는 초상권을 먼저 확인한다.</p>
+</div>
+</section>
+
+<section class="level common" id="terms">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">C</div>
+    <h2>용어 정리</h2>
+    <p class="sub">본문의 노란 점선 밑줄과 같은 사전이다.</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px"><table class="tb" id="termTable"></table></div>
+</div>
+</section>
+
+<section class="level common" id="analogy">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">D</div>
+    <h2>비유 모음 — 그리고 비유가 틀리는 지점</h2>
+    <p class="sub"><span class="str s3">직접</span> 실제로 같은 일을 함 · <span class="str s2">부분</span> 일부만 닮음 · <span class="str s1">없음</span> 대응 없음</p>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>개념</th><th>일상 비유</th><th>사람의 일 비유</th><th>비유가 틀리는 지점</th></tr></thead>
+      <tbody>
+        <tr><td><b>섞기</b></td><td>두 장의 투명 필름 겹치기</td><td><span class="str s3">직접</span> 영화의 화면 전환(디졸브)이 실제로 이렇게 한다</td><td>화면 전환은 장면을 바꾸는 것이지 움직임을 만드는 것이 아니다. 움직임에 쓰면 유령이 생긴다</td></tr>
+        <tr><td><b>가운데 키 포즈</b></td><td>등산로의 갈림길 표지판</td><td><span class="str s3">직접</span> 원화가의 브레이크다운 그림</td><td>표지판은 길만 알려 주지만, 키 포즈는 그 순간의 무게와 타이밍까지 정한다</td></tr>
+        <tr><td><b>AI 생성</b></td><td>앞뒤 그림만 보고 중간 그림을 그려 주는 화가</td><td><span class="str s2">부분</span> 동화가의 사이 그림</td><td>사람 동화가는 원화가에게 물어볼 수 있지만, AI는 프롬프트와 그림에 없는 것은 짐작할 뿐이다</td></tr>
+        <tr><td><b>영상 점검</b></td><td>필름을 한 장씩 넘겨 보는 편집자</td><td><span class="str s2">부분</span> 애니메이션 회사의 검수(체크)</td><td>사람 검수자는 감정과 연기도 보지만, 이 점검기는 멈춤·튐·겹침과 뼈대만 본다</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</section>
+
+<section class="level common" id="refs">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">E</div>
+    <h2>저자 소개와 레퍼런스</h2>
+  </div>
+  <div class="panel" id="author">
+    <h3>E-1 저자 소개</h3>
+    <p><b>안상선</b> ((주)M-Robo 대표)</p>
+    <p>한국전기안전공사, 매일경제신문을 거쳐 현재 매일경제 사외벤처 (주)M-Robo를 창업해 대표로 재직하고 있다. (주)M-Robo는 언론사 사내 벤처로 시작한 미디어 벤처로, 국민일보에 로봇기자(스톡봇)을 서비스 했으며, 한국인터넷진흥원, 한국언론진흥재단, 한국방송통신전파진흥원 등에서 다수의 프로젝트를 진행했다. 이후 자체 A.I 뉴스 신문인 Money-Robo를 서비스 중이다. 대표 재직 중 아시아오픈 데이터 해커톤 우승, 데이터창업 분야 공로로 행정안전부 장관상을 2회 수상했으며, 인공지능 및 블록체인 분야에 대한 5개 특허 발명 및 등록자이다. 저서로는 “AI범죄와 자기방어”가 있으며, 핀테크분야, 통계학, 인공지능 분야에 대해서 한국기술교육대학교 온라인평생교육원 이러닝 콘텐츠 개발을 진행했다. 최종학위는 경제학 박사(동국대, 미시수리경제학)이다. 국민대학교, 호서대학교 등 여러 대학교에서 데이터 및 인공지능과 관련한 과목을 강의하고 있다. <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">자세한 프로필</a></p>
+  </div>
+  <div class="panel">
+    <h3>E-2 레퍼런스</h3>
+    <ol class="reflist">
+      <li id="ref-disney">[R1] Thomas, F., &amp; Johnston, O. (1981). <i>Disney Animation: The Illusion of Life</i>. Abbeville Press. — 섹션 2 (원화·동화와 가운데 그림)</li>
+      <li id="ref-lasseter">[R2] Lasseter, J. (1987). Principles of traditional animation applied to 3D computer animation. <i>ACM SIGGRAPH Computer Graphics</i>, 21(4), 35–44. — 섹션 2·3 (타이밍과 사이 그림)</li>
+      <li id="ref-flow">[R3] Google. Learn about Google Flow models &amp; supported features. Google Flow 도움말. <a href="https://support.google.com/flow/answer/16352836" target="_blank" rel="noopener">support.google.com/flow/answer/16352836</a> (2026-12-14 확인) — 섹션 4 (첫·끝 장면, 4·6·8초)</li>
+      <li id="ref-mjvideo">[R4] Midjourney. Video. Midjourney 문서. <a href="https://docs.midjourney.com/docs/video" target="_blank" rel="noopener">docs.midjourney.com/docs/video</a> (2026-12-14 확인) — 섹션 4 (끝 장면 지정, 반복, 움직임 세기)</li>
+      <li id="ref-niji">[R5] niji・journey. Welcome to Niji 8. <a href="https://nijijourney.com/blog/niji-8" target="_blank" rel="noopener">nijijourney.com/blog/niji-8</a> (2026-12-14 확인) — 섹션 4 (키 장면 그림)</li>
+    </ol>
+  </div>
+  <div class="panel">
+    <h3>E-3 그림과 숫자의 출처</h3>
+    <ul class="reflist">
+      <li>미션 표지는 GPT 이미지 API로 만든 연구실 그림이다. 막대 인형·하루의 움직이는 그림과 예시 영상은 코드로 만들었다</li>
+      <li>모든 숫자는 6-1 동작 라이브러리 v1.0과 코드 1·2를 실행해 얻었다. 페이지의 점검기는 코드 2와 같은 계산을 브라우저에서 한다</li>
+      <li>이 편에는 AI 영상 도구의 실제 결과를 아직 싣지 않았다. 촬영 계획서의 영상 5종을 만든 뒤 덧붙인다</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="level common" id="teach">
+<div class="wrap">
+  <div class="lvhead">
+    <div class="hexno" aria-hidden="true">F</div>
+    <h2>교육자를 위한 TIP</h2>
+  </div>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb"><tbody>
+      <tr><th style="width:150px">대상</th><td>AI 영상 도구로 캐릭터 영상을 만드는 기획자·디자이너, 애니메이션 입문 수강생</td></tr>
+      <tr><th>선수 지식</th><td>6-1(각도 보간, 위치 보간), 6-2(첫·끝 장면)</td></tr>
+      <tr><th>학습 목표</th><td>① 사이 채우기 네 방법의 실수 모양(멈춤·겹침·쪼그라듦·가운데 자세 누락)을 설명한다 ② 평균 오차 하나로 판정하면 안 되는 이유를 예로 든다 ③ AI 영상을 멈춤·튐·겹침과 뼈대 겹쳐 보기로 점검한다</td></tr>
+      <tr><th>예상 시간</th><td>읽기 30~40분 · 위젯 20분 · Colab 20분 · (선택) Flow 촬영 30분</td></tr>
+    </tbody></table>
+  </div>
+  <h3 class="th3">운영안 세 가지</h3>
+  <div class="map3">
+    <div><div class="ic">강의형 50분</div><h4>개념 중심</h4><p>도입 5분 → 섹션 2 네 방법 15분 → 섹션 3 대결 예측·판정 10분 → 섹션 4 AI 생성 10분 → 섹션 5 예시 영상 점검 7분 → 확인 문제 3분.</p></div>
+    <div><div class="ic">실무 OJT 90분</div><h4>촬영과 검수</h4><p>섹션 2·3 20분 → 촬영 계획서로 Flow 영상 V2·V3·V4 만들기 35분 → 섹션 5 점검기로 셋을 점검해 표로 비교 25분 → 무엇을 바꿀지 토론 10분.</p></div>
+    <div><div class="ic">1:1 튜터링</div><h4>수준별 진도</h4><p>입문자는 섹션 2·5 위젯만. 중급자는 코드 1에 새 구간(인사 0→24)을 넣어 오차를 재고, 가운데 키 포즈(12)를 줬을 때와 비교하게 한다.</p></div>
+  </div>
+  <h3 class="th3">흔한 오해 Top 4</h3>
+  <div class="tw panel" style="padding:6px 12px">
+    <table class="tb">
+      <thead><tr><th>오해</th><th>바른 설명</th><th>보여 줄 장면</th></tr></thead>
+      <tbody>
+        <tr><td>섞기(크로스페이드)는 부드러운 움직임을 만든다</td><td>움직이는 부분은 옛 자세가 옅어지고 새 자세가 짙어질 뿐, 움직이지 않는다</td><td>섹션 2 ②, 섹션 5 ② 섞기</td></tr>
+        <tr><td>평균 오차가 가장 작은 방법이 가장 좋다</td><td>팔이 23%로 쪼그라들어도 평균 오차는 작을 수 있다. 몸을 지키는지 함께 본다</td><td>섹션 3</td></tr>
+        <tr><td>AI는 첫·끝 장면만 주면 가운데 자세를 알아서 채운다</td><td>짐작할 수는 있지만 보장은 없다. 꼭 필요한 자세는 영상을 나눠 장면으로 준다</td><td>섹션 4 V3·V4</td></tr>
+        <tr><td>멈춤·튐·겹침이 0이면 좋은 영상이다</td><td>부드럽게 바뀐 것과 맞는 자세로 바뀐 것은 다르다. 뼈대로 확인한다</td><td>섹션 5 AI 판단 코너</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 class="th3">확인 문제 (해설은 눌러서 펼치기)</h3>
+  <div class="quiz">
+    <details><summary>Q1. 섞기에서 t = 0.25일 때, 첫 장면에만 검은 팔(0)이 있던 픽셀의 밝기는?</summary><p>(1 − 0.25) × 0 + 0.25 × 255 = 63.75. 아직 꽤 어두운 회색이다. 끝 장면에만 팔이 있는 픽셀은 0.75 × 255 = 191.25로 옅은 회색이다.</p></details>
+    <details><summary>Q2. 24fps 4초 영상을 첫·끝 장면 두 장으로 만들 때, 사이 프레임은 몇 장인가?</summary><p>4 × 24 = 96장 가운데 첫·끝을 뺀 94장 안팎이다(도구가 첫·끝 장면을 영상의 몇 번째 프레임에 두느냐에 따라 조금 다르다).</p></details>
+    <details><summary>Q3. 점프 8 → 18에서 위치 보간의 평균 오차가 각도 보간보다 작은데도 이기지 못한 이유는?</summary><p>위치 보간은 팔을 23%로 쪼그라뜨린다. 평균 오차는 관절이 정답 자리에서 떨어진 거리만 보기 때문에 몸이 망가진 것을 제대로 벌주지 못한다. 그리고 두 방법 모두 박차기 자세를 모른다는 점은 같다.</p></details>
+    <details><summary>Q4. 예시 영상 "① 반복"의 13프레임에서 멈춘 사이가 11, 튄 사이가 1인 이유는?</summary><p>사이는 12개다. 첫 장면을 12장 반복하는 동안 11개 사이는 그대로이고, 마지막 한 사이에서 끝 장면으로 한 번에 바뀐다.</p></details>
+  </div>
+  <h3 class="th3">Colab 과제</h3>
+  <div class="cols">
+    <div class="explain" style="margin:0"><h4>기본</h4><p style="margin:0">코드 1의 cases에 "인사 0 → 24"와 "인사 0 → 12 → 24"를 넣어 오차를 비교하고, 가운데 키 포즈가 왜 효과가 있는지(또는 없는지) 두 문장으로 쓴다.</p></div>
+    <div class="explain" style="margin:0"><h4>도전</h4><p style="margin:0">Flow나 니지저니로 만든 영상을 코드 2의 check_video로 점검하고, 모아 보기 그림과 세 지표를 촬영 계획서의 점검표 형식으로 정리한다.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="outro" id="outro" aria-labelledby="outro-h">
+ <div class="ow">
+  <h2 id="outro-h">미션 6-3 완료!</h2>
+  <p class="muted">「6-3 사이를 채워라」 편을 끝까지 읽었어요.</p>
+  <div class="stage2">
+   <div class="stage"><canvas class="pix" id="cOutro" width="240" height="140" aria-label="하루, 시아, 모아가 함께 점프하는 픽셀 애니메이션"></canvas></div>
+   <div class="log">
+    <div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사</span>오늘 정리입니다.<ul style="margin:4px 0 0;padding-left:18px"><li>섞으면 겹치고, 위치로 옮기면 쪼그라든다</li><li>첫·끝에 없는 자세는 장면으로 하나 더 준다</li><li>매끄러움과 맞는 자세는 다르다. 뼈대로 확인한다</li></ul></div></div>
+    <div class="say asst"><img src="assets/chars/asst_spark.webp" alt="하루"><div class="bub"><span class="who">하루</span>V3이랑 V4를 찍어서 박차기가 들어가는지 꼭 볼래요!</div></div>
+    <div class="say bot"><img src="assets/chars/robo_sigh.webp" alt="연구실 로봇"><div class="bub"><span class="who">연구실 로봇</span>숫자 하나만 믿으면 안 되는군요… 오늘은 숫자 두 개를 봤습니다.</div></div>
+    <div class="say fly"><img src="assets/chars/fly_arms.webp" alt="초파리 연구원"><div class="bub"><span class="who">초파리 연구원</span>다음은 얼굴이야. 앞머리 줄 하나도 놓치지 말자.</div></div>
+   </div>
+  </div>
+  <nav class="nav" aria-label="편 이동"><a href="6-2_pixel_characters.html">이전 미션: 6-2 변신 준비</a><span class="sp"></span><a href="index.html">미션 목록</a></nav>
+ </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>지식 색인 — 이 페이지에서 찾아보기</h2>
+<p class="kgx-sub">이 페이지에 나온 개념, 방법, 지표, 한계를 한곳에 모았다. 검색하고, 항목을 눌러 이웃 관계를 보고, "설명 보러 가기"로 본문에 돌아간다.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>온톨로지·서지 꾸러미 — 이 페이지의 지식을 가져가기</h2>
+<p class="kgx-sub">지식 색인을 출처와 함께 파일로 내려받는다. Zotero(BibTeX·RIS), Protégé(Turtle), Neo4j·Gephi(CSV), 여러 페이지 합치기(kg.json)에 쓴다.</p>
+<div id="export-mount"></div>
+</div></section>
+
+<footer><div class="wrap">글 · 안상선 (<a href="https://adminmrobo.github.io/who_am_i/who_am_i.html" target="_blank" rel="noopener">소개 사이트</a>) · (주)M-Robo · CC BY-NC 4.0 (비상업적 이용, 출처 표기)</div></footer>
+
+<script type="application/json" id="kg-raw">{"version":"1.0","page":"6-3_inbetween","nodes":[{"id":"lab:concept/in-between","type":"Concept","label":{"ko":"사이 프레임","en":"In-between frame"},"page":"6-3_inbetween","anchor":"#methods","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"두 키 포즈 사이에 들어가는 그림."}},{"id":"lab:method/cross-fade","type":"Method","label":{"ko":"섞기","en":"Cross-fade blending"},"page":"6-3_inbetween","anchor":"#methods","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"두 그림의 픽셀을 비율대로 섞는다. 움직이는 부분은 겹친다."}},{"id":"lab:method/position-interpolation","type":"Method","label":{"ko":"위치 보간","en":"Position interpolation"},"page":"6-3_inbetween","anchor":"#methods","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"관절 좌표를 곧게 섞는다. 점프에서 팔이 23%로 줄었다."}},{"id":"lab:method/angle-interpolation","type":"Method","label":{"ko":"각도 보간","en":"Angle interpolation"},"page":"6-3_inbetween","anchor":"#methods","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"관절 각도를 섞어 뼈 길이를 지킨다. 걷기 반 걸음 2.1cm."}},{"id":"lab:concept/breakdown-pose","type":"Concept","label":{"ko":"가운데 키 포즈","en":"Breakdown pose"},"page":"6-3_inbetween","anchor":"#duel","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"첫·끝 사이에 꼭 거치는 자세. 점프 오차 22.9cm → 0.5cm."}},{"id":"lab:method/frames-to-video","type":"Method","label":{"ko":"첫·끝 장면으로 영상 생성","en":"Frames to Video generation"},"page":"6-3_inbetween","anchor":"#ai","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"AI가 첫·끝 장면 사이를 새로 그려 영상을 만든다."}},{"id":"lab:metric/video-check","type":"Metric","label":{"ko":"영상 점검 지표","en":"Still / jump / ghosting checks"},"page":"6-3_inbetween","anchor":"#check","level":2,"status":"known","confidence":"high","coverage":"explained","domain":["ai"],"match":[],"definition":{"ko":"멈춘 사이, 튄 사이, 겹침 흔적. 섞기 영상 겹침 65.0%p."}},{"id":"lab:limitation/checker-assumptions","type":"Limitation","label":{"ko":"점검기의 가정","en":"Checker assumptions"},"page":"6-3_inbetween","anchor":"#next","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[],"definition":{"ko":"흰 배경·한 사람 영상을 가정, 자세 판정은 사람 눈."}},{"id":"lab:topic/character-animation","type":"Topic","label":{"ko":"캐릭터 애니메이션","en":"Character animation"},"page":"6-3_inbetween","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]},{"id":"lab:topic/video-generation","type":"Topic","label":{"ko":"영상 생성","en":"Video generation"},"page":"6-3_inbetween","anchor":"#kg","level":2,"status":"known","confidence":"high","coverage":"mentioned","domain":["ai"],"match":[]}],"edges":[{"s":"lab:concept/in-between","p":"lab:broader","o":"lab:topic/character-animation","anchor":"#methods","confidence":"high"},{"s":"lab:method/cross-fade","p":"lab:broader","o":"lab:concept/in-between","anchor":"#methods","confidence":"high"},{"s":"lab:method/position-interpolation","p":"lab:broader","o":"lab:concept/in-between","anchor":"#methods","confidence":"high"},{"s":"lab:method/angle-interpolation","p":"lab:broader","o":"lab:concept/in-between","anchor":"#methods","confidence":"high"},{"s":"lab:concept/breakdown-pose","p":"lab:broader","o":"lab:concept/in-between","anchor":"#duel","confidence":"high"},{"s":"lab:method/frames-to-video","p":"lab:broader","o":"lab:topic/video-generation","anchor":"#ai","confidence":"high"},{"s":"lab:metric/video-check","p":"lab:broader","o":"lab:method/frames-to-video","anchor":"#check","confidence":"high"},{"s":"lab:limitation/checker-assumptions","p":"lab:broader","o":"lab:metric/video-check","anchor":"#next","confidence":"high"}]}</script>
+<script type="application/json" id="refs-csl">[{"id":"ref-disney","type":"book","title":"Disney Animation: The Illusion of Life","issued":{"date-parts":[[1981]]},"author":[{"family":"Thomas","given":"F."},{"family":"Johnston","given":"O."}],"publisher":"Abbeville Press","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-lasseter","type":"article-journal","title":"Principles of traditional animation applied to 3D computer animation","issued":{"date-parts":[[1987]]},"author":[{"family":"Lasseter","given":"J."}],"container-title":"ACM SIGGRAPH Computer Graphics","page":"35-44","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-flow","type":"webpage","title":"Learn about Google Flow models & supported features","issued":{"date-parts":[[2026]]},"author":[{"literal":"Google"}],"URL":"https://support.google.com/flow/answer/16352836","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-mjvideo","type":"webpage","title":"Video","issued":{"date-parts":[[2026]]},"author":[{"literal":"Midjourney"}],"URL":"https://docs.midjourney.com/docs/video","lab":{"verified":{"author":true,"title":true,"year":true}}},{"id":"ref-niji","type":"webpage","title":"Welcome to Niji 8","issued":{"date-parts":[[2026]]},"author":[{"literal":"niji・journey"}],"URL":"https://nijijourney.com/blog/niji-8","lab":{"verified":{"author":true,"title":true,"year":true}}}]</script>
+<script type="application/json" id="motion-lib">{"format":"ahnboat-motion-library","version":"1.0","fps":24,"angle_rule":"아래 방향에서 잰 각도(도). 양수 = 시계 반대 방향. 팔은 몸통, 아래팔은 위팔, 다리는 골반, 정강이는 허벅지에 대한 상대 각도","channels":["rot","lean","head","shR","elR","shL","elL","hipR","knR","hipL","knL","dy"],"channels_ko":["몸 전체 기울기","허리 숙이기","고개","오른어깨","오른팔꿈치","왼어깨","왼팔꿈치","오른엉덩이","오른무릎","왼엉덩이","왼무릎","띄우기"],"joints":["머리","오른어깨","왼어깨","오른팔꿈치","왼팔꿈치","오른손목","왼손목","오른엉덩이","왼엉덩이","오른무릎","왼무릎","오른발목","왼발목"],"joints_en":["head","r_shoulder","l_shoulder","r_elbow","l_elbow","r_wrist","l_wrist","r_hip","l_hip","r_knee","l_knee","r_ankle","l_ankle"],"rigs":{"X1":{"name":"X1","becomes":"하루","torso":0.3,"neck":0.12,"head_r":0.055,"shoulder":0.085,"hip":0.055,"upper_arm":0.16,"forearm":0.15,"thigh":0.23,"shin":0.23,"height":0.935},"X2":{"name":"X2","becomes":"시아","torso":0.32,"neck":0.12,"head_r":0.052,"shoulder":0.08,"hip":0.05,"upper_arm":0.18,"forearm":0.16,"thigh":0.27,"shin":0.27,"height":1.032},"X3":{"name":"X3","becomes":"모아","torso":0.26,"neck":0.13,"head_r":0.068,"shoulder":0.08,"hip":0.055,"upper_arm":0.13,"forearm":0.12,"thigh":0.18,"shin":0.18,"height":0.818}},"clips":{"idle":{"ko":"서 있기","view":"front","loop":true,"interp":"spline","frame_count":48,"key_frames":[0,24],"frames":[[0.0,0.0,0.0,-8.0,-5.0,8.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.02,-8.01,-5.03,8.01,5.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.06,-8.04,-5.1,8.04,5.1,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.13,-8.09,-5.21,8.09,5.21,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.22,-8.15,-5.37,8.15,5.37,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.34,-8.22,-5.56,8.22,5.56,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.47,-8.31,-5.78,8.31,5.78,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.62,-8.41,-6.03,8.41,6.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.78,-8.52,-6.3,8.52,6.3,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.95,-8.63,-6.58,8.63,6.58,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.13,-8.75,-6.88,8.75,6.88,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.31,-8.88,-7.19,8.88,7.19,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.5,-9.0,-7.5,9.0,7.5,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.69,-9.12,-7.81,9.12,7.81,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.87,-9.25,-8.12,9.25,8.12,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.05,-9.37,-8.42,9.37,8.42,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.22,-9.48,-8.7,9.48,8.7,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.38,-9.59,-8.97,9.59,8.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.53,-9.69,-9.22,9.69,9.22,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.66,-9.78,-9.44,9.78,9.44,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.78,-9.85,-9.63,9.85,9.63,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.87,-9.91,-9.79,9.91,9.79,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.94,-9.96,-9.9,9.96,9.9,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.98,-9.99,-9.97,9.99,9.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,3.0,-10.0,-10.0,10.0,10.0,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.98,-9.99,-9.97,9.99,9.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.94,-9.96,-9.9,9.96,9.9,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.87,-9.91,-9.79,9.91,9.79,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.78,-9.85,-9.63,9.85,9.63,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.66,-9.78,-9.44,9.78,9.44,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.53,-9.69,-9.22,9.69,9.22,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.38,-9.59,-8.97,9.59,8.97,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.22,-9.48,-8.7,9.48,8.7,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,2.05,-9.37,-8.42,9.37,8.42,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.87,-9.25,-8.12,9.25,8.12,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.69,-9.12,-7.81,9.12,7.81,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.5,-9.0,-7.5,9.0,7.5,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.31,-8.88,-7.19,8.88,7.19,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,1.13,-8.75,-6.88,8.75,6.88,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.95,-8.63,-6.58,8.63,6.58,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.78,-8.52,-6.3,8.52,6.3,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.62,-8.41,-6.03,8.41,6.03,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.47,-8.31,-5.78,8.31,5.78,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.34,-8.22,-5.56,8.22,5.56,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.22,-8.15,-5.37,8.15,5.37,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.13,-8.09,-5.21,8.09,5.21,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.06,-8.04,-5.1,8.04,5.1,-4.0,0.0,4.0,0.0,-0.0],[0.0,0.0,0.02,-8.01,-5.03,8.01,5.03,-4.0,0.0,4.0,0.0,-0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"walk":{"ko":"걷기","view":"side","loop":true,"interp":"spline","frame_count":24,"key_frames":[0,6,12,18],"frames":[[0.0,-4.0,0.0,-22.0,15.0,22.0,25.0,25.0,-5.0,-20.0,-12.0,0.0],[0.0,-3.93,0.15,-21.45,14.59,21.45,25.03,23.6,-2.56,-18.16,-17.18,0.0],[0.0,-3.74,0.52,-19.15,14.26,19.15,24.44,20.59,-1.89,-14.04,-24.7,0.0],[0.0,-3.5,1.0,-15.62,14.06,15.62,23.44,16.5,-2.44,-8.5,-33.06,0.0],[0.0,-3.26,1.48,-11.41,14.07,11.41,22.22,11.85,-3.67,-2.41,-40.74,0.0],[0.0,-3.07,1.85,-7.02,14.36,7.02,21.01,7.18,-5.03,3.38,-46.22,0.0],[0.0,-3.0,2.0,-3.0,15.0,3.0,20.0,3.0,-6.0,8.0,-48.0,0.0],[0.0,-3.07,1.85,1.33,16.26,-1.33,19.11,-1.37,-6.36,11.92,-44.9,0.0],[0.0,-3.26,1.48,6.52,18.15,-6.52,18.15,-6.48,-6.52,15.93,-37.89,0.0],[0.0,-3.5,1.0,11.88,20.31,-11.88,17.19,-11.62,-6.81,19.62,-28.69,0.0],[0.0,-3.74,0.52,16.7,22.41,-16.7,16.3,-16.07,-7.59,22.63,-19.0,0.0],[0.0,-3.93,0.15,20.31,24.09,-20.31,15.54,-19.11,-9.21,24.55,-10.53,0.0],[0.0,-4.0,0.0,22.0,25.0,-22.0,15.0,-20.0,-12.0,25.0,-5.0,0.0],[0.0,-3.93,0.15,21.45,25.03,-21.45,14.59,-18.16,-17.18,23.6,-2.56,0.0],[0.0,-3.74,0.52,19.15,24.44,-19.15,14.26,-14.04,-24.7,20.59,-1.89,0.0],[0.0,-3.5,1.0,15.62,23.44,-15.62,14.06,-8.5,-33.06,16.5,-2.44,0.0],[0.0,-3.26,1.48,11.41,22.22,-11.41,14.07,-2.41,-40.74,11.85,-3.67,0.0],[0.0,-3.07,1.85,7.02,21.01,-7.02,14.36,3.38,-46.22,7.18,-5.03,0.0],[0.0,-3.0,2.0,3.0,20.0,-3.0,15.0,8.0,-48.0,3.0,-6.0,0.0],[0.0,-3.07,1.85,-1.33,19.11,1.33,16.26,11.92,-44.9,-1.37,-6.36,0.0],[0.0,-3.26,1.48,-6.52,18.15,6.52,18.15,15.93,-37.89,-6.48,-6.52,0.0],[0.0,-3.5,1.0,-11.88,17.19,11.88,20.31,19.62,-28.69,-11.62,-6.81,0.0],[0.0,-3.74,0.52,-16.7,16.3,16.7,22.41,22.63,-19.0,-16.07,-7.59,0.0],[0.0,-3.93,0.15,-20.31,15.54,20.31,24.09,24.55,-10.53,-19.11,-9.21,0.0]],"root_x":{"X1":[0.0,0.0012,0.0212,0.0547,0.0959,0.1385,0.1759,0.2123,0.2536,0.295,0.3319,0.3602,0.3764,0.3776,0.3976,0.4311,0.4723,0.515,0.5523,0.5887,0.63,0.6714,0.7083,0.7366],"X2":[0.0,0.0014,0.0249,0.0642,0.1126,0.1626,0.2065,0.2492,0.2977,0.3463,0.3896,0.4229,0.4419,0.4433,0.4668,0.506,0.5544,0.6045,0.6483,0.6911,0.7395,0.7881,0.8315,0.8648],"X3":[0.0,0.0009,0.0166,0.0428,0.075,0.1084,0.1376,0.1661,0.1984,0.2308,0.2597,0.2819,0.2946,0.2955,0.3112,0.3374,0.3696,0.403,0.4322,0.4607,0.493,0.5254,0.5543,0.5765]},"stride":{"X1":0.7528,"X2":0.8838,"X3":0.5892}},"run":{"ko":"뛰기","view":"side","loop":true,"interp":"spline","frame_count":16,"key_frames":[0,4,8,12],"frames":[[0.0,-12.0,0.0,-45.0,80.0,40.0,90.0,40.0,-20.0,-35.0,-35.0,0.03],[0.0,-11.69,0.0,-41.45,81.33,37.23,90.23,34.88,-13.22,-25.98,-52.41,0.03],[0.0,-11.0,0.0,-30.94,84.38,28.44,90.62,25.94,-12.62,-8.44,-76.38,0.02],[0.0,-10.31,0.0,-17.46,87.73,16.68,90.7,15.27,-15.22,10.82,-97.16,0.0],[0.0,-10.0,0.0,-5.0,90.0,5.0,90.0,5.0,-18.0,25.0,-105.0,0.0],[0.0,-10.31,0.0,7.77,90.7,-8.55,87.73,-6.99,-19.67,33.09,-92.7,0.0],[0.0,-11.0,0.0,22.19,90.62,-24.69,84.38,-20.94,-22.0,38.44,-67.0,0.02],[0.0,-11.69,0.0,34.26,90.23,-38.48,81.33,-31.91,-26.58,40.82,-39.05,0.03],[0.0,-12.0,0.0,40.0,90.0,-45.0,80.0,-35.0,-35.0,40.0,-20.0,0.03],[0.0,-11.69,0.0,37.23,90.23,-41.45,81.33,-25.98,-52.41,34.88,-13.22,0.03],[0.0,-11.0,0.0,28.44,90.62,-30.94,84.38,-8.44,-76.38,25.94,-12.62,0.02],[0.0,-10.31,0.0,16.68,90.7,-17.46,87.73,10.82,-97.16,15.27,-15.22,0.0],[0.0,-10.0,0.0,5.0,90.0,-5.0,90.0,25.0,-105.0,5.0,-18.0,0.0],[0.0,-10.31,0.0,-8.55,87.73,7.77,90.7,33.09,-92.7,-6.99,-19.67,0.0],[0.0,-11.0,0.0,-24.69,84.38,22.19,90.62,38.44,-67.0,-20.94,-22.0,0.02],[0.0,-11.69,0.0,-38.48,81.33,34.26,90.23,40.82,-39.05,-31.91,-26.58,0.03]],"root_x":{"X1":[0.0,0.0101,0.0729,0.1657,0.2582,0.3577,0.4654,0.5442,0.5746,0.5846,0.6475,0.7403,0.8328,0.9323,1.0399,1.1187],"X2":[0.0,0.0118,0.0856,0.1945,0.3031,0.4199,0.5463,0.6388,0.6745,0.6863,0.7601,0.869,0.9776,1.0944,1.2208,1.3133],"X3":[0.0,0.0079,0.0571,0.1297,0.2021,0.28,0.3642,0.4259,0.4497,0.4575,0.5067,0.5793,0.6517,0.7296,0.8139,0.8755]},"stride":{"X1":1.1491,"X2":1.349,"X3":0.8993}},"jump":{"ko":"제자리 점프","view":"side","loop":false,"interp":"smooth","frame_count":33,"key_frames":[0,8,12,18,24,32],"frames":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,-1.07,0.0,-1.72,0.43,-1.72,0.43,2.58,-4.73,2.58,-4.73,0.0],[0.0,-3.91,0.0,-6.25,1.56,-6.25,1.56,9.38,-17.19,9.38,-17.19,0.0],[0.0,-7.91,0.0,-12.66,3.16,-12.66,3.16,18.98,-34.8,18.98,-34.8,0.0],[0.0,-12.5,0.0,-20.0,5.0,-20.0,5.0,30.0,-55.0,30.0,-55.0,0.0],[0.0,-17.09,0.0,-27.34,6.84,-27.34,6.84,41.02,-75.2,41.02,-75.2,0.0],[0.0,-21.09,0.0,-33.75,8.44,-33.75,8.44,50.62,-92.81,50.62,-92.81,0.0],[0.0,-23.93,0.0,-38.28,9.57,-38.28,9.57,57.42,-105.27,57.42,-105.27,0.0],[0.0,-25.0,0.0,-40.0,10.0,-40.0,10.0,60.0,-110.0,60.0,-110.0,0.0],[0.0,-21.88,0.0,-8.75,8.44,-8.75,8.44,49.84,-93.59,49.84,-93.59,0.0],[0.0,-15.0,0.0,60.0,5.0,60.0,5.0,27.5,-57.5,27.5,-57.5,0.0],[0.0,-8.12,0.0,128.75,1.56,128.75,1.56,5.16,-21.41,5.16,-21.41,0.0],[0.0,-5.0,0.0,160.0,0.0,160.0,0.0,-5.0,-5.0,-5.0,-5.0,0.0],[0.0,-5.22,0.0,159.26,0.74,159.26,0.74,-1.67,-10.56,-1.67,-10.56,0.03],[0.0,-5.78,0.0,157.41,2.59,157.41,2.59,6.67,-24.44,6.67,-24.44,0.09],[0.0,-6.5,0.0,155.0,5.0,155.0,5.0,17.5,-42.5,17.5,-42.5,0.18],[0.0,-7.22,0.0,152.59,7.41,152.59,7.41,28.33,-60.56,28.33,-60.56,0.26],[0.0,-7.78,0.0,150.74,9.26,150.74,9.26,36.67,-74.44,36.67,-74.44,0.32],[0.0,-8.0,0.0,150.0,10.0,150.0,10.0,40.0,-80.0,40.0,-80.0,0.35],[0.0,-8.89,0.0,143.33,10.74,143.33,10.74,40.74,-80.74,40.74,-80.74,0.32],[0.0,-11.11,0.0,126.67,12.59,126.67,12.59,42.59,-82.59,42.59,-82.59,0.26],[0.0,-14.0,0.0,105.0,15.0,105.0,15.0,45.0,-85.0,45.0,-85.0,0.18],[0.0,-16.89,0.0,83.33,17.41,83.33,17.41,47.41,-87.41,47.41,-87.41,0.09],[0.0,-19.11,0.0,66.67,19.26,66.67,19.26,49.26,-89.26,49.26,-89.26,0.03],[0.0,-20.0,0.0,60.0,20.0,60.0,20.0,50.0,-90.0,50.0,-90.0,0.0],[0.0,-19.14,0.0,57.42,19.14,57.42,19.14,47.85,-86.13,47.85,-86.13,0.0],[0.0,-16.88,0.0,50.62,16.88,50.62,16.88,42.19,-75.94,42.19,-75.94,0.0],[0.0,-13.67,0.0,41.02,13.67,41.02,13.67,34.18,-61.52,34.18,-61.52,0.0],[0.0,-10.0,0.0,30.0,10.0,30.0,10.0,25.0,-45.0,25.0,-45.0,0.0],[0.0,-6.33,0.0,18.98,6.33,18.98,6.33,15.82,-28.48,15.82,-28.48,0.0],[0.0,-3.12,0.0,9.38,3.12,9.38,3.12,7.81,-14.06,7.81,-14.06,0.0],[0.0,-0.86,0.0,2.58,0.86,2.58,0.86,2.15,-3.87,2.15,-3.87,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"wave":{"ko":"손 흔들기","view":"front","loop":true,"interp":"spline","frame_count":24,"key_frames":[0,6,12,18],"frames":[[0.0,0.0,5.0,-140.0,-40.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,5.12,-140.37,-37.91,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.89,-141.3,-32.41,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.38,-142.5,-24.69,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,3.67,-143.7,-15.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,2.85,-144.63,-7.3,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,2.0,-145.0,0.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.95,-144.63,6.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-0.41,-143.7,14.63,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-1.88,-142.5,22.19,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-3.26,-141.3,28.7,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.37,-140.37,33.28,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-5.0,-140.0,35.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-5.12,-140.37,33.28,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.89,-141.3,28.7,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-4.38,-142.5,22.19,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-3.67,-143.7,14.63,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-2.85,-144.63,6.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-2.0,-145.0,0.0,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,-0.95,-144.63,-7.3,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,0.41,-143.7,-15.93,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,1.88,-142.5,-24.69,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,3.26,-141.3,-32.41,5.0,5.0,-4.0,0.0,4.0,0.0,0.0],[0.0,0.0,4.37,-140.37,-37.91,5.0,5.0,-4.0,0.0,4.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"bow":{"ko":"인사","view":"side","loop":false,"interp":"smooth","frame_count":37,"key_frames":[0,12,24,36],"frames":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,-0.98,-0.3,0.2,0.1,0.2,0.1,0.0,0.0,0.0,0.0,0.0],[0.0,-3.7,-1.11,0.74,0.37,0.74,0.37,0.0,0.0,0.0,0.0,0.0],[0.0,-7.81,-2.34,1.56,0.78,1.56,0.78,0.0,0.0,0.0,0.0,0.0],[0.0,-12.96,-3.89,2.59,1.3,2.59,1.3,0.0,0.0,0.0,0.0,0.0],[0.0,-18.81,-5.64,3.76,1.88,3.76,1.88,0.0,0.0,0.0,0.0,0.0],[0.0,-25.0,-7.5,5.0,2.5,5.0,2.5,0.0,0.0,0.0,0.0,0.0],[0.0,-31.19,-9.36,6.24,3.12,6.24,3.12,0.0,0.0,0.0,0.0,0.0],[0.0,-37.04,-11.11,7.41,3.7,7.41,3.7,0.0,0.0,0.0,0.0,0.0],[0.0,-42.19,-12.66,8.44,4.22,8.44,4.22,0.0,0.0,0.0,0.0,0.0],[0.0,-46.3,-13.89,9.26,4.63,9.26,4.63,0.0,0.0,0.0,0.0,0.0],[0.0,-49.02,-14.7,9.8,4.9,9.8,4.9,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-50.0,-15.0,10.0,5.0,10.0,5.0,0.0,0.0,0.0,0.0,0.0],[0.0,-49.02,-14.7,9.8,4.9,9.8,4.9,0.0,0.0,0.0,0.0,0.0],[0.0,-46.3,-13.89,9.26,4.63,9.26,4.63,0.0,0.0,0.0,0.0,0.0],[0.0,-42.19,-12.66,8.44,4.22,8.44,4.22,0.0,0.0,0.0,0.0,0.0],[0.0,-37.04,-11.11,7.41,3.7,7.41,3.7,0.0,0.0,0.0,0.0,0.0],[0.0,-31.19,-9.36,6.24,3.12,6.24,3.12,0.0,0.0,0.0,0.0,0.0],[0.0,-25.0,-7.5,5.0,2.5,5.0,2.5,0.0,0.0,0.0,0.0,0.0],[0.0,-18.81,-5.64,3.76,1.88,3.76,1.88,0.0,0.0,0.0,0.0,0.0],[0.0,-12.96,-3.89,2.59,1.3,2.59,1.3,0.0,0.0,0.0,0.0,0.0],[0.0,-7.81,-2.34,1.56,0.78,1.56,0.78,0.0,0.0,0.0,0.0,0.0],[0.0,-3.7,-1.11,0.74,0.37,0.74,0.37,0.0,0.0,0.0,0.0,0.0],[0.0,-0.98,-0.3,0.2,0.1,0.2,0.1,0.0,0.0,0.0,0.0,0.0],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}},"dance":{"ko":"춤","view":"front","loop":true,"interp":"spline","frame_count":48,"key_frames":[0,12,24,36],"frames":[[0.0,0.0,0.0,-150.0,-10.0,150.0,10.0,-10.0,0.0,10.0,0.0,0.0],[0.0,0.72,0.56,-151.81,-12.19,145.53,9.5,-10.84,1.19,9.49,0.6,0.0],[0.0,1.52,1.23,-151.57,-16.02,138.29,10.32,-12.05,3.01,9.2,0.79,0.0],[0.0,2.38,1.97,-149.53,-21.09,128.75,12.19,-13.54,5.31,9.09,0.62,0.0],[0.0,3.26,2.74,-145.93,-27.04,117.41,14.81,-15.22,7.96,9.11,0.19,0.0],[0.0,4.14,3.51,-141.0,-33.47,104.75,17.93,-17.01,10.82,9.24,-0.46,0.0],[0.0,5.0,4.25,-135.0,-40.0,91.25,21.25,-18.81,13.75,9.44,-1.25,0.0],[0.0,5.8,4.92,-128.17,-46.26,77.41,24.5,-20.54,16.61,9.67,-2.11,0.0],[0.0,6.52,5.48,-120.74,-51.85,63.7,27.41,-22.11,19.26,9.89,-2.96,0.0],[0.0,7.12,5.91,-112.97,-56.41,50.62,29.69,-23.43,21.56,10.07,-3.75,0.0],[0.0,7.59,6.16,-105.09,-59.54,38.66,31.06,-24.41,23.38,10.17,-4.4,0.0],[0.0,7.89,6.2,-97.36,-60.86,28.29,31.26,-24.96,24.57,10.16,-4.84,0.0],[0.0,8.0,6.0,-90.0,-60.0,20.0,30.0,-25.0,25.0,10.0,-5.0,0.0],[0.0,7.89,5.48,-82.11,-56.38,13.04,26.78,-24.42,24.57,9.62,-4.84,0.0],[0.0,7.59,4.64,-72.82,-50.05,6.39,21.57,-23.27,23.38,9.03,-4.4,0.0],[0.0,7.12,3.53,-62.5,-41.56,0.16,14.84,-21.65,21.56,8.29,-3.75,0.0],[0.0,6.52,2.22,-51.48,-31.48,-5.56,7.04,-19.67,19.26,7.44,-2.96,0.0],[0.0,5.8,0.77,-40.12,-20.36,-10.64,-1.39,-17.43,16.61,6.56,-2.11,0.0],[0.0,5.0,-0.75,-28.75,-8.75,-15.0,-10.0,-15.06,13.75,5.69,-1.25,0.0],[0.0,4.14,-2.29,-17.73,2.79,-18.52,-18.33,-12.66,10.82,4.89,-0.46,0.0],[0.0,3.26,-3.78,-7.41,13.7,-21.11,-25.93,-10.33,7.96,4.22,0.19,0.0],[0.0,2.38,-5.16,1.88,23.44,-22.66,-32.34,-8.2,5.31,3.74,0.62,0.0],[0.0,1.52,-6.36,9.77,31.44,-23.06,-37.13,-6.35,3.01,3.51,0.79,0.0],[0.0,0.72,-7.33,15.93,37.14,-22.2,-39.83,-4.92,1.19,3.57,0.6,0.0],[0.0,0.0,-8.0,20.0,40.0,-20.0,-40.0,-4.0,0.0,4.0,0.0,0.0],[0.0,-0.72,-8.41,22.2,39.83,-15.93,-37.14,-3.57,-0.6,4.92,-1.19,0.0],[0.0,-1.52,-8.64,23.06,37.13,-9.77,-31.44,-3.51,-0.79,6.35,-3.01,0.0],[0.0,-2.38,-8.72,22.66,32.34,-1.88,-23.44,-3.74,-0.62,8.2,-5.31,0.0],[0.0,-3.26,-8.67,21.11,25.93,7.41,-13.7,-4.22,-0.19,10.33,-7.96,0.0],[0.0,-4.14,-8.5,18.52,18.33,17.73,-2.79,-4.89,0.46,12.66,-10.82,0.0],[0.0,-5.0,-8.25,15.0,10.0,28.75,8.75,-5.69,1.25,15.06,-13.75,0.0],[0.0,-5.8,-7.93,10.64,1.39,40.12,20.36,-6.56,2.11,17.43,-16.61,0.0],[0.0,-6.52,-7.56,5.56,-7.04,51.48,31.48,-7.44,2.96,19.67,-19.26,0.0],[0.0,-7.12,-7.16,-0.16,-14.84,62.5,41.56,-8.29,3.75,21.65,-21.56,0.0],[0.0,-7.59,-6.75,-6.39,-21.57,72.82,50.05,-9.03,4.4,23.27,-23.38,0.0],[0.0,-7.89,-6.36,-13.04,-26.78,82.11,56.38,-9.62,4.84,24.42,-24.57,0.0],[0.0,-8.0,-6.0,-20.0,-30.0,90.0,60.0,-10.0,5.0,25.0,-25.0,0.0],[0.0,-7.89,-5.64,-28.29,-31.26,97.36,60.86,-10.16,4.84,24.96,-24.57,0.0],[0.0,-7.59,-5.23,-38.66,-31.06,105.09,59.54,-10.17,4.4,24.41,-23.38,0.0],[0.0,-7.12,-4.78,-50.62,-29.69,112.97,56.41,-10.07,3.75,23.43,-21.56,0.0],[0.0,-6.52,-4.3,-63.7,-27.41,120.74,51.85,-9.89,2.96,22.11,-19.26,0.0],[0.0,-5.8,-3.78,-77.41,-24.5,128.17,46.26,-9.67,2.11,20.54,-16.61,0.0],[0.0,-5.0,-3.25,-91.25,-21.25,135.0,40.0,-9.44,1.25,18.81,-13.75,0.0],[0.0,-4.14,-2.7,-104.75,-17.93,141.0,33.47,-9.24,0.46,17.01,-10.82,0.0],[0.0,-3.26,-2.15,-117.41,-14.81,145.93,27.04,-9.11,-0.19,15.22,-7.96,0.0],[0.0,-2.38,-1.59,-128.75,-12.19,149.53,21.09,-9.09,-0.62,13.54,-5.31,0.0],[0.0,-1.52,-1.05,-138.29,-10.32,151.57,16.02,-9.2,-0.79,12.05,-3.01,0.0],[0.0,-0.72,-0.51,-145.53,-9.5,151.81,12.19,-9.49,-0.6,10.84,-1.19,0.0]],"root_x":{"X1":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X2":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],"X3":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]},"stride":{"X1":0.0,"X2":0.0,"X3":0.0}}}}</script>
+<script type="text/plain" id="src-code1">
+# -*- coding: utf-8 -*-
+"""
+애니메이션 생성 6-3 · 코드 1: 사이 채우기 네 가지를 정답과 비교하기
+
+- 첫 장면(키 포즈 A)과 끝 장면(키 포즈 B)만 주고, 그 사이 프레임을 네 가지 방법으로 채운다.
+    ① 반복: A를 그대로 보여 주다가 마지막에 B로 바꾼다
+    ② 섞기: 두 그림을 겹쳐 흐리게 섞는다 (관절 위치가 하나로 정해지지 않는다 → 코드 2에서 그림으로 잰다)
+    ③ 위치 보간: 관절 좌표를 곧게 섞는다 (AI 렌더링 3-3의 '움직임 따라 옮기기'와 같은 생각)
+    ④ 각도 보간: 관절 각도를 섞고 뼈 길이로 다시 계산한다 (6-1)
+- 정답은 6-1 라이브러리에 실제로 들어 있는 중간 프레임이다. 관절 13점이 정답에서 평균 몇 cm 벗어났는지 잰다.
+
+Colab에서 그대로 실행된다 (numpy). 라이브러리 파일은 GitHub에서 내려받는다.
+"""
+import json, math, os, urllib.request
+import numpy as np
+
+URL = 'https://raw.githubusercontent.com/adminmrobo/motion_ai_series_lab/main/ai_series_02/library/motion_library.json'
+LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)) if '__file__' in globals() else '.', '..', 'library', 'motion_library.json')
+CM = 170.0
+LIB = json.load(open(LOCAL, encoding='utf-8')) if os.path.exists(LOCAL) else json.loads(urllib.request.urlopen(URL).read().decode('utf-8'))
+RIGS, CLIPS, CH, JOINTS = LIB['rigs'], LIB['clips'], LIB['channels'], LIB['joints']
+
+# ─────────────────────────────────────────────────────────────
+# 1. 6-1과 같은 정방향 운동학 (관절 13점, 낮은 발목을 땅에)
+# ─────────────────────────────────────────────────────────────
+def d(p):
+    p = math.radians(p); return np.array([math.sin(p), -math.cos(p)])
+
+def fk(rig, f, view):
+    k = 1.0 if view == 'front' else 0.2
+    rot, spine = f['rot'], f['rot'] + f['lean']
+    up = -d(spine); sp = np.array([math.cos(math.radians(rot)), math.sin(math.radians(rot))])
+    ss = np.array([math.cos(math.radians(spine)), math.sin(math.radians(spine))])
+    P = np.zeros(2); N = P + up * rig['torso']; J = {'머리': N - d(spine + f['head']) * rig['neck']}
+    for nm, s, sh, el in (('오른', -1, f['shR'], f['elR']), ('왼', 1, f['shL'], f['elL'])):
+        S = N + ss * s * rig['shoulder'] * k; E = S + d(spine + sh) * rig['upper_arm']
+        J[nm + '어깨'], J[nm + '팔꿈치'], J[nm + '손목'] = S, E, E + d(spine + sh + el) * rig['forearm']
+    for nm, s, hp, kn in (('오른', -1, f['hipR'], f['knR']), ('왼', 1, f['hipL'], f['knL'])):
+        H = P + sp * s * rig['hip'] * k; K = H + d(rot + hp) * rig['thigh']
+        J[nm + '엉덩이'], J[nm + '무릎'], J[nm + '발목'] = H, K, K + d(rot + hp + kn) * rig['shin']
+    lift = np.array([0, -min(J['오른발목'][1], J['왼발목'][1]) + f['dy']])
+    return np.array([J[n] + lift for n in JOINTS])
+
+def frame(clip, i):
+    return dict(zip(CH, CLIPS[clip]['frames'][i]))
+
+def smooth(t):
+    return t * t * (3 - 2 * t)
+
+# ─────────────────────────────────────────────────────────────
+# 2. 사이 채우기 방법들 (관절 좌표를 돌려준다)
+# ─────────────────────────────────────────────────────────────
+def inbetween(method, rig, clip, a, b, t):
+    v = CLIPS[clip]['view']; fa, fb = frame(clip, a), frame(clip, b)
+    if method == 'hold':                     # ① 반복
+        return fk(rig, fa if t < 1 else fb, v)
+    if method == 'pos':                      # ③ 위치 보간
+        return fk(rig, fa, v) * (1 - t) + fk(rig, fb, v) * t
+    s = t if method == 'ang' else smooth(t)  # ④ 각도 보간 (곧게 / 부드럽게)
+    return fk(rig, {c: fa[c] + (fb[c] - fa[c]) * s for c in CH}, v)
+
+def compare(clip, a, b, rig_key='X1'):
+    """a → b 사이 프레임마다 관절 13점의 평균 거리(cm)를 정답(라이브러리 프레임)과 비교"""
+    rig = RIGS[rig_key]; v = CLIPS[clip]['view']; n = b - a
+    out = {}
+    for m in ('hold', 'pos', 'ang', 'ease'):
+        errs, worst = [], (0, None, None)
+        for i in range(1, n):
+            truth = fk(rig, frame(clip, a + i), v)
+            guess = inbetween(m, rig, clip, a, b, i / n)
+            dist = np.linalg.norm(truth - guess, axis=1) * CM
+            errs.append(dist.mean())
+            if dist.max() > worst[0]: worst = (dist.max(), a + i, JOINTS[int(dist.argmax())])
+        out[m] = (float(np.mean(errs)), worst)
+    return out
+
+def arm_length_ratio(clip, a, b, rig_key='X1'):
+    """위치 보간에서 왼팔(어깨→손목) 길이가 가장 짧아지는 비율 (각도 보간은 늘 100%)"""
+    rig = RIGS[rig_key]; n = b - a; full = rig['upper_arm'] + rig['forearm']; lo = 1.0
+    for i in range(1, n):
+        p = inbetween('pos', rig, clip, a, b, i / n)
+        lo = min(lo, np.linalg.norm(p[JOINTS.index('왼손목')] - p[JOINTS.index('왼어깨')]) / full,
+                 np.linalg.norm(p[JOINTS.index('오른손목')] - p[JOINTS.index('오른어깨')]) / full)
+    return lo
+
+if __name__ == '__main__':
+    NAME = {'hold': '① 반복', 'pos': '③ 위치 보간', 'ang': '④ 각도 곧게', 'ease': '④ 각도 부드럽게'}
+    cases = [('wave', 0, 12, '손 흔들기 0 → 12 (가운데 6프레임에 키 포즈가 하나 더 있다)'),
+             ('walk', 0, 12, '걷기 0 → 12 (반 걸음, 가운데 6프레임에 키 포즈)'),
+             ('dance', 0, 12, '춤 0 → 12 (만세 → 한 팔 찌르기, 사이 키 포즈 없음)'),
+             ('jump', 8, 18, '점프 8 → 18 (웅크리기 → 꼭대기, 가운데 12프레임에 박차기)')]
+    print('정답 = 라이브러리의 실제 중간 프레임. 숫자 = 관절 13점 평균 거리 (X1, cm)\n')
+    print('%-46s %8s %10s %10s %13s' % ('구간', '① 반복', '③ 위치', '④ 각도', '④ 부드럽게'))
+    for clip, a, b, name in cases:
+        r = compare(clip, a, b)
+        print('%-44s %8.1f %10.1f %10.1f %13.1f' % (name, r['hold'][0], r['pos'][0], r['ang'][0], r['ease'][0]))
+    print()
+    for clip, a, b, name in cases[:2]:
+        r = compare(clip, a, b)
+        w = r['ang'][1]
+        print('[%s] 각도 보간이 가장 크게 틀린 곳: %d프레임 %s %.1f cm' % (CLIPS[clip]['ko'], w[1], w[2], w[0]))
+    print()
+    for clip, a, b, name in cases:
+        print('위치 보간에서 팔이 가장 짧아질 때: %-6s %3.0f%% (각도 보간은 100%%)' % (CLIPS[clip]['ko'], arm_length_ratio(clip, a, b) * 100))
+    print('\n가운데 키 포즈를 하나 더 주면? 손 흔들기 0 → 6 → 12 (각도 부드럽게)')
+    r1, r2 = compare('wave', 0, 6), compare('wave', 6, 12)
+    print('  0→6 평균 %.1f cm, 6→12 평균 %.1f cm (첫·끝만 줄 때 %.1f cm)' % (r1['ease'][0], r2['ease'][0], compare('wave', 0, 12)['ease'][0]))
+    r1, r2 = compare('jump', 8, 12), compare('jump', 12, 18)
+    print('점프 8 → 12 → 18 (박차기 12프레임을 가운데 키 포즈로): 각도 부드럽게 %.1f cm / %.1f cm (첫·끝만 줄 때 %.1f cm)' % (r1['ease'][0], r2['ease'][0], compare('jump', 8, 18)['ease'][0]))
+</script>
+<script type="text/plain" id="src-code2">
+# -*- coding: utf-8 -*-
+"""
+애니메이션 생성 6-3 · 코드 2: AI 영상(또는 어떤 영상이든) 프레임 점검기
+
+AI 영상 도구가 첫 장면과 끝 장면 사이를 채운 영상을 프레임으로 나눠 본다.
+  ① 프레임 사이 변화량: 멈춘 구간(변화 거의 0)과 튄 구간(평소의 3배 넘는 변화)을 찾는다
+  ② 겹침 지수: 각 프레임이 '첫 장면과 끝 장면을 흐리게 섞은 그림'에 얼마나 가까운지 잰다
+     (섞기만 한 영상은 이 값이 높다. 실제로 몸을 움직여 그린 영상은 가운데에서 낮아진다)
+  ③ 한 장 모아 보기: 프레임 12장을 한 장에 모아 사람이 직접 보며 판정한다
+
+코드 1(inbetween.py)을 먼저 실행한 노트북에서 실행한다. Colab에는 imageio가 들어 있다.
+내 영상을 점검하려면 맨 아래 check_video('내영상.mp4')의 파일 이름만 바꾼다.
+여기서는 예시로, 코드 1의 방법들로 막대 인형 영상을 직접 만들어 점검한다.
+"""
+import numpy as np
+from PIL import Image, ImageDraw
+import imageio.v2 as imageio
+try:
+    from inbetween import RIGS, CLIPS, JOINTS, fk, frame, inbetween      # 파일로 실행할 때
+except ImportError:
+    pass                                                                  # Colab: 코드 1 상자를 이미 실행한 경우
+
+W, H = 320, 180
+BONES = [('왼어깨', '왼팔꿈치'), ('왼팔꿈치', '왼손목'), ('오른어깨', '오른팔꿈치'), ('오른팔꿈치', '오른손목'), ('오른어깨', '왼어깨'),
+         ('왼엉덩이', '왼무릎'), ('왼무릎', '왼발목'), ('오른엉덩이', '오른무릎'), ('오른무릎', '오른발목'), ('오른엉덩이', '왼엉덩이')]
+
+def draw_pose(pts, S=130):
+    """관절 13점을 흰 바탕의 막대 인형 그림으로 (몸통은 어깨 가운데와 엉덩이 가운데를 잇는다)"""
+    img = Image.new('L', (W, H), 255); dr = ImageDraw.Draw(img)
+    sc = lambda p: (W / 2 + p[0] * S, H - 12 - p[1] * S)
+    J = {n: sc(pts[i]) for i, n in enumerate(JOINTS)}
+    for a, b in BONES: dr.line([J[a], J[b]], fill=0, width=4)
+    ms = ((J['오른어깨'][0] + J['왼어깨'][0]) / 2, (J['오른어깨'][1] + J['왼어깨'][1]) / 2)
+    mh = ((J['오른엉덩이'][0] + J['왼엉덩이'][0]) / 2, (J['오른엉덩이'][1] + J['왼엉덩이'][1]) / 2)
+    dr.line([ms, mh], fill=0, width=4); dr.line([ms, J['머리']], fill=0, width=4)
+    hx, hy = J['머리']; dr.ellipse([hx - 8, hy - 8, hx + 8, hy + 8], fill=0)
+    return np.array(img)
+
+def make_demo(method, clip='walk', a=0, b=12, rig_key='X1', reps=3, path=None):
+    """코드 1의 방법으로 a→b 사이를 채운 막대 인형 영상 (반복해서 2~3초). method='truth'는 라이브러리 그대로"""
+    rig = RIGS[rig_key]; v = CLIPS[clip]['view']; n = b - a; frames = []
+    A = draw_pose(fk(rig, frame(clip, a), v)); B = draw_pose(fk(rig, frame(clip, b), v))
+    for _ in range(reps):
+        for i in range(n + 1):
+            t = i / n
+            if method == 'truth': img = draw_pose(fk(rig, frame(clip, a + i), v))
+            elif method == 'blend': img = (A * (1 - t) + B * t).astype(np.uint8)          # ② 섞기
+            else: img = draw_pose(inbetween(method, rig, clip, a, b, t))
+            frames.append(img)
+    path = path or 'demo_%s.mp4' % method
+    imageio.mimsave(path, [np.stack([f] * 3, -1) for f in frames], fps=24, macro_block_size=1)
+    return path
+
+def check_video(path, sheet='sheet.png', n_show=12):
+    vid = [np.asarray(Image.fromarray(f).convert('L').resize((W, H))) .astype(float) for f in imageio.mimread(path, memtest=False)]
+    F = np.stack(vid); n = len(F)
+    change = np.array([np.mean(np.abs(F[i] - F[i - 1])) / 2.55 for i in range(1, n)])          # 프레임 사이 평균 밝기 변화 %
+    still = int(np.sum(change < 0.02))                                                           # 거의 그대로인 사이
+    ref = np.median(change) if np.median(change) > 0.02 else change.mean()
+    jumps = int(np.sum(change > 3 * ref))                                                        # 평소의 3배 넘게 바뀐 사이
+    def gray_ratio(img):                                                                         # 그림이 있는 픽셀 가운데 흐린 회색 비율
+        ink = img < 230
+        return float(np.mean((img[ink] > 70) & (img[ink] < 190)) * 100) if ink.any() else 0.0
+    grays = [gray_ratio(F[i]) for i in range(n)]
+    base = min(grays[0], grays[-1])                                                              # 첫·끝 장면(또렷한 그림)의 값
+    ghost = max(grays) - base                                                                    # 가운데에서 늘어난 흐린 회색 (겹침의 흔적)
+    idx = np.linspace(0, n - 1, n_show).round().astype(int)
+    tiles = [Image.fromarray(F[i].astype(np.uint8)).resize((160, 90)) for i in idx]
+    s = Image.new('L', (160 * 6, 90 * ((n_show + 5) // 6)), 255)
+    for k, t in enumerate(tiles): s.paste(t, ((k % 6) * 160, (k // 6) * 90))
+    s.save(sheet)
+    return dict(frames=n, still=still, jumps=jumps, change_mean=float(change.mean()), ghost=float(ghost))
+
+if __name__ == '__main__':
+    print('예시: 걷기 0 → 12 사이를 채운 막대 인형 영상 (13프레임, 24fps)\n')
+    print('%-14s %6s %10s %10s %16s' % ('영상', '프레임', '멈춘 사이', '튄 사이', '겹침 흔적(회색↑)'))
+    for m, name in (('truth', '정답(라이브러리)'), ('hold', '① 반복'), ('blend', '② 섞기'), ('pos', '③ 위치 보간'), ('ease', '④ 각도 부드럽게')):
+        r = check_video(make_demo(m, reps=1), sheet='sheet_%s.png' % m)
+        print('%-14s %6d %10d %10d %14.1f%%p' % (name, r['frames'], r['still'], r['jumps'], r['ghost']))
+    print('\n① 반복은 멈춘 사이가 많고 마지막에 한 번 크게 튄다. ② 섞기는 가운데 프레임에서 흐린 회색이 늘어난다(두 자세가 겹쳐 보인다).')
+    print('내 영상을 점검하려면: r = check_video("내영상.mp4", sheet="내영상_모아보기.png"); print(r)')
+</script>
+<script>
+/* ══ Gloss: 본문 속 전문 용어에 점선 밑줄 + 말풍선 설명 ═════════════ */
+function Gloss(GL,opt){opt=opt||{};
+  var TERMS=Object.keys(GL).filter(function(k){return !(opt.noAuto||[]).includes(k)}).sort(function(a,b){return b.length-a.length});
+  var RX=new RegExp('('+TERMS.map(function(t){return t.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&')}).join('|')+')');
+  var SKIPT=['SCRIPT','STYLE','BUTTON','NAV','H1','H2','LABEL','SVG','CANVAS','TEXTAREA','OUTPUT','TH'];
+  var SKIPC=['jt','kicker','glabel','val','lvtag','flow','kpis','cast','ladder-nav','hexno','part-no','legend'].concat(opt.skip||[]);
+  var SCOPE=opt.scope||'p,li,.info,.code,td,.lane a,.note,div.nn,.explain,.big';
+  function blockOf(n){var e=n.parentElement; return (e&&e.closest(SCOPE))||e;}
+  function skip(n){var e=n.parentElement; while(e){ if(SKIPT.indexOf(e.tagName)>=0||e.id==='tip'||e.tagName==='svg') return true; for(var i=0;i<SKIPC.length;i++) if(e.classList&&e.classList.contains(SKIPC[i])) return true; e=e.parentElement;} return false;}
+  function decorate(root){ if(!root) return; var base=root.nodeType===3?root.parentNode:root; if(!base) return;
+    var w=document.createTreeWalker(base,NodeFilter.SHOW_TEXT,null), list=[], n;
+    while((n=w.nextNode())){ if(!n._jt&&RX.test(n.nodeValue)&&!skip(n)) list.push(n);}
+    var seen=new Map();
+    list.forEach(function(t){var blk=blockOf(t), used=seen.get(blk)||{}, parts=t.nodeValue.split(RX), frag=document.createDocumentFragment(), changed=false;
+      parts.forEach(function(p,i){ if(i%2===1&&!used[p]){used[p]=1; changed=true; var s=document.createElement('span'); s.className='jt'; s.setAttribute('data-k',p); s.setAttribute('tabindex','0'); s.textContent=p; frag.appendChild(s);}
+        else if(p){var tn=document.createTextNode(p); tn._jt=1; frag.appendChild(tn);}});
+      seen.set(blk,used); if(changed&&t.parentNode) t.parentNode.replaceChild(frag,t); else t._jt=1;});}
+  var tip=document.createElement('div'); tip.id='tip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip); var cur=null;
+  function show(el){var g=GL[el.getAttribute('data-k')]; if(!g) return; cur=el; tip.innerHTML='<b>'+g[0]+'</b><small>'+g[1]+'</small>'+g[2];
+    var r=el.getBoundingClientRect(); tip.classList.add('on'); var tw=tip.offsetWidth, th=tip.offsetHeight, x=Math.min(window.innerWidth-tw-10,Math.max(10,r.left+r.width/2-tw/2)), y=r.top-th-10; if(y<60) y=r.bottom+10;
+    tip.style.left=x+'px'; tip.style.top=y+'px';}
+  function hide(){tip.classList.remove('on'); cur=null;}
+  document.addEventListener('mouseover',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el) show(el); else if(cur) hide();});
+  document.addEventListener('focusin',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el) show(el);});
+  document.addEventListener('focusout',function(e){ if(e.target.closest&&e.target.closest('.jt')) hide();});
+  document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('.jt'); if(el){ if(cur===el) hide(); else show(el);} else hide();});
+  window.addEventListener('scroll',function(){ if(cur) hide();},{passive:true});
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') hide();});
+  decorate(document.body);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(nd){ if(nd.nodeType===3&&!nd._jt) decorate(nd); else if(nd.nodeType===1&&!nd.classList.contains('jt')&&nd.id!=='tip') decorate(nd);});});}).observe(document.body,{childList:true,subtree:true});
+}
+
+var RUN1="정답 = 라이브러리의 실제 중간 프레임. 숫자 = 관절 13점 평균 거리 (X1, cm)\n\n구간                                                 ① 반복       ③ 위치       ④ 각도        ④ 부드럽게\n손 흔들기 0 → 12 (가운데 6프레임에 키 포즈가 하나 더 있다)            1.3        0.5        0.3           0.3\n걷기 0 → 12 (반 걸음, 가운데 6프레임에 키 포즈)                 12.4        4.0        2.6           2.1\n춤 0 → 12 (만세 → 한 팔 찌르기, 사이 키 포즈 없음)               9.0        3.4        2.1           2.1\n점프 8 → 18 (웅크리기 → 꼭대기, 가운데 12프레임에 박차기)           56.8       18.4       23.6          22.9\n\n[손 흔들기] 각도 보간이 가장 크게 틀린 곳: 4프레임 오른손목 3.8 cm\n[걷기] 각도 보간이 가장 크게 틀린 곳: 6프레임 왼발목 19.7 cm\n\n위치 보간에서 팔이 가장 짧아질 때: 손 흔들기   90% (각도 보간은 100%)\n위치 보간에서 팔이 가장 짧아질 때: 걷기      90% (각도 보간은 100%)\n위치 보간에서 팔이 가장 짧아질 때: 춤       55% (각도 보간은 100%)\n위치 보간에서 팔이 가장 짧아질 때: 제자리 점프  23% (각도 보간은 100%)\n\n가운데 키 포즈를 하나 더 주면? 손 흔들기 0 → 6 → 12 (각도 부드럽게)\n  0→6 평균 0.1 cm, 6→12 평균 0.1 cm (첫·끝만 줄 때 0.3 cm)\n점프 8 → 12 → 18 (박차기 12프레임을 가운데 키 포즈로): 각도 부드럽게 0.0 cm / 0.5 cm (첫·끝만 줄 때 22.9 cm)";
+var RUN2="예시: 걷기 0 → 12 사이를 채운 막대 인형 영상 (13프레임, 24fps)\n\n영상                프레임      멈춘 사이       튄 사이       겹침 흔적(회색↑)\n정답(라이브러리)          13          0          0            0.7%p\n① 반복               13         11          1            0.1%p\n② 섞기               13          0          2           65.0%p\n③ 위치 보간            13          0          0            1.0%p\n④ 각도 부드럽게          13          0          0            0.9%p\n\n① 반복은 멈춘 사이가 많고 마지막에 한 번 크게 튄다. ② 섞기는 가운데 프레임에서 흐린 회색이 늘어난다(두 자세가 겹쳐 보인다).\n내 영상을 점검하려면: r = check_video(\"내영상.mp4\", sheet=\"내영상_모아보기.png\"); print(r)";
+var APP=(function(){
+'use strict';
+var LIB=JSON.parse(document.getElementById('motion-lib').textContent);
+var CH=LIB.channels, RIGS=LIB.rigs, CL=LIB.clips, FPS=LIB.fps, CM=170;
+var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var FF='"Pretendard","IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif';
+function $(id){return document.getElementById(id)}
+function rad(a){return a*Math.PI/180}
+function dv(p){p=rad(p);return [Math.sin(p),-Math.cos(p)]}
+function add(a,b,k){return [a[0]+b[0]*k,a[1]+b[1]*k]}
+function F(row){var f={};for(var i=0;i<CH.length;i++)f[CH[i]]=row[i];return f}
+function fx(x,d){d=d==null?3:d;var m=Math.pow(10,d),r=Math.round(x*m)/m;if(Math.abs(r)<0.5/m)r=0;return (r<0?'−':'')+Math.abs(r).toFixed(d)}
+function seg(sel,fn){var bs=document.querySelectorAll(sel);bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});fn(b)})})}
+function kpis(el,arr){el.style.setProperty('--n',arr.length);el.innerHTML=arr.map(function(k){return '<div class="kpi '+(k[2]||'')+'"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join('')}
+
+/* ── 정방향 운동학: build_library.py 의 fk 와 같은 계산 ── */
+var JN=LIB.joints;
+function fk(rig,f,view,x){
+  var k=view==='front'?1:0.2, rot=f.rot, spine=rot+f.lean;
+  var up=dv(spine);up=[-up[0],-up[1]];
+  var sp=[Math.cos(rad(rot)),Math.sin(rad(rot))], ss=[Math.cos(rad(spine)),Math.sin(rad(spine))];
+  var P=[0,0], N=add(P,up,rig.torso), H=add(N,dv(spine+f.head),-rig.neck), J={'머리':H};
+  [['오른',-1,f.shR,f.elR],['왼',1,f.shL,f.elL]].forEach(function(q){
+    var S=add(N,ss,q[1]*rig.shoulder*k), E=add(S,dv(spine+q[2]),rig.upper_arm), W=add(E,dv(spine+q[2]+q[3]),rig.forearm);
+    J[q[0]+'어깨']=S;J[q[0]+'팔꿈치']=E;J[q[0]+'손목']=W;});
+  [['오른',-1,f.hipR,f.knR],['왼',1,f.hipL,f.knL]].forEach(function(q){
+    var Hp=add(P,sp,q[1]*rig.hip*k), K=add(Hp,dv(rot+q[2]),rig.thigh), A=add(K,dv(rot+q[2]+q[3]),rig.shin);
+    J[q[0]+'엉덩이']=Hp;J[q[0]+'무릎']=K;J[q[0]+'발목']=A;});
+  var lift=-Math.min(J['오른발목'][1],J['왼발목'][1])+f.dy, ox=x||0;
+  function o(p){return [p[0]+ox,p[1]+lift]}
+  var out={};Object.keys(J).forEach(function(n){out[n]=o(J[n])});
+  return {J:out,N:o(N),P:o(P)};
+}
+function clipFrame(name,i){var c=CL[name];return F(c.frames[((i%c.frame_count)+c.frame_count)%c.frame_count])}
+
+/* ── 픽셀 그리기 ── */
+var INK='#1b1b2b',FAR='#8d90a8',WARM='#ff6a3d',COOL='#22a7e0',PINK='#ff7ab8',BERET='#33385a',GLASS='#18b88f',TOG='#f2b705',CHEEK='#ff9cc0';
+function P(ctx){
+  var o={c:ctx};
+  o.rect=function(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+  o.line=function(x0,y0,x1,y1,t,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);ctx.fillStyle=col;
+    var dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1,e=dx+dy,h=t>>1,g=0;
+    while(true){ctx.fillRect(x0-h,y0-h,t,t);if(x0===x1&&y0===y1)break;var e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}if(++g>2000)break}};
+  o.disc=function(cx,cy,r,col){ctx.fillStyle=col;cx=Math.round(cx);cy=Math.round(cy);var R=Math.max(1,Math.round(r));
+    for(var y=-R;y<=R;y++){var h=Math.floor(Math.sqrt(R*R-y*y+R*0.6));ctx.fillRect(cx-h,cy+y,2*h+1,1)}};
+  o.ring=function(cx,cy,r,col){ctx.fillStyle=col;cx=Math.round(cx);cy=Math.round(cy);var R=Math.max(1,Math.round(r));
+    for(var a=0;a<64;a++){var t=a/64*Math.PI*2;ctx.fillRect(Math.round(cx+Math.cos(t)*R),Math.round(cy+Math.sin(t)*R),1,1)}};
+  o.tri=function(ax,ay,bx,by,cx,cy,col){ctx.fillStyle=col;var minY=Math.round(Math.min(ay,by,cy)),maxY=Math.round(Math.max(ay,by,cy));
+    function ix(y,x0,y0,x1,y1){if((y<y0&&y<y1)||(y>y0&&y>y1)||y0===y1)return null;return x0+(y-y0)*(x1-x0)/(y1-y0)}
+    for(var y=minY;y<=maxY;y++){var xs=[ix(y,ax,ay,bx,by),ix(y,bx,by,cx,cy),ix(y,cx,cy,ax,ay)].filter(function(v){return v!=null});
+      if(xs.length<2)continue;var l=Math.min.apply(null,xs),r=Math.max.apply(null,xs);ctx.fillRect(Math.round(l),y,Math.max(1,Math.round(r-l)+1),1)}};
+  return o;
+}
+/* 몸 하나 그리기. opt: ox(골반이 놓일 화면 x), gy(땅의 화면 y), S(1단위 = S픽셀), cam(화면 가운데로 올 세계 x),
+   ghost(한 색으로만), joints(관절 점), look(장식에 쓸 몸: 대결 (가)용) */
+function drawFig(px,rigKey,f,view,opt){
+  var rig=RIGS[opt.body||rigKey], look=opt.look||rigKey, lookRig=RIGS[look], S=opt.S;
+  var r=opt.pre||fk(rig,f,view,opt.x||0), cam=opt.cam||0;
+  function sc(p){return [opt.ox+(p[0]-cam)*S,opt.gy-p[1]*S]}
+  var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P);
+  var t=Math.max(2,Math.round(S*0.022)), ink=opt.ghost||INK, far=opt.ghost||(view==='side'?FAR:INK);
+  var hide=opt.hide||'';
+  function limb(a,b,c,col){if(hide&&a===hide)return;px.line(J[a][0],J[a][1],J[b][0],J[b][1],t,col);px.line(J[b][0],J[b][1],J[c][0],J[c][1],t,col)}
+  var hr=Math.max(3,lookRig.head_r*S), H=J['머리'], face=view==='side'?1:0;
+  // 뒤쪽 장식 (X1 포니테일)
+  if(!opt.ghost&&look==='X1'){ if(face){px.disc(H[0]-hr*0.95,H[1]-hr*0.15,hr*0.62,INK);px.line(H[0]-hr*1.25,H[1],H[0]-hr*1.55,H[1]+hr*1.15,t,INK);}
+    else{px.disc(H[0]+hr*0.9,H[1]-hr*0.75,hr*0.5,INK);px.line(H[0]+hr*1.2,H[1]-hr*0.6,H[0]+hr*1.45,H[1]+hr*0.7,t,INK);} }
+  // 먼 쪽 팔다리
+  limb('왼엉덩이','왼무릎','왼발목',far); limb('왼어깨','왼팔꿈치','왼손목',far);
+  // 몸통·목·어깨선·엉덩이선
+  px.line(Pv[0],Pv[1],N[0],N[1],t,ink); px.line(N[0],N[1],H[0],H[1],t,ink);
+  px.line(J['오른어깨'][0],J['오른어깨'][1],J['왼어깨'][0],J['왼어깨'][1],t,ink);
+  px.line(J['오른엉덩이'][0],J['오른엉덩이'][1],J['왼엉덩이'][0],J['왼엉덩이'][1],t,ink);
+  limb('오른엉덩이','오른무릎','오른발목',ink);
+  // 발 (옆모습에서는 앞쪽으로 짧게)
+  if(view==='side'){[['오른발목',ink],['왼발목',far]].forEach(function(q){var a=J[q[0]];px.line(a[0],a[1],a[0]+Math.max(2,S*0.04),a[1],t,q[1])})}
+  // 머리
+  px.disc(H[0],H[1],hr,ink);
+  if(!opt.ghost){
+    var ex=face?[H[0]+hr*0.12,H[0]+hr*0.55]:[H[0]-hr*0.38,H[0]+hr*0.38], ey=H[1]-hr*0.05, es=hr>=7?2:1;
+    if(look==='X2'){ // 베레모
+      px.disc(H[0]+(face?-hr*0.15:hr*0.1),H[1]-hr*0.78,hr*0.78,BERET); px.rect(H[0]+(face?-hr*0.15:hr*0.1)-1,H[1]-hr*1.62,2,2,BERET);
+      px.disc(H[0],H[1],hr*0.92,ink); }
+    if(look==='X3'){ // 고양이 귀
+      var e1=face?[H[0]-hr*0.75,H[0]+hr*0.1]:[H[0]-hr*0.75,H[0]+hr*0.75];
+      e1.forEach(function(x0,i){px.tri(x0-hr*0.42,H[1]-hr*0.55,x0+hr*0.42,H[1]-hr*0.55,x0+(i===0?-hr*0.12:hr*0.12),H[1]-hr*1.5,ink)}); }
+    ex.forEach(function(x){px.rect(x-es/2,ey-es/2,es,es,'#fff')});
+    px.rect(ex[0]-es/2-(face?0:1),ey+es+1,es,1,CHEEK); px.rect(ex[1]-es/2+(face?0:1),ey+es+1,es,1,CHEEK);
+    if(look==='X2'){ex.forEach(function(x){px.ring(x,ey,Math.max(2,hr*0.3),GLASS)})}
+    if(look==='X1'){var bx=face?H[0]-hr*0.75:H[0]+hr*0.6, by=H[1]-hr*0.95;px.disc(bx-hr*0.22,by,hr*0.24,PINK);px.disc(bx+hr*0.22,by,hr*0.24,PINK);px.rect(bx-1,by-1,2,2,'#e0559a')}
+    if(look==='X3'){px.rect(N[0]-2,N[1]+2,2,2,TOG);px.rect(N[0]+1,N[1]+2,2,2,TOG)}
+  }
+  // 가까운 쪽 팔 (옆모습이면 몸통 앞)
+  limb('오른어깨','오른팔꿈치','오른손목',ink);
+  if(opt.joints!==false&&!opt.ghost){var js=t+1;
+    ['오른어깨','오른팔꿈치','오른손목','오른엉덩이','오른무릎','오른발목'].forEach(function(n){px.rect(J[n][0]-js/2,J[n][1]-js/2,js,js,WARM)});
+    ['왼어깨','왼팔꿈치','왼손목','왼엉덩이','왼무릎','왼발목'].forEach(function(n){if(hide==='왼어깨'&&(n==='왼팔꿈치'||n==='왼손목'))return;px.rect(J[n][0]-js/2,J[n][1]-js/2,js,js,COOL)});}
+  return {J:J,N:N,P:Pv,world:r,hr:hr};
+}
+function ground(px,x0,x1,gy,cam,S,ticks){px.rect(x0,gy,x1-x0,1,'#c9cede');
+  if(ticks){var step=0.25*S, off=((-cam*S)%step+step)%step;for(var x=x0+off;x<x1;x+=step)px.rect(x,gy+1,1,3,'#b4b9cc')}}
+function clear(c,col){var x=c.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle=col||'#f8f9fd';x.fillRect(0,0,c.width,c.height);return x}
+
+/* 겹침 캔버스(글자용): 픽셀 캔버스와 같은 크기로 맞춘다 */
+function ov(o,pix){var r=o.getBoundingClientRect(),d=window.devicePixelRatio||1;o.width=Math.max(1,Math.round(r.width*d));o.height=Math.max(1,Math.round(r.height*d));
+  var x=o.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return {x:x,k:r.width/pix.width,w:r.width,h:r.height}}
+function label(o,txt,px,py,col,size,align,bg){var x=o.x;x.font='700 '+(size||12)+'px '+FF;x.textAlign=align||'center';x.textBaseline='middle';
+  var X=px*o.k,Y=py*o.k;if(bg){var w=x.measureText(txt).width+8;x.fillStyle='rgba(255,255,255,.88)';x.fillRect(align==='left'?X-3:X-w/2,Y-9,w,18)}
+  x.fillStyle=col||'#1d2030';x.fillText(txt,X,Y)}
+
+/* ── 애니메이션 루프: 보이는 위젯만 ── */
+var ticks=[];
+function addTick(el,fn){var o={el:el,fn:fn,on:true};ticks.push(o);
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){o.on=e.isIntersecting})},{rootMargin:'80px'}).observe(el)}}
+var last=0;function loop(t){var dt=Math.min(0.1,(t-(last||t))/1000);last=t;ticks.forEach(function(o){if(o.on)o.fn(dt,t/1000)});requestAnimationFrame(loop)}
+
+var OL='#2a2233';
+var CHAR={
+ haru:{rig:'X1',ko:'하루',skin:'#ffe1d0',hair:'#f29bbf',hair2:'#2f3f86',eye:'#3b82c4',top:'#c9b6ea',sleeve:'#f6f6fa',coat:'#f6f6fa',leg:'#4d6ea8',shoe:'#b9a6dc',hairLen:2.3,hairW:1.0,buns:true,coat_on:true},
+ sia:{rig:'X2',ko:'시아',skin:'#fde3d3',hair:'#1f1f2b',hair2:'#3a3a4c',eye:'#5b6070',top:'#26262f',sleeve:'#26262f',apron:'#f3f3f6',leg:'#2b2b35',shoe:'#121216',hairLen:2.6,hairW:1.05,skirt:'#26262f',skirtLen:0.62,bow:'#8c8c99'},
+ moa:{rig:'X3',ko:'모아',skin:'#ffe4d2',hair:'#caa27a',hair2:'#a9825c',eye:'#c98a1e',top:'#b9834f',sleeve:'#b9834f',blouse:'#ffffff',bow:'#c4382f',apron:'#ffffff',leg:'#f4f1ea',shoe:'#7a4b2a',hairLen:2.2,hairW:1.2,skirt:'#26262f',skirtLen:0.7,band:true}};
+var KEYS={X1:'haru',X2:'sia',X3:'moa'};
+var HEADK=1.9;   /* 스프라이트 머리 크기: 뼈대의 머리 반지름 × 1.9 */
+function shade(h,k){var r=parseInt(h.slice(1,3),16),g=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);function c(v){return Math.max(0,Math.min(255,Math.round(v*k)))}return '#'+[c(r),c(g),c(b)].map(function(v){return ('0'+v.toString(16)).slice(-2)}).join('')}
+function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null,pts.map(function(p){return p[1]}))),maxY=Math.round(Math.max.apply(null,pts.map(function(p){return p[1]})));
+  ctx.fillStyle=fill;for(var y=minY;y<=maxY;y++){var xs=[];for(var i=0;i<pts.length;i++){var a=pts[i],b=pts[(i+1)%pts.length];if((y>=a[1]&&y<b[1])||(y>=b[1]&&y<a[1])){xs.push(a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1]))}}
+    xs.sort(function(p,q){return p-q});for(var j=0;j+1<xs.length;j+=2)ctx.fillRect(Math.round(xs[j]),y,Math.max(1,Math.round(xs[j+1]-xs[j])+1),1)}
+  if(edge)for(var e=0;e<pts.length;e++){var p=pts[e],q=pts[(e+1)%pts.length];px.line(p[0],p[1],q[0],q[1],1,edge)}}
+/* 캐릭터 그리기. opt: ox,gy,S,x,cam, bones(뼈대 겹쳐 보기), parts(조각 색칠), gaps(관절 틈), body(뼈 길이에 쓸 몸: 대결용) */
+var PARTCOL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#748ffc','#da77f2','#f783ac','#a9e34b','#3bc9db','#9775fa','#ff8787','#63e6be','#e599f7','#ffc078','#74c0fc'];
+function drawChar(px,ck,f,view,opt){var st=CHAR[ck],look=RIGS[st.rig],rig=RIGS[opt.body||st.rig],S=opt.S,back=view==='back',v=back?'front':view;
+  var r=opt.pre||fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
+  function sc(p){return [opt.ox+mir*(p[0]-cam)*S,opt.gy-p[1]*S]}
+  var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P),H=J['머리'],side=view==='side';
+  var k=v==='front'?1:0.2,spine=f.rot+f.lean,ss=[Math.cos(rad(spine)),-Math.sin(rad(spine))],sp=[Math.cos(rad(f.rot)),-Math.sin(rad(f.rot))],down=[Math.sin(rad(f.rot)),Math.cos(rad(f.rot))];
+  if(back){ss=[-ss[0],ss[1]];sp=[-sp[0],sp[1]];down=[-down[0],down[1]]}
+  var tl=Math.max(5,S*0.085),ts=Math.max(4,S*0.066),ta=Math.max(4,S*0.058),tf=Math.max(3,S*0.048),hr=look.head_r*S*HEADK,pi=0,parts=0;
+  function col(c){if(opt.parts){return PARTCOL[(pi++)%PARTCOL.length]}return c}
+  function seg(a,b,t,c){var A=a,B=b;if(opt.gaps){var dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,tr=Math.min(l*0.3,t*0.9);A=[a[0]+dx/l*tr,a[1]+dy/l*tr];B=[b[0]-dx/l*tr,b[1]-dy/l*tr]}
+    px.line(A[0],A[1],B[0],B[1],t+2,OL);px.line(A[0],A[1],B[0],B[1],t,c);parts++}
+  function disc(x,y,rr,c){px.disc(x,y,rr+1,OL);px.disc(x,y,rr,c)}
+  /* 두께가 있는 조각: a에서 b로 폭 w1 → w2, 한쪽에 그림자 */
+  function taper(a,b,w1,w2,c){var A=a,B=b,dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;
+    if(opt.gaps){var tr=Math.min(l*0.3,Math.max(w1,w2)*0.6);A=[a[0]+dx/l*tr,a[1]+dy/l*tr];B=[b[0]-dx/l*tr,b[1]-dy/l*tr]}
+    var nx=-dy/l,ny=dx/l,h1=w1/2,h2=w2/2;
+    poly(px,[[A[0]+nx*h1,A[1]+ny*h1],[B[0]+nx*h2,B[1]+ny*h2],[B[0]-nx*h2,B[1]-ny*h2],[A[0]-nx*h1,A[1]-ny*h1]],c,OL);
+    if(!opt.parts){var g1=Math.max(1,h1*0.55),g2=Math.max(1,h2*0.55);poly(px,[[A[0]+nx*(h1-1),A[1]+ny*(h1-1)],[B[0]+nx*(h2-1),B[1]+ny*(h2-1)],[B[0]+nx*(h2-g2),B[1]+ny*(h2-g2)],[A[0]+nx*(h1-g1),A[1]+ny*(h1-g1)]],shade(c,0.8),null)}
+    parts++}
+  function limb(pre,t,c,end,endc,far){var a=pre==='팔'?['어깨','팔꿈치','손목']:['엉덩이','무릎','발목'];
+    var w=pre==='팔'?[ta,ta*0.9,tf]:[tl,ts*1.05,ts*0.85];
+    return function(nm){var cc=far?shade(c,0.78):c,c1=col(cc),c2=col(cc);var p0=J[nm+a[0]],p1=J[nm+a[1]],p2=J[nm+a[2]];
+      taper(p0,p1,w[0],w[1],c1);taper(p1,p2,w[1],w[2],c2);if(!opt.gaps){px.disc(p1[0],p1[1],w[1]/2-0.5,c2)}
+      var e=p2;if(end==='hand'){disc(e[0],e[1],Math.max(2,tf*0.62),col(far?shade(st.skin,0.85):st.skin));parts++}
+      else{var sw=side?Math.max(5,S*0.1):w[2]+3,sh=Math.max(3,Math.round(S*0.035));px.rect(e[0]-(side?2:sw/2)-1,e[1]-sh+1,sw+2,sh+2,OL);px.rect(e[0]-(side?2:sw/2),e[1]-sh+2,sw,sh,col(far?shade(endc,0.8):endc));parts++}}}
+  var arm=function(far){return limb('팔',ta,st.sleeve,'hand',null,far)},leg=function(far){return limb('다리',tl,st.leg,'foot',st.shoe,far)};
+  // ① 뒷머리
+  function backHair(){var L=hr*st.hairLen*1.55,w=hr*st.hairW*1.08,cx=H[0]+(side?-hr*0.45:0);
+    poly(px,[[cx-w-1,H[1]-1],[cx+w+(side?-hr*0.4:1),H[1]-1],[cx+(side?w*0.2:w*1.08)+1,H[1]+L+1],[cx-w*1.08-1,H[1]+L+1]],OL);
+    poly(px,[[cx-w,H[1]],[cx+w+(side?-hr*0.4:0),H[1]],[cx+(side?w*0.2:w*1.08),H[1]+L],[cx-w*1.08,H[1]+L]],col(back?st.hair:shade(st.hair,0.85)));parts++}
+  if(side){arm(true)('왼');leg(true)('왼')}
+  if(!back)backHair();
+  if(!side){leg(false)('오른');leg(false)('왼')}else leg(false)('오른');
+  // ② 치마
+  if(st.skirt){var w0=Math.max(rig.hip*k*S+tl*0.8,S*0.09),w1=w0*1.7,L=rig.thigh*S*st.skirtLen,b0=[Pv[0]+down[0]*L,Pv[1]+down[1]*L];
+    var sk=[[Pv[0]-sp[0]*w0,Pv[1]-sp[1]*w0],[Pv[0]+sp[0]*w0,Pv[1]+sp[1]*w0],[b0[0]+sp[0]*w1,b0[1]+sp[1]*w1],[b0[0]-sp[0]*w1,b0[1]-sp[1]*w1]];
+    poly(px,sk,col(st.skirt),OL);parts++;
+    if(st.apron&&!back){var a0=w0*0.55,a1=w1*0.55;poly(px,[[Pv[0]-sp[0]*a0,Pv[1]-sp[1]*a0+1],[Pv[0]+sp[0]*a0,Pv[1]+sp[1]*a0+1],[b0[0]+sp[0]*a1,b0[1]+sp[1]*a1-1],[b0[0]-sp[0]*a1,b0[1]-sp[1]*a1-1]],col(st.apron),OL);parts++}}
+  // ③ 몸통 (하루는 흰 가운 위에 후드)
+  var wt=Math.max(rig.shoulder*k*S*1.15,S*0.075),wb=Math.max(rig.hip*k*S*1.35,S*0.07);
+  if(st.coat_on){var cl=rig.thigh*S*0.45,cb=[Pv[0]+down[0]*cl,Pv[1]+down[1]*cl];
+    poly(px,[[N[0]-ss[0]*(wt+1),N[1]-ss[1]*(wt+1)],[N[0]+ss[0]*(wt+1),N[1]+ss[1]*(wt+1)],[cb[0]+sp[0]*(wb+3),cb[1]+sp[1]*(wb+3)],[cb[0]-sp[0]*(wb+3),cb[1]-sp[1]*(wb+3)]],col(st.coat),OL);parts++;
+    if(!back){poly(px,[[N[0]-ss[0]*wt*0.5,N[1]-ss[1]*wt*0.5],[N[0]+ss[0]*wt*0.5,N[1]+ss[1]*wt*0.5],[Pv[0]+sp[0]*wb*0.5,Pv[1]+sp[1]*wb*0.5],[Pv[0]-sp[0]*wb*0.5,Pv[1]-sp[1]*wb*0.5]],col(st.top),null);parts++}}
+  else{poly(px,[[N[0]-ss[0]*wt,N[1]-ss[1]*wt],[N[0]+ss[0]*wt,N[1]+ss[1]*wt],[Pv[0]+sp[0]*wb,Pv[1]+sp[1]*wb],[Pv[0]-sp[0]*wb,Pv[1]-sp[1]*wb]],col(st.top),OL);parts++;
+    if(st.blouse&&!back){poly(px,[[N[0]-ss[0]*wt*0.35,N[1]-ss[1]*wt*0.35],[N[0]+ss[0]*wt*0.35,N[1]+ss[1]*wt*0.35],[Pv[0]+sp[0]*wb*0.3,Pv[1]+sp[1]*wb*0.3],[Pv[0]-sp[0]*wb*0.3,Pv[1]-sp[1]*wb*0.3]],col(st.blouse),null);parts++}
+    if(st.apron&&!st.blouse&&!back){var mid=[(N[0]+Pv[0])/2,(N[1]+Pv[1])/2];poly(px,[[mid[0]-ss[0]*wt*0.45,mid[1]-ss[1]*wt*0.45],[mid[0]+ss[0]*wt*0.45,mid[1]+ss[1]*wt*0.45],[Pv[0]+sp[0]*wb*0.55,Pv[1]+sp[1]*wb*0.55],[Pv[0]-sp[0]*wb*0.55,Pv[1]-sp[1]*wb*0.55]],col(st.apron),null);parts++}}
+  if(back)backHair();
+  // ④ 팔
+  if(!side){arm(false)('오른');arm(false)('왼')}else arm(false)('오른');
+  // ⑤ 목과 머리
+  var nk=[N[0]+(H[0]-N[0])*0.35,N[1]+(H[1]-N[1])*0.35];seg(N,nk,Math.max(3,ta*0.8),col(st.skin));
+  if(st.bow&&!back){px.rect(N[0]-3,N[1]+1,2,3,st.bow);px.rect(N[0]+1,N[1]+1,2,3,st.bow);px.rect(N[0]-1,N[1]+2,2,2,shade(st.bow,0.7))}
+  disc(H[0],H[1],hr,col(back?st.hair:st.skin));parts++;
+  if(!back){ // 앞머리
+    var cut=H[1]-hr*0.2,R=Math.round(hr+1),cx=Math.round(H[0]+(side?-hr*0.12:0)),cy=Math.round(H[1]-hr*0.12),hc=col(st.hair);
+    for(var y=-R;y<=R;y++){if(cy+y>cut)break;var h=Math.floor(Math.sqrt(Math.max(0,R*R-y*y+R*0.6)));px.rect(cx-h,cy+y,2*h+1,1,y===-R?OL:hc)}
+    px.rect(cx-R,cy-1,3,Math.round(hr*1.25),hc);if(!side)px.rect(cx+R-2,cy-1,3,Math.round(hr*1.25),hc);parts++;
+    if(st.hair2&&ck==='haru'){px.rect(cx+Math.round(hr*0.2),cy-R+1,2,Math.round(hr*0.9),st.hair2)}
+    // 얼굴
+    var ey=H[1]+hr*0.15,ex=side?[H[0]+hr*0.5]:[H[0]-hr*0.4,H[0]+hr*0.4],eh=hr>=10?4:hr>=7?3:2,ew=hr>=12?3:2;
+    ex.forEach(function(x){px.rect(x-1,ey-1,ew,eh+1,OL);px.rect(x-1,ey,ew,eh,st.eye);px.rect(x-1,ey,1,1,'#ffffff');px.rect(x-1+(side?0:(x<H[0]?-1:1)),ey+eh+1,ew,1,'#ffb3c7')});
+    px.rect(side?H[0]+hr*0.62:H[0]-0.5,ey+eh+1,1,1,'#c45c6a');
+  }
+  if(st.buns){var bz=side?[[H[0]-hr*0.7,H[1]-hr*0.85]]:[[H[0]-hr*0.78,H[1]-hr*0.82],[H[0]+hr*0.78,H[1]-hr*0.82]];bz.forEach(function(b){disc(b[0],b[1],hr*0.42,col(st.hair))});parts+=bz.length}
+  if(st.band){px.line(H[0]-hr*0.95,H[1]-hr*0.55,H[0]+(side?hr*0.2:hr*0.95),H[1]-hr*0.75,2,'#ffffff');px.line(H[0]-hr*0.95,H[1]-hr*0.55+2,H[0]+(side?hr*0.2:hr*0.95),H[1]-hr*0.75+2,1,'#d8d8e0')}
+  if(opt.bones){var X=px.c;['오른어깨','오른팔꿈치','오른손목','왼어깨','왼팔꿈치','왼손목','오른엉덩이','오른무릎','오른발목','왼엉덩이','왼무릎','왼발목'].forEach(function(n){px.rect(J[n][0]-1,J[n][1]-1,3,3,n.indexOf('오른')===0?WARM:COOL)});
+    [['오른어깨','오른팔꿈치'],['오른팔꿈치','오른손목'],['왼어깨','왼팔꿈치'],['왼팔꿈치','왼손목'],['오른엉덩이','오른무릎'],['오른무릎','오른발목'],['왼엉덩이','왼무릎'],['왼무릎','왼발목']].forEach(function(e){px.line(J[e[0]][0],J[e[0]][1],J[e[1]][0],J[e[1]][1],1,'#0f9488')});
+    px.line(Pv[0],Pv[1],N[0],N[1],1,'#0f9488');px.line(N[0],N[1],H[0],H[1],1,'#0f9488')}
+  return {J:J,N:N,P:Pv,H:H,hr:hr,parts:parts,world:r};
+}
+function colorsIn(c,x0,y0,w,h,bg){var d=c.getContext('2d').getImageData(x0,y0,w,h).data,s={};for(var i=0;i<d.length;i+=4){var k=(d[i]<<16)|(d[i+1]<<8)|d[i+2];s[k]=1}var n=Object.keys(s).length;return bg?n-1:n}
+/* ══ 6-3 사이를 채워라 · 페이지 동작 (6-1 계산 + 6-2 캐릭터 그리기 위에 얹는다) ══ */
+var SEGS={walk:{clip:'walk',a:0,b:12,mid:6,ko:'걷기 반 걸음 (0 → 12)'},jump:{clip:'jump',a:8,b:18,mid:12,ko:'점프: 웅크리기 → 꼭대기 (8 → 18)'},
+  dance:{clip:'dance',a:0,b:12,mid:null,ko:'춤: 만세 → 한 팔 찌르기 (0 → 12)'},wave:{clip:'wave',a:0,b:12,mid:6,ko:'손 흔들기 (0 → 12)'}};
+function smooth3(t){return t*t*(3-2*t)}
+function lerpF(fa,fb,s){var o={};CH.forEach(function(c){o[c]=fa[c]+(fb[c]-fa[c])*s});return o}
+/* 각도 보간: 가운데 키 포즈를 쓰면 a→mid, mid→b 두 구간으로 */
+function angAt(sg,t,ease,useMid){var c=sg.clip,n=sg.b-sg.a,f=function(i){return clipFrame(c,i)};
+  if(useMid&&sg.mid!=null){var tm=(sg.mid-sg.a)/n;if(t<=tm){var u=t/tm;return lerpF(f(sg.a),f(sg.mid),ease?smooth3(u):u)}var u2=(t-tm)/(1-tm);return lerpF(f(sg.mid),f(sg.b),ease?smooth3(u2):u2)}
+  return lerpF(f(sg.a),f(sg.b),ease?smooth3(t):t)}
+/* 위치 보간: 관절 좌표를 곧게 섞는다 (가운데 키 포즈를 쓰면 두 구간) */
+function posAt(rig,sg,t,useMid){var c=sg.clip,v=CL[c].view;function lp(i,j,u){var A=fk(rig,clipFrame(c,i),v,0),B=fk(rig,clipFrame(c,j),v,0),o={J:{}};
+    Object.keys(A.J).forEach(function(n){o.J[n]=[A.J[n][0]+(B.J[n][0]-A.J[n][0])*u,A.J[n][1]+(B.J[n][1]-A.J[n][1])*u]});o.N=[A.N[0]+(B.N[0]-A.N[0])*u,A.N[1]+(B.N[1]-A.N[1])*u];o.P=[A.P[0]+(B.P[0]-A.P[0])*u,A.P[1]+(B.P[1]-A.P[1])*u];return o}
+  var n=sg.b-sg.a;if(useMid&&sg.mid!=null){var tm=(sg.mid-sg.a)/n;return t<=tm?lp(sg.a,sg.mid,t/tm):lp(sg.mid,sg.b,(t-tm)/(1-tm))}return lp(sg.a,sg.b,t)}
+function jointsOf(r){return JN.map(function(n){return r.J[n]})}
+function meanDist(A,B){var s=0;for(var i=0;i<A.length;i++)s+=Math.hypot(A[i][0]-B[i][0],A[i][1]-B[i][1]);return s/A.length*170}
+/* 코드 1의 compare와 같은 계산: 사이 프레임마다 관절 13점 평균 거리(cm)를 정답과 비교 */
+function compareSeg(sg,useMid){var rig=RIGS.X1,v=CL[sg.clip].view,n=sg.b-sg.a,R={hold:0,pos:0,ang:0,ease:0},armMin=1,L=rig.upper_arm+rig.forearm;
+  for(var i=1;i<n;i++){var t=i/n,T=jointsOf(fk(rig,clipFrame(sg.clip,sg.a+i),v,0));
+    R.hold+=meanDist(T,jointsOf(fk(rig,clipFrame(sg.clip,sg.a),v,0)));
+    var pp=posAt(rig,sg,t,useMid);R.pos+=meanDist(T,jointsOf(pp));
+    ['오른','왼'].forEach(function(s){armMin=Math.min(armMin,Math.hypot(pp.J[s+'손목'][0]-pp.J[s+'어깨'][0],pp.J[s+'손목'][1]-pp.J[s+'어깨'][1])/L)});
+    R.ang+=meanDist(T,jointsOf(fk(rig,angAt(sg,t,false,useMid),v,0)));R.ease+=meanDist(T,jointsOf(fk(rig,angAt(sg,t,true,useMid),v,0)))}
+  Object.keys(R).forEach(function(k){R[k]/=(n-1)});R.armMin=armMin;return R}
+
+/* 한 레인에 한 방법을 그린다. look: 'stick'(X1) 또는 'haru' */
+function drawLane(px,look,method,sg,t,useMid,ox,gy,S,ghost){var c=sg.clip,v=CL[c].view,n=sg.b-sg.a,rig=RIGS.X1;
+  function D(f,pre,g){if(look==='haru')drawChar(px,'haru',f,v,{ox:ox,gy:gy,S:S,pre:pre,ghost:g});else drawFig(px,'X1',f,v,{ox:ox,gy:gy,S:S,pre:pre,ghost:g,joints:!g})}
+  if(ghost){var fi=Math.round(t*n);var tr=clipFrame(c,sg.a+fi);if(look==='haru')drawFig(px,'X1',tr,v,{ox:ox,gy:gy,S:S,ghost:'#3fc79a',joints:false});else drawFig(px,'X1',tr,v,{ox:ox,gy:gy,S:S,ghost:'#3fc79a',joints:false});return}
+  if(method==='hold'){D(clipFrame(c,t<1?sg.a:sg.b))}
+  else if(method==='pos'){var pp=posAt(rig,sg,t,useMid);D(angAt(sg,t,false,useMid),pp)}
+  else if(method==='ang'){D(angAt(sg,t,true,useMid))}
+  else if(method==='truth'){D(clipFrame(c,sg.a+Math.round(t*n)))}
+}
+/* 섞기: 첫 장면과 끝 장면 그림을 겹쳐 그린다 (픽셀을 섞는다) */
+var _off={};function offCanvas(k,w,h){var c=_off[k];if(!c){c=document.createElement('canvas');_off[k]=c}c.width=w;c.height=h;return c}
+function drawBlend(ctx,look,sg,t,x0,w,h,gy,S){var v=CL[sg.clip].view;['A','B'].forEach(function(k,i){var cv=offCanvas(k,w,h),x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.fillStyle='#f8f9fd';x.fillRect(0,0,w,h);
+    var f=clipFrame(sg.clip,i?sg.b:sg.a);if(look==='haru')drawChar(P(x),'haru',f,v,{ox:w/2,gy:gy,S:S});else drawFig(P(x),'X1',f,v,{ox:w/2,gy:gy,S:S})});
+  ctx.globalAlpha=1;ctx.drawImage(_off.A,x0,0);ctx.globalAlpha=t;ctx.drawImage(_off.B,x0,0);ctx.globalAlpha=1}
+
+/* ── 히어로: 하루가 걷는다 ── */
+function hero(){var c=$('cHero'),px=P(c.getContext('2d')),T=0;
+  function draw(){clear(c);var C=CL.walk,N=C.frame_count,i=Math.floor(T)%N,cyc=Math.floor(T/N),wx=C.root_x.X1[i]+cyc*C.stride.X1;ground(px,0,320,146,wx,110,true);drawChar(px,'haru',clipFrame('walk',i),'side',{ox:160,gy:146,S:110,x:wx,cam:wx})}
+  if(reduce){draw();return}addTick(c,function(dt){T+=dt*FPS;draw()});window.addEventListener('resize',draw);draw()}
+
+/* ── 2 네 가지 계산 ── */
+var MNAME={hold:'① 반복',blend:'② 섞기',pos:'③ 위치 보간',ang:'④ 각도 보간'};
+function methods(){var c=$('cMeth'),o=$('oMeth'),ctx=c.getContext('2d'),px=P(ctx),sk='walk',look='stick',useMid=false,ghost=true,playing=!reduce,T=0;
+  var LW=100,GY=140,S=82,MS=['hold','blend','pos','ang'];
+  function sg(){return SEGS[sk]}
+  function draw(){var g=sg(),n=g.b-g.a,i=Math.min(n,Math.floor(T)),t=i/n;ctx.imageSmoothingEnabled=false;ctx.fillStyle='#f8f9fd';ctx.fillRect(0,0,c.width,c.height);
+    MS.forEach(function(m,j){var ox=LW*(j+0.5);if(m==='blend'){drawBlend(ctx,look,g,t,LW*j,LW,c.height,GY,S)}else{if(ghost)drawLane(px,look,'truth',g,t,useMid,ox,GY,S,true);drawLane(px,look,m,g,t,useMid,ox,GY,S,false)}
+      ground(px,LW*j+3,LW*(j+1)-3,GY,0,1,false);if(j)px.rect(LW*j,4,1,c.height-8,'#d6d9e6')});
+    var O=ov(o,c);MS.forEach(function(m,j){label(O,MNAME[m],LW*(j+0.5),9,'#1d2030',11.5,'center',true)});label(O,'사이 '+i+' / '+n+(ghost?' · 연두 = 정답':''),6,c.height-8,'#0f766e',11,'left',true);
+    $('methScrub').max=n;$('methScrub').value=i;$('methF').textContent=i+' / '+n}
+  function stats(){var g=sg(),R=compareSeg(g,useMid);
+    kpis($('kMeth'),[[R.hold.toFixed(1)+'cm','① 반복: 관절 평균 오차','r'],['정할 수 없음','② 섞기: 두 자세가 겹친다 (코드 2에서 그림으로 잰다)','a'],[R.pos.toFixed(1)+'cm · 팔 '+Math.round(R.armMin*100)+'%','③ 위치 보간: 오차 · 가장 짧은 팔',R.armMin<0.8?'r':''],[R.ease.toFixed(1)+'cm','④ 각도 보간(부드럽게): 관절 평균 오차','t']]);
+    var tip={walk:'반 걸음 사이에는 뒷발이 앞으로 지나가는 "지나가기" 자세(6프레임)가 있다. 첫·끝만 주면 각도 보간도 이 자세를 정확히는 모른다(무릎을 덜 굽힌다).',
+      jump:'웅크리기와 꼭대기 사이에는 다리를 쭉 펴고 땅을 박차는 자세(12프레임)가 있다. 첫·끝 장면에는 둘 다 무릎이 굽어 있어서, 어떤 계산도 "쭉 편 다리"를 만들어 내지 못한다.',
+      dance:'이 구간은 사이에 키 포즈가 없다. 그래서 각도 보간이 정답과 거의 같다. 위치 보간은 팔을 크게 돌리는 곳에서 팔이 55%까지 줄어든다.',
+      wave:'팔꿈치만 오가는 작은 동작이라 모든 방법의 오차가 작다. 작은 동작에서는 방법의 차이가 잘 드러나지 않는다.'};
+    $('insMeth').innerHTML='<p>'+tip[sk]+(useMid&&g.mid!=null?' <b class="g">가운데 키 포즈('+g.mid+'프레임)를 주자 ④의 오차가 '+R.ease.toFixed(1)+'cm로 줄었다.</b>':'')+'</p>';
+    var mb=$('methMid');mb.disabled=g.mid==null;if(g.mid==null){useMid=false;mb.setAttribute('aria-pressed','false')}}
+  seg('[data-ms]',function(b){sk=b.getAttribute('data-ms');T=0;stats();draw()});
+  seg('[data-ml]',function(b){look=b.getAttribute('data-ml');draw()});
+  $('methMid').addEventListener('click',function(){useMid=!useMid;this.setAttribute('aria-pressed',useMid?'true':'false');stats();draw()});
+  $('methGhost').addEventListener('click',function(){ghost=!ghost;this.setAttribute('aria-pressed',ghost?'true':'false');draw()});
+  var pb=$('methPlay');pb.textContent=playing?'❚❚ 정지':'▶ 재생';pb.addEventListener('click',function(){playing=!playing;pb.textContent=playing?'❚❚ 정지':'▶ 재생'});
+  $('methScrub').addEventListener('input',function(){playing=false;pb.textContent='▶ 재생';T=+this.value;draw()});
+  var hold=0;addTick(c,function(dt){if(!playing)return;var n=sg().b-sg().a;T+=dt*8;if(T>n){hold+=dt;T=n;if(hold>0.9){hold=0;T=0}}draw()});
+  stats();window.addEventListener('resize',draw);draw()}
+
+/* ── 3 대결: 점프 가운데 프레임 ── */
+function duel(){var pick=null,opened=false,c=$('cDuel'),o=$('oDuel'),px=P(c.getContext('2d')),g=SEGS.jump;
+  document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){pick=b.getAttribute('data-pick');document.querySelectorAll('[data-pick]').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('duelOpen').disabled=false})});
+  $('duelOpen').addEventListener('click',function(){opened=true;$('duelBody').hidden=false;draw();table()});
+  function draw(){if(!opened)return;clear(c,'#f8f9fd');var t=0.4,S=78,GY=140,xs=[60,180,300];
+    [['pos',false],['ang',false],['ang',true]].forEach(function(q,j){drawLane(px,'stick','truth',g,t,q[1],xs[j],GY,S,true);drawLane(px,'stick',q[0],g,t,q[1],xs[j],GY,S,false);ground(px,120*j+4,120*(j+1)-4,GY,0,1,false)});
+    var O=ov(o,c);['③ 위치 보간','④ 각도 보간','④ + 가운데 키 포즈'].forEach(function(s,j){label(O,s,xs[j],9,j===2?'#0f766e':'#c2410c',11.5,'center',true)});label(O,'12프레임 (정답: 땅을 박차는 자세, 연두)',6,c.height-8,'#0f766e',11,'left',true)}
+  function table(){var A=compareSeg(g,false),B=compareSeg(g,true);
+    $('duelTab').innerHTML='<thead><tr><th>방법 (점프 8 → 18)</th><th>관절 평균 오차</th><th>가장 짧아진 팔</th><th>판정</th></tr></thead><tbody>'+
+      '<tr><td>③ 위치 보간</td><td class="n">'+A.pos.toFixed(1)+'cm</td><td class="n" style="color:#c2410c"><b>'+Math.round(A.armMin*100)+'%</b></td><td>오차는 작아 보여도 팔이 쪼그라든다</td></tr>'+
+      '<tr><td>④ 각도 보간 (부드럽게)</td><td class="n">'+A.ease.toFixed(1)+'cm</td><td class="n">100%</td><td>몸은 지키지만 박차는 자세를 모른다</td></tr>'+
+      '<tr class="hl"><td>④ + 가운데 키 포즈 (12프레임)</td><td class="n"><b>'+B.ease.toFixed(1)+'cm</b><br><span class="small muted">앞 0.0 · 뒤 0.5</span></td><td class="n">100%</td><td>몸도 자세도 맞는다</td></tr></tbody>';
+    var m={bot:'연구실 로봇을 골랐다면: 숫자 하나(평균 오차)만 보면 위치 보간이 '+A.pos.toFixed(1)+'cm로 각도 보간('+A.ease.toFixed(1)+'cm)보다 작다. 그러나 팔이 '+Math.round(A.armMin*100)+'%로 쪼그라든 그림을 "정확하다"고 할 수는 없다.',
+      fly:'초파리 연구원을 골랐다면: 몸을 지킨다는 점은 맞다. 그러나 평균 오차는 오히려 더 크다. 첫·끝 장면 어디에도 "쭉 편 다리"가 없기 때문이다.',
+      none:'"둘 다 아님"을 골랐다면: 정답이다. 문제는 계산 방법이 아니라 정보다. 가운데 키 포즈 하나를 주자 오차가 '+B.ease.toFixed(1)+'cm로 떨어졌다.'};
+    $('duelVerdict').innerHTML='<div class="say doc"><img src="assets/chars/doc_judge.webp" alt="박사"><div class="bub"><span class="who">박사의 판정</span><b>가운데 키 포즈 승.</b> '+m[pick]+' 업무 말로 바꾸면 이렇습니다. "첫·끝 장면 사이에 꼭 거쳐야 할 자세가 있으면, 그 자세를 장면으로 하나 더 준다." AI 영상 도구도 마찬가지예요.</div></div>'}
+  window.addEventListener('resize',draw)}
+
+/* ── 5 내 영상 점검기 ── */
+function checker(){var vid=$('ckVideo'),sheet=$('cSheet3'),sctx=sheet.getContext('2d'),sk='walk',overlay=true,frames=[],marks=[],busy=false,src='demo_ease';
+  var W=320,H=180,work=document.createElement('canvas');work.width=W;work.height=H;var wx=work.getContext('2d',{willReadFrequently:true});
+  function setDemo(name){src=name;vid.innerHTML='<source src="assets/video/'+name+'.webm" type="video/webm"><source src="assets/video/'+name+'.mp4" type="video/mp4">';vid.load();$('ckName').textContent='예시 영상: '+{demo_truth:'정답(라이브러리)',demo_hold:'① 반복',demo_blend:'② 섞기',demo_pos:'③ 위치 보간',demo_ease:'④ 각도 보간'}[name]}
+  function seek(t){return new Promise(function(res){var done=false;function f(){if(done)return;done=true;vid.removeEventListener('seeked',f);res()}vid.addEventListener('seeked',f);vid.currentTime=t;setTimeout(f,1500)})}
+  function gray(d){var ink=0,g=0;for(var i=0;i<d.length;i++){if(d[i]<230){ink++;if(d[i]>70&&d[i]<190)g++}}return ink?g/ink*100:0}
+  async function analyze(){if(busy)return;busy=true;$('ckGo').disabled=true;$('ckStat').textContent='영상을 재생하며 프레임을 꺼내는 중…';
+    try{if(vid.readyState<1)await new Promise(function(r){vid.addEventListener('loadedmetadata',r,{once:true})});
+      var dur=vid.duration||0.5,rate=dur<2?0.25:1,i;frames=[];
+      function grab(){wx.drawImage(vid,0,0,W,H);var d=wx.getImageData(0,0,W,H).data,gr=new Uint8Array(W*H);for(var p=0,q=0;p<d.length;p+=4,q++)gr[q]=0.299*d[p]+0.587*d[p+1]+0.114*d[p+2];frames.push(gr)}
+      vid.pause();vid.loop=false;await seek(0);
+      /* 영상을 재생하면서 새로 그려지는 프레임마다 하나씩 꺼낸다 (멈춘 채 건너뛰기는 브라우저마다 그림이 안 바뀌기도 한다) */
+      await new Promise(function(res){var last=-1,done=false,tid;function fin(){if(done)return;done=true;clearInterval(tid);vid.pause();res()}
+        if(vid.requestVideoFrameCallback){var onf=function(now,meta){if(done)return;if(meta.mediaTime!==last){last=meta.mediaTime;grab()}if(!vid.ended)vid.requestVideoFrameCallback(onf)};vid.requestVideoFrameCallback(onf)}
+        else{tid=setInterval(grab,1000/24/rate)}
+        vid.addEventListener('ended',fin,{once:true});setTimeout(fin,dur/rate*1000+2500);vid.playbackRate=rate;vid.play().catch(fin)});
+      vid.playbackRate=1;vid.loop=true;var n=frames.length;if(n<2)throw new Error('frames');
+      var ch=[];for(i=1;i<n;i++){var s=0,A=frames[i],B=frames[i-1];for(var k=0;k<A.length;k++)s+=Math.abs(A[k]-B[k]);ch.push(s/A.length/2.55)}
+      var sorted=ch.slice().sort(function(a,b){return a-b}),med=sorted[Math.floor(sorted.length/2)],mean=ch.reduce(function(a,b){return a+b},0)/ch.length,ref=med>0.02?med:mean;
+      var still=ch.filter(function(v){return v<0.02}).length,jumps=ch.filter(function(v){return v>3*ref}).length,gs=frames.map(gray),ghostv=Math.max.apply(null,gs)-Math.min(gs[0],gs[gs.length-1]);
+      marks=[];var show=Math.min(12,n);for(i=0;i<show;i++)marks.push(0);
+      kpis($('kCheck'),[[n+'장','읽은 프레임'],[still,'멈춘 사이',still>n*0.5?'r':''],[jumps,'튄 사이',jumps>0?'a':'t'],[ghostv.toFixed(1)+'%p','겹침 흔적 (흐린 회색↑)',ghostv>20?'r':'t'],['—','뼈대와 맞는 프레임 (아래에서 판정)']]);
+      var msg=[];if(still>n*0.5)msg.push('<b class="r">절반 넘는 사이가 멈춰 있다.</b> 앞 장면을 반복하다 한 번에 바꾼 영상일 수 있다.');
+      if(ghostv>20)msg.push('<b class="r">가운데 프레임에서 흐린 회색이 크게 늘었다.</b> 두 장면을 겹쳐 섞은(크로스페이드) 흔적이다.');
+      if(jumps>0&&still<=n*0.5)msg.push('평소의 3배 넘게 바뀐 사이가 '+jumps+'번 있다. 그 자리의 프레임을 아래 모아 보기에서 확인한다.');
+      if(!msg.length)msg.push('<b class="g">멈춤·튐·겹침 흔적이 모두 작다.</b> 이제 아래 모아 보기에서 자세가 라이브러리 뼈대와 맞는지 눈으로 판정한다.');
+      $('insCheck').innerHTML='<p>'+msg.join(' ')+'</p>';$('ckStat').textContent='';drawSheet()}
+    catch(e){$('ckStat').textContent='영상을 읽지 못했습니다. 다른 형식(mp4·webm)으로 다시 시도해 주세요.'}
+    busy=false;$('ckGo').disabled=false}
+  function bbox(gr){var x0=W,y0=H,x1=-1,y1=-1;for(var y=0;y<H;y++)for(var x=0;x<W;x++){if(gr[y*W+x]<200){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}return x1<0?null:[x0,y0,x1,y1]}
+  function drawSheet(){var n=frames.length,show=marks.length,cols=6,tw=160,th=90,rows=Math.ceil(show/cols);sheet.width=cols*tw;sheet.height=rows*th;sctx.fillStyle='#fff';sctx.fillRect(0,0,sheet.width,sheet.height);
+    var g=SEGS[sk],img=sctx.createImageData(W,H),tmp=offCanvas('tile',W,H),tx=tmp.getContext('2d');
+    for(var j=0;j<show;j++){var fi=Math.round(j*(n-1)/Math.max(1,show-1)),gr=frames[fi];for(var p=0;p<gr.length;p++){img.data[p*4]=img.data[p*4+1]=img.data[p*4+2]=gr[p];img.data[p*4+3]=255}
+      tx.putImageData(img,0,0);var X=(j%cols)*tw,Y=Math.floor(j/cols)*th;sctx.drawImage(tmp,X,Y,tw,th);
+      if(overlay){var bb=bbox(gr);if(bb){var t=fi/Math.max(1,n-1),lf=g.a+Math.round(t*(g.b-g.a)),r=fk(RIGS.X1,clipFrame(g.clip,lf),CL[g.clip].view,0),ys=[],xs=[];
+          Object.keys(r.J).forEach(function(k){xs.push(r.J[k][0]);ys.push(r.J[k][1])});var hy=Math.max.apply(null,ys)+RIGS.X1.head_r,ly=Math.min.apply(null,ys),sc=(bb[3]-bb[1])/Math.max(0.1,hy-ly)*(th/H),cx=X+(bb[0]+bb[2])/2*(tw/W),by=Y+bb[3]*(th/H);
+          sctx.strokeStyle='rgba(15,148,136,.9)';sctx.lineWidth=2;function L(a,b){sctx.beginPath();sctx.moveTo(cx+(a[0]-0)*sc,by-(a[1]-ly)*sc);sctx.lineTo(cx+(b[0]-0)*sc,by-(b[1]-ly)*sc);sctx.stroke()}
+          [['오른어깨','오른팔꿈치'],['오른팔꿈치','오른손목'],['왼어깨','왼팔꿈치'],['왼팔꿈치','왼손목'],['오른엉덩이','오른무릎'],['오른무릎','오른발목'],['왼엉덩이','왼무릎'],['왼무릎','왼발목']].forEach(function(e){L(r.J[e[0]],r.J[e[1]])});L(r.P,r.N);L(r.N,r.J['머리'])}}
+      var mk=marks[j];sctx.fillStyle=mk===1?'rgba(15,148,136,.9)':mk===2?'rgba(194,65,12,.9)':'rgba(29,32,48,.55)';sctx.fillRect(X+4,Y+4,mk?22:40,18);sctx.fillStyle='#fff';sctx.font='bold 12px '+FF;sctx.fillText(mk===1?'✓':mk===2?'✗':'판정',X+8,Y+17);
+      sctx.strokeStyle='#d6d9e6';sctx.lineWidth=1;sctx.strokeRect(X+0.5,Y+0.5,tw-1,th-1)}
+    var ok=marks.filter(function(m){return m===1}).length,bad=marks.filter(function(m){return m===2}).length,el=document.querySelector('#kCheck .kpi:last-child b');if(el)el.textContent=(ok+bad)?Math.round(ok/(ok+bad)*100)+'% ('+ok+'/'+(ok+bad)+')':'—'}
+  sheet.addEventListener('click',function(e){if(!marks.length)return;var r=sheet.getBoundingClientRect(),x=(e.clientX-r.left)*sheet.width/r.width,y=(e.clientY-r.top)*sheet.height/r.height,j=Math.floor(y/90)*6+Math.floor(x/160);if(j<marks.length){marks[j]=(marks[j]+1)%3;drawSheet()}});
+  seg('[data-cd]',function(b){setDemo(b.getAttribute('data-cd'));frames=[];marks=[];$('kCheck').innerHTML='';$('insCheck').innerHTML='';sctx.clearRect(0,0,sheet.width,sheet.height)});
+  seg('[data-cs]',function(b){sk=b.getAttribute('data-cs');if(frames.length)drawSheet()});
+  $('ckOverlay').addEventListener('click',function(){overlay=!overlay;this.setAttribute('aria-pressed',overlay?'true':'false');if(frames.length)drawSheet()});
+  $('ckFile').addEventListener('change',function(){var f=this.files&&this.files[0];if(!f)return;vid.innerHTML='';vid.src=URL.createObjectURL(f);vid.load();$('ckName').textContent='내 영상: '+f.name;frames=[];marks=[];document.querySelectorAll('[data-cd]').forEach(function(x){x.setAttribute('aria-pressed','false')})});
+  $('ckGo').addEventListener('click',analyze);setDemo('demo_ease')}
+
+/* ── 아바타·아웃트로 ── */
+function avatars(){document.querySelectorAll('canvas[data-avatar]').forEach(function(c){var k=c.getAttribute('data-avatar'),x=clear(c,'#eef0f7'),px=P(x),f=clipFrame('idle',0);
+  if(CHAR[k]){var rig=RIGS[CHAR[k].rig],S=c.width*1.3,r=fk(rig,f,'front',0),top=(r.J['머리'][1]+rig.head_r*HEADK*1.9)*S;drawChar(px,k,f,'front',{ox:c.width/2,gy:top+2,S:S})}})}
+function outro(){var c=$('cOutro'),px=P(c.getContext('2d')),T=0,xs=[50,120,190];
+  function draw(){clear(c);ground(px,0,240,132,0,1,false);var N=CL.jump.frame_count,i=Math.floor(T)%(N+10);i=Math.min(N-1,i);['haru','sia','moa'].forEach(function(k,j){drawChar(px,k,clipFrame('jump',i),'side',{ox:xs[j],gy:132,S:80})})}
+  if(reduce){T=18;draw();return}addTick(c,function(dt){T+=dt*FPS;draw()});draw()}
+
+function init(){avatars();hero();methods();duel();checker();outro();requestAnimationFrame(loop)}
+return {init:init,compareSeg:compareSeg};
+})();
+/* ══ 시리즈 목록 ══ */
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{f:'6-3_inbetween.html',n:'6-3',t:'사이를 채워라',ready:1},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
+(function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
+  el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
+    if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
+    if(s.ready)return '<a href="'+s.f+'">'+s.n+' '+s.t+'</a>';return '<span class="off" title="준비 중">'+s.n+' '+s.t+'</span>'}).join('')})();
+
+/* ══ 공통 A: 코드 패널 ══ */
+var CODE={};
+(function(){
+function src(id){var el=document.getElementById('src-'+id);return el?el.textContent.replace(/^\n/,''):''}
+CODE.code1={name:'6-3_code1_inbetween',title:'6-3 사이를 채워라 · 코드 1: 사이 채우기 네 가지를 정답과 비교',text:src('code1')};
+CODE.code2={name:'6-3_code2_videocheck',title:'6-3 사이를 채워라 · 코드 2: AI 영상 프레임 점검기',text:src('code2')};
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var KW=/\b(import|from|as|def|return|for|in|if|else|elif|lambda|with|while|True|False|None|and|or|not|try|except|pass)\b/g;
+function hl(code){return code.split('\n').map(function(line){var out='',i=0,q=null,start=0;
+  for(;i<line.length;i++){var ch=line[i];
+    if(q){if(ch==='\\'){i++;continue}if(ch===q){out+='<span class="cm-s">'+esc(line.slice(start,i+1))+'</span>';q=null;start=i+1}continue}
+    if(ch==='"'||ch==="'"){out+=esc(line.slice(start,i)).replace(KW,'<span class="cm-k">$1</span>');q=ch;start=i;continue}
+    if(ch==='#'){out+=esc(line.slice(start,i)).replace(KW,'<span class="cm-k">$1</span>')+'<span class="cm-c">'+esc(line.slice(i))+'</span>';start=line.length;break}}
+  if(start<line.length)out+=q?'<span class="cm-s">'+esc(line.slice(start))+'</span>':esc(line.slice(start)).replace(KW,'<span class="cm-k">$1</span>');
+  return out}).join('\n')}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},1800)}
+function copy(text,msg){function fb(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'복사했습니다')}catch(e){toast('복사하지 못했습니다. 직접 선택해 복사해 주세요')}document.body.removeChild(ta)}
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(function(){toast(msg||'복사했습니다')},fb);else fb()}
+function download(name,text,mime){try{var b=new Blob([text],{type:mime}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);toast(name+' 내려받기')}catch(e){toast('이 환경에서는 내려받기가 막혀 있습니다. "복사"를 써 주세요')}}
+function notebook(c){var cells=[{cell_type:'markdown',metadata:{},source:['# '+c.title+'\n','\n','애니메이션 생성 시리즈 6-3 · 글 안상선. CC BY-NC 4.0 (비상업적 이용, 출처 표기 필수). 위에서부터 차례로 실행한다(Shift + Enter).']}];
+  var chunks=[],cur=[];c.text.split('\n').forEach(function(l){if(/^# ─{6,}/.test(l)&&cur.length){chunks.push(cur);cur=[]}cur.push(l)});if(cur.length)chunks.push(cur);
+  chunks.forEach(function(ch){while(ch.length&&ch[ch.length-1].trim()==='')ch.pop();cells.push({cell_type:'code',execution_count:null,metadata:{},outputs:[],source:ch.map(function(l,i){return l+(i<ch.length-1?'\n':'')})})});
+  return JSON.stringify({cells:cells,metadata:{kernelspec:{display_name:'Python 3',language:'python',name:'python3'},language_info:{name:'python'},colab:{provenance:[]}},nbformat:4,nbformat_minor:5},null,1)}
+document.querySelectorAll('.codepanel').forEach(function(p){var c=CODE[p.getAttribute('data-code')];p.querySelector('pre code').innerHTML=hl(c.text);
+  p.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){var a=b.getAttribute('data-act');
+    if(a==='copy')copy(c.text,'코드를 복사했습니다');else if(a==='py')download(c.name+'.py',c.text,'text/x-python');else download(c.name+'.ipynb',notebook(c),'application/x-ipynb+json')})})});
+document.getElementById('run1').textContent=RUN1;document.getElementById('run2').textContent=RUN2;
+CODE.copy=copy;CODE.toast=toast;
+})();
+
+/* ══ 공통 B: 프롬프트 ══ */
+(function(){var cur='code1';
+var PR=[
+ {t:'영상 도구용 첫·끝 장면과 프롬프트 설계',use:'Flow·니지저니 같은 도구로 동작 영상을 만들기 전에',tip:'꼭 거쳐야 할 가운데 자세가 있는지 먼저 묻는다. 있으면 영상을 둘로 나눈다.',
+  p:'너는 AI 영상 제작 디렉터다. 아래 코드는 입문 자료 "6-3 사이를 채워라"의 실습 코드로, 첫 장면과 끝 장면 사이를 반복·섞기·위치 보간·각도 보간으로 채우고 정답(동작 라이브러리의 실제 중간 프레임)과 비교한다.\n\n- 만들 동작: 〔예) 하루가 웅크렸다가 점프해서 꼭대기에 이른다〕\n- 쓰는 도구: 〔예) Google Flow의 Frames to Video, 4초〕\n\n1. 이 동작의 첫 장면과 끝 장면 사이에 반드시 거쳐야 할 자세(가운데 키 포즈)가 있는지 판단하고, 있으면 몇 개의 영상으로 나눌지 정해 줘.\n2. 영상마다 첫 장면·끝 장면 그림이 지켜야 할 조건(같은 크기·위치·배경)을 써 줘.\n3. 영상마다 영어 프롬프트를 써 줘. 동작을 몸 부위별로 구체적으로 적고, "고정 카메라, 흰 배경, 글자 없음"을 넣어 줘.\n4. 결과 영상을 확인할 기준(멈춘 사이, 튄 사이, 겹침 흔적, 가운데 자세)을 표로 정리해 줘.'},
+ {t:'내 영상 점검 결과 해석',use:'코드 2나 페이지 점검기로 잰 숫자가 무슨 뜻인지 모를 때',tip:'숫자와 함께 모아 보기 그림을 같이 보여 주면 훨씬 정확하게 해석해 준다.',
+  p:'아래 코드 2(AI 영상 프레임 점검기)로 내 영상을 점검했다. 결과는 다음과 같다.\n\n- 프레임 수: 〔 〕, 멈춘 사이: 〔 〕, 튄 사이: 〔 〕, 겹침 흔적: 〔 〕%p\n- 뼈대와 맞는 프레임: 〔 〕/〔 〕\n- 영상 내용: 〔예) 하루가 반 걸음 걷는 4초 영상, Flow로 만듦〕\n\n1. 각 숫자가 무엇을 뜻하는지, 이 영상에서 어떤 문제를 의심해야 하는지 설명해 줘.\n2. 문제가 있다면 첫·끝 장면, 프롬프트, 영상 길이 가운데 무엇을 먼저 바꿔 볼지 순서를 정해 줘.\n3. 이 점검기가 못 잡는 문제(손가락, 얼굴, 옷 색 바뀜 등)를 알려 주고, 어떻게 확인할지 알려 줘.'},
+ {t:'점검기를 내 영상에 맞게 고치기',use:'배경이 흰색이 아니거나 캐릭터가 여럿인 영상을 점검할 때',tip:'영상 한 장면을 캡처해 함께 보여 주면 임계값을 더 잘 정해 준다.',
+  p:'아래 코드 2는 흰 배경의 캐릭터 한 명 영상을 가정하고, 밝기 차이와 흐린 회색 픽셀로 멈춤·튐·겹침을 잰다.\n\n- 내 영상: 〔예) 어두운 연구실 배경, 캐릭터 3명〕\n\n1. 배경이 어둡거나 복잡할 때 이 지표들이 어떻게 틀어지는지 설명해 줘.\n2. 배경을 빼고 캐릭터만 재도록 코드를 고쳐 줘(첫 프레임 배경 빼기, 또는 색으로 캐릭터 영역 찾기).\n3. 캐릭터가 여럿일 때 사람마다 따로 재는 방법을 제안해 줘.\n4. 고친 코드를 내가 확인할 수 있도록 작은 예시 영상을 만들어 시험하는 부분도 넣어 줘.'},
+ {t:'가운데 키 포즈 찾기',use:'새 동작을 몇 장면으로 나눠 영상으로 만들지 정할 때',tip:'AI가 고른 가운데 자세는 반드시 6-1 라이브러리 재생기나 내 몸으로 직접 따라 해 보고 확인한다.',
+  p:'아래 코드 1은 첫·끝 장면만으로 사이를 채울 때의 오차를 재고, 가운데 키 포즈를 하나 더 주면 오차가 얼마나 줄어드는지 보여 준다.\n\n- 새 동작: 〔예) 앉았다 일어서서 손을 흔든다〕\n\n1. 이 동작을 사람이 할 때 꼭 거치는 자세들을 순서대로 써 줘.\n2. 그 가운데 첫·끝 장면만으로는 계산이나 AI가 짐작하기 어려운 자세를 골라 이유를 설명해 줘.\n3. 코드 1의 CLIPS 형식(K(...) 각도)으로 그 자세들의 키 포즈를 써 줘.\n4. 영상 도구로 만들 때 몇 개의 영상으로 나눌지, 각 영상의 첫·끝 장면을 정해 줘.'}];
+function render(){var c=CODE[cur];document.getElementById('prompts').innerHTML=PR.map(function(o,i){return '<article class="pcard"><h4>'+o.t+'</h4><div class="use">'+o.use+'</div><pre>'+o.p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'\n\n[아래에 '+(cur==='code1'?'코드 1 (사이 채우기 비교)':'코드 2 (영상 점검기)')+'가 함께 붙습니다]</pre><div class="tip">팁 · '+o.tip+'</div><button class="bt" data-pi="'+i+'">프롬프트 + 코드 복사</button></article>'}).join('');
+  document.querySelectorAll('#prompts [data-pi]').forEach(function(b){b.addEventListener('click',function(){var o=PR[+b.getAttribute('data-pi')];CODE.copy(o.p+'\n\n```python\n'+c.text+'\n```','프롬프트와 코드를 복사했습니다')})})}
+var bs=document.querySelectorAll('#prompt [data-pcode]');bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});cur=b.getAttribute('data-pcode');render()})});
+render()})();
+
+/* ══ 공통 C: 용어 사전 ══ */
+var GL={
+ "사이 프레임":["사이 프레임 (In-between frame)","애니메이션","두 키 포즈 사이에 들어가는 그림. 계산으로 채우거나 AI가 생성한다.","methods"],
+ "섞기":["섞기 (Cross-fade, Blending)","영상","두 그림의 픽셀을 비율대로 섞는 것. 움직이는 부분은 두 자세가 겹쳐 흐리게 보인다.","methods"],
+ "위치 보간":["위치 보간 (Position interpolation)","애니메이션","관절 좌표를 곧게 섞는 것. 관절이 직선으로 움직여 팔다리가 짧아진다.","methods"],
+ "각도 보간":["각도 보간 (Angle interpolation)","애니메이션","관절 각도를 섞고 뼈 길이로 다시 계산하는 것. 뼈 길이가 지켜진다(6-1).","methods"],
+ "가운데 키 포즈":["가운데 키 포즈 (Breakdown pose)","애니메이션","첫·끝 장면 사이에서 꼭 거쳐야 하는 자세. 애니메이터는 이것을 따로 그려 둔다.","duel"],
+ "생성":["생성 (Generation)","AI","주어진 장면을 섞는 대신, 학습한 것을 바탕으로 새 픽셀을 그려 내는 것.","ai"],
+ "Frames to Video":["Frames to Video","영상 생성","Google Flow에서 첫 장면(과 끝 장면) 그림을 주고 그 사이를 채워 영상을 만드는 방식.","ai"],
+ "멈춘 사이":["멈춘 사이 (Still interval)","영상 점검","바로 앞 프레임과 거의 같은 프레임 사이. 많으면 반복한 영상이다.","check"],
+ "튄 사이":["튄 사이 (Jump)","영상 점검","평소의 3배 넘게 크게 바뀐 프레임 사이. 몸이 갑자기 다른 자리로 간 흔적이다.","check"],
+ "겹침 흔적":["겹침 흔적 (Ghosting)","영상 점검","가운데 프레임에서 흐린 회색 픽셀이 늘어난 정도. 두 장면을 섞기만 한 영상에서 크다.","check"]};
+(function(){var SEC={methods:'2 네 가지 계산',duel:'3 대결',ai:'4 AI가 채우는 법',check:'5 내 영상 점검'};
+  var rows=Object.keys(GL).map(function(k){var g=GL[k],m=g[0].match(/^(.*?)\s*\((.*)\)\s*$/);
+    return '<tr><td><b>'+(m?m[1]:g[0])+'</b></td><td>'+(m?m[2]:'')+'</td><td>'+g[2]+'</td><td><a href="#'+g[3]+'">'+SEC[g[3]]+'</a></td></tr>'});
+  document.getElementById('termTable').innerHTML='<thead><tr><th>용어</th><th>영어</th><th>뜻</th><th>처음 나온 곳</th></tr></thead><tbody>'+rows.join('')+'</tbody>'})();
+(function(){var b=document.getElementById('heroLive'),st=document.getElementById('heroStage');if(!b||!st)return;
+  if(!st.querySelector('img.cover')){b.remove();return}
+  b.addEventListener('click',function(){var on=st.classList.toggle('live');b.setAttribute('aria-pressed',on?'true':'false');b.textContent=on?'표지 보기':'움직여 보기'});})();
+APP.init();
+Gloss(GL,{scope:'section.level, header.hero',skip:['codepanel','prompts','series','str','reflist','prereq','quiz','common','formula','readout','datarow','cast','tagline','sys','dl','film','eq','pal','kpis'],noAuto:[]});
+
+</script>
+<script src="kg/kgx.js"></script>
+</body>
+</html>
+

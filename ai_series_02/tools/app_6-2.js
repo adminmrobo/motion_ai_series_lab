@@ -17,7 +17,7 @@ function poly(px,pts,fill,edge){var ctx=px.c,minY=Math.round(Math.min.apply(null
 /* 캐릭터 그리기. opt: ox,gy,S,x,cam, bones(뼈대 겹쳐 보기), parts(조각 색칠), gaps(관절 틈), body(뼈 길이에 쓸 몸: 대결용) */
 var PARTCOL=['#ff6b6b','#ffa94d','#ffd43b','#69db7c','#38d9a9','#4dabf7','#748ffc','#da77f2','#f783ac','#a9e34b','#3bc9db','#9775fa','#ff8787','#63e6be','#e599f7','#ffc078','#74c0fc'];
 function drawChar(px,ck,f,view,opt){var st=CHAR[ck],look=RIGS[st.rig],rig=RIGS[opt.body||st.rig],S=opt.S,back=view==='back',v=back?'front':view;
-  var r=fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
+  var r=opt.pre||fk(rig,f,v,opt.x||0),cam=opt.cam||0,mir=back?-1:1;
   function sc(p){return [opt.ox+mir*(p[0]-cam)*S,opt.gy-p[1]*S]}
   var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P),H=J['머리'],side=view==='side';
   var k=v==='front'?1:0.2,spine=f.rot+f.lean,ss=[Math.cos(rad(spine)),-Math.sin(rad(spine))],sp=[Math.cos(rad(f.rot)),-Math.sin(rad(f.rot))],down=[Math.sin(rad(f.rot)),Math.cos(rad(f.rot))];

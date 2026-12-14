@@ -56,7 +56,7 @@ function P(ctx){
    ghost(한 색으로만), joints(관절 점), look(장식에 쓸 몸: 대결 (가)용) */
 function drawFig(px,rigKey,f,view,opt){
   var rig=RIGS[opt.body||rigKey], look=opt.look||rigKey, lookRig=RIGS[look], S=opt.S;
-  var r=fk(rig,f,view,opt.x||0), cam=opt.cam||0;
+  var r=opt.pre||fk(rig,f,view,opt.x||0), cam=opt.cam||0;
   function sc(p){return [opt.ox+(p[0]-cam)*S,opt.gy-p[1]*S]}
   var J={};Object.keys(r.J).forEach(function(n){J[n]=sc(r.J[n])});var N=sc(r.N),Pv=sc(r.P);
   var t=Math.max(2,Math.round(S*0.022)), ink=opt.ghost||INK, far=opt.ghost||(view==='side'?FAR:INK);
@@ -333,7 +333,7 @@ return {init:init,LIB:LIB,fk:fk,footSlide:footSlide};
 })();
 
 /* ══ 시리즈 목록 ══ */
-var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{n:'6-3',t:'사이를 채워라'},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
+var SERIES=[{f:'6-1_motion_library.html',n:'6-1',t:'동작 창고',ready:1},{f:'6-2_pixel_characters.html',n:'6-2',t:'변신 준비',ready:1},{f:'6-3_inbetween.html',n:'6-3',t:'사이를 채워라',ready:1},{n:'6-4',t:'얼굴을 지켜라'},{n:'6-5',t:'셋이 함께'},{n:'6-6',t:'최종 검수'}];
 (function(){var el=document.getElementById('series');if(!el)return;var cur=el.getAttribute('data-cur');
   el.innerHTML='<span class="lab">애니메이션 생성 · 2차 지령</span><a href="index.html">미션 목록</a>'+SERIES.map(function(s){
     if(s.n===cur)return '<a class="cur" href="#top" aria-current="page">'+s.n+' '+s.t+'</a>';
