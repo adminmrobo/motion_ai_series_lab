@@ -4,37 +4,240 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>생성형 AI 시리즈 연구실 | M-Robo</title>
+<meta name="description" content="AI가 동작을 알아보고, 캐릭터를 움직이고, GPU 안에서 그림 한 장을 만들어 내기까지. 연구실 식구들과 긴급 미션을 풀며 따라가는 생성형 AI 해설 시리즈 모음.">
+<meta property="og:title" content="생성형 AI 시리즈 연구실">
+<meta property="og:description" content="동작 AI → 애니메이션 생성 → GPU 안의 그림 한 장. 긴급 미션으로 따라가는 생성형 AI 해설 시리즈.">
+<meta property="og:image" content="https://adminmrobo.github.io/motion_ai_series_lab/assets/img/og_lab.jpg">
+<meta property="og:type" content="website">
 <style>
-  body{margin:0;background:#fff;color:#1f2937;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.6}
-  main{max-width:760px;margin:0 auto;padding:56px 20px}
-  h1{font-size:1.7rem;margin:0 0 6px}
-  .by{color:#6b7280;margin:0 0 36px}
-  ul{list-style:none;padding:0;margin:0}
-  li{border:1px solid #e5e7eb;border-radius:10px;margin-bottom:14px}
-  li a{display:block;padding:18px 20px;color:inherit;text-decoration:none}
-  li a:hover{background:#f9fafb}
-  .no{font-size:.85rem;color:#0f766e;font-weight:700}
-  .t{font-size:1.1rem;font-weight:700;margin:2px 0}
-  .d{color:#4b5563;font-size:.95rem}
-  li.soon{border-style:dashed;color:#9ca3af;padding:18px 20px}
+:root{--ink:#1f2937;--sub:#4b5563;--mute:#9ca3af;--line:#e5e7eb;--teal:#0f766e;--teal-l:#ccfbf1;--red:#dc2626;--amber:#b45309;--amber-l:#fef3c7}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;line-height:1.65}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.ticker{background:#111827;color:#fde68a;font:600 .85rem/1 ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;padding:9px 0}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 38s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:20px}}
+header{padding:44px 0 24px}
+.kicker{font:700 .8rem/1 ui-monospace,Menlo,monospace;color:var(--red);letter-spacing:.08em}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);margin:10px 0 6px;line-height:1.3}
+.lead{font-size:1.08rem;color:var(--sub);margin:0 0 10px}
+.by{color:#6b7280;font-size:.92rem;margin:0}
+.covers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px}
+.covers a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);text-decoration:none}
+.covers img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;transition:transform .25s}
+.covers a:hover img{transform:scale(1.04)}
+.covers b{position:absolute;left:10px;top:10px;background:rgba(17,24,39,.82);color:#fff;font:700 .78rem/1 ui-monospace,Menlo,monospace;padding:6px 8px;border-radius:6px}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-size:1.35rem;margin:0 0 6px}
+.h2sub{color:var(--sub);margin:0 0 18px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:#fff}
+.box .q{font:700 .8rem/1 ui-monospace,Menlo,monospace;color:var(--teal);margin-bottom:6px}
+.box p{margin:0}
+.terms{margin-top:14px;font-size:.92rem;color:var(--sub)}
+.terms b{color:var(--ink)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch}
+.flow .st{border:2px solid var(--teal);border-radius:12px;padding:14px 16px;background:#f0fdfa}
+.flow .st .t{font:700 .78rem/1 ui-monospace,Menlo,monospace;color:var(--teal)}
+.flow .st h3{margin:6px 0 4px;font-size:1.02rem}
+.flow .st p{margin:0;font-size:.9rem;color:var(--sub)}
+.flow .ar{align-self:center;font-size:1.4rem;color:var(--teal);font-weight:700}
+.why{margin-top:14px;font-size:.93rem;color:var(--sub)}
+.series{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-bottom:34px}
+.series .cv img{width:100%;border-radius:12px;border:1px solid var(--line);display:block}
+.series .meta{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{font-size:.78rem;padding:3px 9px;border-radius:999px;background:#f3f4f6;color:#374151}
+.chip.on{background:var(--teal-l);color:#115e59;font-weight:700}
+.chip.wait{background:var(--amber-l);color:var(--amber)}
+.no{font:700 .82rem/1 ui-monospace,Menlo,monospace;color:var(--teal)}
+.series h3{font-size:1.22rem;margin:6px 0 4px}
+.hook{background:#f9fafb;border-left:4px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0 14px;font-size:.95rem}
+.hook .tm{font:700 .78rem/1 ui-monospace,Menlo,monospace;color:var(--red);display:block;margin-bottom:4px}
+ol.ms{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ol.ms li{border:1px solid var(--line);border-radius:10px}
+ol.ms li a,ol.ms li .x{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px 14px;color:inherit;text-decoration:none}
+ol.ms li a:hover{background:#f9fafb}
+ol.ms .id{font:700 .85rem/1 ui-monospace,Menlo,monospace;color:var(--teal)}
+ol.ms .tt{font-weight:700;font-size:.97rem}
+ol.ms .on{display:block;color:var(--sub);font-size:.86rem;font-weight:400}
+ol.ms .stars{font-size:.78rem;color:var(--amber);white-space:nowrap}
+ol.ms li.soon{border-style:dashed}
+ol.ms li.soon .x{color:var(--mute)}
+ol.ms li.soon .id{color:var(--mute)}
+.go{display:inline-block;margin-top:14px;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;border-radius:10px}
+.go:hover{background:#115e59}
+.go.ghost{background:#fff;color:var(--teal);border:1px solid var(--teal);margin-left:6px}
+.cast{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.cast figure{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.cast img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#111827;image-rendering:auto}
+.cast figcaption{padding:8px 10px;font-size:.85rem}
+.cast figcaption b{display:block;font-size:.95rem}
+.cast figcaption span{color:var(--sub)}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kit .box h3{margin:0 0 6px;font-size:1rem}
+.kit .box p{font-size:.9rem;color:var(--sub)}
+.links{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.links a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:inherit}
+.links a:hover{background:#f9fafb}
+.links b{display:block;color:var(--teal)}
+.links span{font-size:.88rem;color:var(--sub)}
+footer{border-top:1px solid var(--line);padding:26px 0 44px;color:#6b7280;font-size:.88rem}
+@media (max-width:820px){
+ .covers,.three{grid-template-columns:1fr}
+ .covers{grid-template-columns:repeat(3,1fr);gap:8px}
+ .flow{grid-template-columns:1fr}.flow .ar{transform:rotate(90deg);justify-self:center}
+ .series{grid-template-columns:1fr}
+ .kit,.links{grid-template-columns:1fr}
+ .cast{grid-template-columns:repeat(2,1fr)}
+ ol.ms li a,ol.ms li .x{grid-template-columns:44px 1fr}
+ ol.ms .stars{display:none}
+}
 </style>
 </head>
 <body>
-<main>
+<div class="ticker" aria-hidden="true"><span>!!! 연구실 상황판 !!! 새벽 2시 13분 CAM-07 골목 경보 → 미션 5-1~5-5 해결 · 오전 9시 본부 2차 지령 → 미션 6-1~6-3 공개, 6-4~6-6 준비 중 · 새벽 1시 작화선생 의뢰 → 미션 7-1·7-2와 계기판 공개 · 연구실 전원 출동 중 !!!</span></div>
+
+<div class="wrap">
+<header>
+  <div class="kicker">M-ROBO LAB · GENERATIVE AI SERIES</div>
   <h1>생성형 AI 시리즈 연구실</h1>
-  <p class="by">글 · 안상선 ((주)M-Robo 대표)</p>
-  <ul>
-    <li><a href="ai_series_01/">
-      <div class="no">ai_series_01</div>
-      <div class="t">AI는 동작을 어떻게 알아보고 만들까? — 긴급 미션 다섯 개</div>
-      <div class="d">동작 인식에서 동작 생성까지: CCTV 막대 인형 → 특징 뒤집기 → 인코더·디코더 → 말과 동작의 공유 지도 → "춤춰"에서 춤 영상으로</div>
-    </a></li>
-    <li><a href="ai_series_02/">
-      <div class="no">ai_series_02</div>
-      <div class="t">애니메이션 생성 — X1·X2·X3가 하루·시아·모아로 변신하기까지</div>
-      <div class="d">막대 인형 동작 라이브러리 → 16비트 픽셀 캐릭터 → AI 영상 도구(Google Flow 등)로 움직이기 → 다시 막대 인형으로 채점. 6-1~6-3 공개</div>
-    </a></li>
-  </ul>
-</main>
+  <p class="lead">AI가 동작을 알아보고, 캐릭터를 움직이고, GPU 안에서 그림 한 장을 만들어 내기까지. 연구실 식구들이 긴급 미션 열일곱 개를 차례로 풀며 따라갑니다.</p>
+  <p class="by">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a></p>
+  <div class="covers">
+    <a href="ai_series_01/"><img src="assets/img/cover_s01.webp" alt="새벽 골목 CCTV 화면 앞에서 연구실 식구들이 막대 인형을 살펴보는 16비트 픽셀 표지"><b>01 동작 AI</b></a>
+    <a href="ai_series_02/"><img src="ai_series_02/assets/img/cover_series.webp" alt="막대 인형 X1·X2·X3가 하루·시아·모아로 변신하는 16비트 픽셀 표지"><b>02 애니메이션 생성</b></a>
+    <a href="https://adminmrobo.github.io/ai_series_03/"><img src="assets/img/cover_s03.webp" alt="밤의 서버실에서 연구실 식구들이 모니터 속 그림이 만들어지는 과정을 지켜보는 픽셀 장면"><b>03 GPU 안의 그림</b></a>
+  </div>
+</header>
+
+<section>
+  <h2>처음 오신 분께 — 세 줄 요약</h2>
+  <p class="h2sub">AI를 처음 접해도 끝까지 읽을 수 있게 만들었습니다. 수식보다 숫자 예시와 직접 만지는 실습이 먼저 나옵니다.</p>
+  <div class="three">
+    <div class="box"><div class="q">무엇을</div><p>생성형 AI가 무언가를 <b>만들어 내는 과정</b>을 동작 → 애니메이션 → 그림 순서로 따라갑니다.</p></div>
+    <div class="box"><div class="q">왜 알아야 하나</div><p>“프롬프트를 넣으면 나온다”에서 멈추면 결과가 이상할 때 고칠 곳을 찾지 못합니다. 안에서 무슨 일이 일어나는지 알면 <b>어디를 손볼지</b> 보입니다.</p></div>
+    <div class="box"><div class="q">어디에 쓰나</div><p>CCTV 동작 감지, 캐릭터 애니메이션·영상 제작, 내 컴퓨터(로컬)로 그림 만들기처럼 <b>바로 해 볼 수 있는 일</b>에 씁니다.</p></div>
+  </div>
+  <p class="terms"><b>낱말 풀이</b> — <b>막대 인형</b>: 사람 몸을 점 13개와 선으로 줄인 뼈대 · <b>키 포즈</b>: 동작에서 꼭 필요한 장면 · <b>잠재 공간</b>: 많은 숫자를 적은 숫자로 접어 둔 자리 · <b>로컬</b>: 인터넷 서비스(API) 대신 내 컴퓨터의 그래픽 카드로 돌리는 것 · <b>VRAM</b>: 그래픽 카드 안의 메모리</p>
+</section>
+
+<section>
+  <h2>전체 흐름 — 01부터 03까지 이어지는 순서</h2>
+  <p class="h2sub">앞 시리즈의 결과물이 다음 시리즈의 출발점이 됩니다. 막대 인형 하나가 처음부터 끝까지 함께 갑니다.</p>
+  <div class="flow">
+    <div class="st"><div class="t">01 · 미션 5-1~5-5</div><h3>동작을 알아보고 만들기</h3><p>CCTV 속 사람을 막대 인형으로 바꿔 잡고, 그 특징을 거꾸로 써서 “춤춰” 한 마디를 춤 영상으로.</p></div>
+    <div class="ar">→</div>
+    <div class="st"><div class="t">02 · 미션 6-1~6-6</div><h3>캐릭터를 움직이기</h3><p>키도 팔다리도 다른 하루·시아·모아에게 같은 춤을. 동작 창고 → 픽셀 캐릭터 → AI 영상 도구.</p></div>
+    <div class="ar">→</div>
+    <div class="st"><div class="t">03 · 미션 7-1~7-7</div><h3>그림 한 장이 만들어지는 곳</h3><p>RTX 5060 Ti 16GB에서 실제로 잰 숫자로, 글이 숫자가 되고 잡음이 그림이 되는 43초를 따라갑니다.</p></div>
+  </div>
+  <p class="why">01에서 만든 “춤 영상”을 본 본부가 02의 지령을 보내고, 02에서 같은 춤을 추게 된 그날 밤 작화선생이 03의 의뢰를 들고 옵니다. 순서대로 읽기를 권하지만, 시리즈마다 따로 읽어도 낱말을 다시 풀어 줍니다.</p>
+</section>
+
+<section>
+  <h2>시리즈와 미션</h2>
+  <p class="h2sub">미션 제목을 누르면 해당 편으로 갑니다. 별은 난이도입니다.</p>
+
+  <div class="series" id="s01">
+    <div class="cv"><a href="ai_series_01/"><img src="assets/img/cover_s01.webp" alt="동작 AI 시리즈 표지"></a>
+      <div class="meta"><span class="chip on">5편 모두 공개</span><span class="chip">7개 언어</span><span class="chip">Colab 코드 10개</span></div></div>
+    <div>
+      <div class="no">AI_SERIES_01 · 동작 AI</div>
+      <h3>AI는 동작을 어떻게 알아보고 만들까?</h3>
+      <div class="hook"><span class="tm">AM 02:13 · CAM-07 골목</span>CCTV 속 누군가가 캔을 던지고 사라졌다. 지령은 두 갈래 — 버리는 동작을 알아보고, 그 동작을 거꾸로 만들어 내라.</div>
+      <ol class="ms">
+        <li><a href="ai_series_01/5-1_cctv_litter.html"><span class="id">5-1</span><span class="tt">CCTV 쓰레기 투기<span class="on">사람을 막대 인형으로 바꿔 잡는다 · 인식</span></span><span class="stars">★☆☆☆☆</span></a></li>
+        <li><a href="ai_series_01/5-2_recognize_to_generate.html"><span class="id">5-2</span><span class="tt">알아보기에서 만들기로<span class="on">특징 표의 화살표를 뒤집는다 · 생성</span></span><span class="stars">★★☆☆☆</span></a></li>
+        <li><a href="ai_series_01/5-3_encoder_decoder.html"><span class="id">5-3</span><span class="tt">인코더·디코더<span class="on">동작을 접었다 펼친다 · 압축</span></span><span class="stars">★★★☆☆</span></a></li>
+        <li><a href="ai_series_01/5-4_text_to_motion.html"><span class="id">5-4</span><span class="tt">단어에서 동작으로<span class="on">말과 몸짓을 같은 지도에 놓는다 · 텍스트</span></span><span class="stars">★★★★☆</span></a></li>
+        <li><a href="ai_series_01/5-5_prompt_to_dance.html"><span class="id">5-5</span><span class="tt">“춤춰”에서 춤 영상으로<span class="on">프롬프트가 조수의 춤이 되기까지 · 최종 미션</span></span><span class="stars">★★★★★</span></a></li>
+      </ol>
+      <a class="go" href="ai_series_01/">▶ 01 지령서 열기</a>
+    </div>
+  </div>
+
+  <div class="series" id="s02">
+    <div class="cv"><a href="ai_series_02/"><img src="ai_series_02/assets/img/cover_series.webp" alt="애니메이션 생성 시리즈 표지"></a>
+      <div class="meta"><span class="chip on">6-1~6-3 공개</span><span class="chip wait">6-4~6-6 준비 중</span><span class="chip">동작 파일 21개</span></div></div>
+    <div>
+      <div class="no">AI_SERIES_02 · 애니메이션 생성</div>
+      <h3>AI로 애니메이션을 어떻게 만들까?</h3>
+      <div class="hook"><span class="tm">AM 09:00 · 본부 홍보실</span>이번엔 셋이다. 키도 팔다리 길이도 다른 하루·시아·모아가 같은 춤을 추는 16비트 오프닝 영상을 만들어라.</div>
+      <ol class="ms">
+        <li><a href="ai_series_02/6-1_motion_library.html"><span class="id">6-1</span><span class="tt">동작 창고<span class="on">X1·X2·X3의 동작을 각도 숫자로 모은다</span></span><span class="stars">★☆☆☆☆</span></a></li>
+        <li><a href="ai_series_02/6-2_pixel_characters.html"><span class="id">6-2</span><span class="tt">변신 준비<span class="on">같은 숫자에 픽셀 캐릭터를 입힌다</span></span><span class="stars">★★☆☆☆</span></a></li>
+        <li><a href="ai_series_02/6-3_inbetween.html"><span class="id">6-3</span><span class="tt">사이를 채워라<span class="on">AI 영상 도구가 두 장면 사이를 그린다</span></span><span class="stars">★★★☆☆</span></a></li>
+        <li class="soon"><div class="x"><span class="id">6-4</span><span class="tt">얼굴을 지켜라<span class="on">프레임마다 하루가 하루로 남게 · 준비 중</span></span><span class="stars">★★★★☆</span></div></li>
+        <li class="soon"><div class="x"><span class="id">6-5</span><span class="tt">셋이 함께<span class="on">영상을 잇고 한 화면에 모은다 · 준비 중</span></span><span class="stars">★★★★☆</span></div></li>
+        <li class="soon"><div class="x"><span class="id">6-6</span><span class="tt">최종 검수<span class="on">영상을 다시 막대 인형으로 되돌려 채점한다 · 준비 중</span></span><span class="stars">★★★★★</span></div></li>
+      </ol>
+      <a class="go" href="ai_series_02/">▶ 02 지령서 열기</a>
+    </div>
+  </div>
+
+  <div class="series" id="s03">
+    <div class="cv"><a href="https://adminmrobo.github.io/ai_series_03/"><img src="assets/img/cover_s03.webp" alt="GPU 안의 그림 한 장 시리즈 장면"></a>
+      <div class="meta"><span class="chip on">7-1·7-2·계기판 공개</span><span class="chip wait">7-3~7-7 차례로 공개</span><span class="chip">실측 기록</span></div></div>
+    <div>
+      <div class="no">AI_SERIES_03 · 로컬 이미지 생성</div>
+      <h3>그림 한 장은 GPU 안에서 어떻게 만들어질까?</h3>
+      <div class="hook"><span class="tm">AM 01:00 · 작화선생</span>실사풍 애니 특강에 쓸 그림 71장, 오늘 밤 안에, 돈은 0원. 연구실은 API 대신 우리 서버의 RTX 5060 Ti 16GB로 그리기로 한다.</div>
+      <ol class="ms">
+        <li><a href="https://adminmrobo.github.io/ai_series_03/7-1_text_to_numbers.html"><span class="id">7-1</span><span class="tt">글이 숫자가 되기<span class="on">요청문은 어떤 모양으로 GPU에 들어가나</span></span><span class="stars">★☆☆☆☆</span></a></li>
+        <li><a href="https://adminmrobo.github.io/ai_series_03/7-2_small_then_large.html"><span class="id">7-2</span><span class="tt">작게 그리고 나중에 키우기<span class="on">1024×1024를 왜 처음부터 그리지 않나</span></span><span class="stars">★★☆☆☆</span></a></li>
+        <li class="soon"><div class="x"><span class="id">7-3</span><span class="tt">잡음에서 그림으로<span class="on">잡음이 어떻게 하루가 되나 · 공개 예정</span></span><span class="stars">★★★☆☆</span></div></li>
+        <li class="soon"><div class="x"><span class="id">7-4</span><span class="tt">한 단계 동안 GPU 안에서<span class="on">한 단계에 왜 1초나 걸리나 · 공개 예정</span></span><span class="stars">★★★★☆</span></div></li>
+        <li class="soon"><div class="x"><span class="id">7-5</span><span class="tt">16GB에 다 안 들어갈 때<span class="on">24.9GB가 16GB 카드에서 어떻게 돌아가나 · 공개 예정</span></span><span class="stars">★★★★☆</span></div></li>
+        <li class="soon"><div class="x"><span class="id">7-6</span><span class="tt">받은 그림에서 인물만 바꾸기<span class="on">인물만 하루·시아·모아로 · 공개 예정</span></span><span class="stars">★★★★★</span></div></li>
+        <li class="soon"><div class="x"><span class="id">7-7</span><span class="tt">특별편 · 연구소 법정<span class="on">로컬의 자유와 규칙, 선은 누가 긋나 · 공개 예정</span></span><span class="stars">★★★★☆</span></div></li>
+      </ol>
+      <a class="go" href="https://adminmrobo.github.io/ai_series_03/">▶ 03 의뢰서 열기</a><a class="go ghost" href="https://adminmrobo.github.io/ai_series_03/dashboard.html">그림 한 장 계기판</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>연구실 식구들</h2>
+  <p class="h2sub">미션마다 같은 식구들이 나옵니다. 누가 서두르고 누가 의심하는지 알면 대화가 더 잘 읽힙니다.</p>
+  <div class="cast">
+    <figure><img src="ai_series_02/assets/chars/doc_front.webp" alt="박사" loading="lazy"><figcaption><b>박사</b><span>지령을 받고 미션을 나누는 연구실 책임자</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/asst_smile.webp" alt="조수 하루" loading="lazy"><figcaption><b>조수 하루</b><span>독자 대신 묻는 조수. 02에서는 X1이 변신한 모습</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/fly_point.webp" alt="초파리 연구원" loading="lazy"><figcaption><b>초파리 연구원</b><span>원리부터 의심해 실험으로 확인한다</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/robo_smile.webp" alt="주판봇" loading="lazy"><figcaption><b>주판봇</b><span>계산과 장비 담당. 결과부터 서두르곤 한다</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/sia_smile.webp" alt="시아" loading="lazy"><figcaption><b>시아</b><span>02에서 X2가 변신한 모습</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/moa_smile.webp" alt="모아" loading="lazy"><figcaption><b>모아</b><span>02에서 X3가 변신한 모습</span></figcaption></figure>
+    <figure><img src="ai_series_02/assets/chars/x1_hint.webp" alt="X1" loading="lazy"><figcaption><b>X1 · X2 · X3</b><span>막대 인형 세 몸. 동작 창고를 채우고 무대 뒤를 맡는다</span></figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <h2>미션마다 들어 있는 것</h2>
+  <div class="kit">
+    <div class="box"><h3>손으로 만지는 실습</h3><p>슬라이더와 재생기로 숫자가 동작·그림으로 바뀌는 순간을 직접 봅니다.</p></div>
+    <div class="box"><h3>초보자 풀이와 확인 문제</h3><p>낱말을 처음 나올 때 풀고, 섹션 끝마다 짧은 문제로 확인합니다.</p></div>
+    <div class="box"><h3>실제로 돌린 코드·기록</h3><p>01·02는 미션마다 Colab 코드 두 개, 03은 서버에서 잰 ComfyUI·nvidia-smi 기록을 싣습니다.</p></div>
+    <div class="box"><h3>내려받는 결과물</h3><p>동작 파일(JSON·BVH), 포즈 맵, 첫·끝 장면 그림과 영상 도구용 프롬프트를 바로 가져갑니다.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>이어서 볼 곳</h2>
+  <div class="links">
+    <a href="https://ahnboat.xyz/#/lab-server/rack03/vision"><b>ahnboat.xyz 랩 서버 · RACK 03 보고 알아보기</b><span>이 연구실이 들어 있는 서버랙. 이미지 인식·모션 AI 콘텐츠를 함께 봅니다</span></a>
+    <a href="https://adminmrobo.github.io/ai_rendering/"><b>AI 렌더링</b><span>사이 프레임 만들기, 작게 그리고 키우기의 바탕이 되는 시리즈</span></a>
+    <a href="https://adminmrobo.github.io/drawing_lab_16/"><b>구조 먼저 그리기 연구실 16 · 실사 특강</b><span>03 최종 미션의 불합격·교정 사례 원본</span></a>
+    <a href="https://ahnboat.xyz/#/lab-server/rack03/character-design"><b>RACK 03 캐릭터 디자인</b><span>하루·시아·모아를 그리는 규칙을 다루는 드로잉 연구실 모음</span></a>
+  </div>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    생성형 AI 시리즈 연구실 · 글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · <a href="https://github.com/adminmrobo/motion_ai_series_lab">저장소</a><br>
+    01은 원래 motion_ai_series_01 저장소에 있던 것을 옮겨 왔고, 03은 별도 저장소 ai_series_03에서 공개합니다. 미션 공개 상태는 2026-12-17 기준입니다.
+  </div>
+</footer>
 </body>
 </html>
